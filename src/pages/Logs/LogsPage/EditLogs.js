@@ -32,6 +32,9 @@ import CustomButton from '../../../Components/Common/CustomButton';
 import { CSVLink } from "react-csv";
 
 import ContentLoader from '../../../Components/Common/ContentLoader';
+import DatePicker from "react-datepicker";
+import 'react-datepicker/dist/react-datepicker.css';
+
 
 
 const Logs = () => {
@@ -102,10 +105,133 @@ const Logs = () => {
     const [skipPageSize, setSkipPageSize] = useState(0)
 
     const [currentPayloadData, setCurrentPayloadData] = useState([])
+    const [dateRange11, setDateRange11] = useState([null, null]);
+    const [startDatePicker11, endDatePicker11] = dateRange11;
+    const [isOpen11, setIsOpen11] = useState(false); // Keep calendar open by default
+    const [startDateSelected11, setStartDateSelected11] = useState();
+    const [endDateSelected11, setEndDateSelected11] = useState();
+
+    const [dateRangeBoot, setDateRangeBoot] = useState([null, null]);
+    const [startDatePickerBoot, endDatePickerBoot] = dateRangeBoot;
+    const [startDateSelectedBoot, setStartDateSelectedBoot] = useState();
+    const [endDateSelectedBoot, setEndDateSelectedBoot] = useState();
+
+    const [dateRangeStatus, setDateRangeStatus] = useState([null, null]);
+    const [startDatePickerStatus, endDatePickerStatus] = dateRangeStatus;
+    const [startDateSelectedStatus, setStartDateSelectedStatus] = useState();
+    const [endDateSelectedStatus, setEndDateSelectedStatus] = useState();
 
 
+    const [dateRangeStart, setDateRangeStart] = useState([null, null]);
+    const [startDatePickerStart, endDatePickerStart] = dateRangeStart;
+    const [startDateSelectedStart, setStartDateSelectedStart] = useState();
+    const [endDateSelectedStart, setEndDateSelectedStart] = useState();
+
+
+
+    const [dateRangeMeter, setDateRangeMeter] = useState([null, null]);
+    const [startDatePickerMeter, endDatePickerMeter] = dateRangeMeter;
+    const [startDateSelectedMeter, setStartDateSelectedMeter] = useState();
+    const [endDateSelectedMeter, setEndDateSelectedMeter] = useState();
+
+
+    const [dateRangeStop, setDateRangeStop] = useState([null, null]);
+    const [startDatePickerStop, endDatePickerStop] = dateRangeStop;
+    const [startDateSelectedStop, setStartDateSelectedStop] = useState();
+    const [endDateSelectedStop, setEndDateSelectedStop] = useState();
+
+
+    const [dateRangeLogging, setDateRangeLogging] = useState([null, null]);
+    const [startDatePickerLogging, endDatePickerLogging] = dateRangeLogging;
+    const [startDateSelectedLogging, setStartDateSelectedLogging] = useState();
+    const [endDateSelectedLogging, setEndDateSelectedLogging] = useState();
+
+
+
+    const handleDateChange11 = (update) => {
+        setDateRange11(update);
+        setStartDateSelected11(update[0])
+        setEndDateSelected11(update[1])
+        if (update[1]) {
+            setIsOpen11(false);
+        }
+    };
+
+    const handleDateChangeBoot = (update) => {
+        setDateRangeBoot(update);
+        setStartDateSelectedBoot(update[0])
+        setEndDateSelectedBoot(update[1])
+        if (update[1]) {
+            setIsOpen11(false);
+        }
+    };
+
+    const handleDateChangeStatus = (update) => {
+        setDateRangeStatus(update);
+        setStartDateSelectedStatus(update[0])
+        setEndDateSelectedStatus(update[1])
+        if (update[1]) {
+            setIsOpen11(false);
+        }
+    };
+
+    const handleDateChangeStart = (update) => {
+        setDateRangeStart(update);
+        setStartDateSelectedStart(update[0])
+        setEndDateSelectedStart(update[1])
+        if (update[1]) {
+            setIsOpen11(false);
+        }
+    };
+
+    const handleDateChangeMeter = (update) => {
+        setDateRangeMeter(update);
+        setStartDateSelectedMeter(update[0])
+        setEndDateSelectedMeter(update[1])
+        if (update[1]) {
+            setIsOpen11(false);
+        }
+    };
+
+    const handleDateChangeStop = (update) => {
+        setDateRangeStop(update);
+        setStartDateSelectedStop(update[0])
+        setEndDateSelectedStop(update[1])
+        if (update[1]) {
+            setIsOpen11(false);
+        }
+    };
+
+
+    const handleDateChangeLogging = (update) => {
+        console.log(update, 'update')
+        setDateRangeLogging(update);
+        setStartDateSelectedLogging(update[0])
+        if (update[1]) {
+            setEndDateSelectedLogging(update[1])
+            setIsOpen11(false);
+        }
+    };
+
+
+    // console.log(startDateSelected11, 'eventKey')
+    //             console.log(endDateSelected11, 'endDateSelected11')
+    //             let fullDate1 = moment(startDateSelected11).format('DD-MM-YYYY');
+    //             let endDate = moment(endDateSelected11).format('DD-MM-YYYY');
     let allLogsData = [];
     useEffect(() => {
+        // setStartDateSelected11()
+        // setStartDateSelectedStatus()
+        // setEndDateSelectedStatus()
+        // setEndDateSelected11()
+        setDateRange11([null, null])
+        setDateRangeBoot([null, null])
+        setDateRangeStatus([null, null])
+        setDateRangeLogging([null, null])
+        setDateRangeStop([null, null])
+        setDateRangeMeter([null, null])
+        setDateRangeStart([null, null])
+        // handleTabSelect(activeKey, new Date())
         handleTabSelect(activeKey, changeFilterDate)
     }, [liveSocketData])
     useEffect(() => {
@@ -188,51 +314,88 @@ const Logs = () => {
             };
 
 
+            let parsedDate = moment(parsedObj.currentTime).add(5, 'hours').add(30, 'minutes');
+
+
             if (liveSocketData) {
-                setHeartData((prev) => [...prev, newObj])
-                setLoggingData((prev) => [...prev, newObj])
 
-                if (newObj.purpose == "Heartbeat" && heartbeatIdVlaue === '' && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(heartbeatTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setHeartData((prev) => [...prev, newObj])
-                    // var stillUtc = moment.utc(parsedObj.currentTime).toDate();
-                    // var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                    let parsedDate = moment(parsedObj.currentTime).add(5, 'hours').add(30, 'minutes');
+                if (startDateSelected11 && endDateSelected11) {
+                    const startDate = moment(startDateSelected11, 'DD-MM-YYYY');
+                    const endDate = moment(endDateSelected11, 'DD-MM-YYYY');
 
-                    newObj = { ...newObj, currentTime: parsedDate }
+                    // Check if the timestamp is within the selected date range
+                    const isInDateRange = parsedDate.isSameOrAfter(startDate) && parsedDate.isSameOrBefore(endDate);
+                    if (isInDateRange) {
+                        console.log('Range')
+                        if (newObj.purpose == "Heartbeat" && heartbeatIdVlaue === '' && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(heartbeatTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                            // setHeartData((prev) => [...prev, newObj])
+                            // var stillUtc = moment.utc(parsedObj.currentTime).toDate();
+                            // var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                            let parsedDate = moment(parsedObj.currentTime).add(5, 'hours').add(30, 'minutes');
 
-                    setHeartFilterData((prev) => [...prev, newObj])
+                            newObj = { ...newObj, currentTime: parsedDate }
+
+                            setHeartFilterData((prev) => [...prev, newObj])
 
 
-                } else if (newObj.purpose == "Heartbeat" && heartbeatIdVlaue === newObj.chargerId && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(heartbeatTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setHeartData((prev) => [...prev, newObj])
-                    // var stillUtc = moment.utc(parsedObj.currentTime).toDate();
-                    // var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                    let parsedDate = moment(parsedObj.currentTime).add(5, 'hours').add(30, 'minutes');
+                        } else if (newObj.purpose == "Heartbeat" && heartbeatIdVlaue === newObj.chargerId && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(heartbeatTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                            // setHeartData((prev) => [...prev, newObj])
+                            // var stillUtc = moment.utc(parsedObj.currentTime).toDate();
+                            // var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                            let parsedDate = moment(parsedObj.currentTime).add(5, 'hours').add(30, 'minutes');
 
-                    newObj = { ...newObj, currentTime: parsedDate }
+                            newObj = { ...newObj, currentTime: parsedDate }
 
-                    setHeartFilterData((prev) => [...prev, newObj])
+                            setHeartFilterData((prev) => [...prev, newObj])
+                        } else {
+                            console.log('anot')
+                        }
+
+
+
+
+                        let isMatch = (
+                            (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
+                            (moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                            (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
+                        )
+                        if (isMatch) {
+                            var stillUtc = moment.utc(newObj.currentTime).toDate();
+                            var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                            newObj = { ...newObj, timestamp: newObj.currentTime }
+                            setLoggingFilterData((prev) => [...prev, newObj])
+                        }
+                    }
+                    else {
+                        console.log(' Not Range')
+                    }
                 } else {
-                    console.log('anot')
-                }
 
+                    if (startDateSelectedLogging && endDateSelectedLogging) {
 
+                        const startDate1 = moment(startDateSelectedLogging, 'DD-MM-YYYY').startOf('day');
+                        const endDate1 = moment(endDateSelectedLogging, 'DD-MM-YYYY').endOf('day');
+                        const parsedDate1 = moment(parsedDate, 'YYYY-MM-DD').startOf('day'); // Strip time component
 
+                        // Check if the timestamp is within the selected date range
+                        const isInDateRange1 = parsedDate1.isSameOrAfter(startDate1) && parsedDate1.isSameOrBefore(endDate1);
+                        if (isInDateRange1) {
+                            setHeartFilterData((prev) => [...prev, newObj])
+                            setHeartData((prev) => [...prev, newObj])
+                            setLoggingData((prev) => [...prev, newObj])
+                        }
 
-                let isMatch = (
-                    (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
-                    (moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                    (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
-                )
-                if (isMatch) {
-                    var stillUtc = moment.utc(newObj.currentTime).toDate();
-                    var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                    newObj = { ...newObj, timestamp: newObj.currentTime }
-                    setLoggingFilterData((prev) => [...prev, newObj])
+                    }
+                    else {
+                        setHeartFilterData((prev) => [...prev, newObj]);
+                        setHeartData((prev) => [...prev, newObj]);
+                        setLoggingData((prev) => [...prev, newObj]);
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    }
+
                 }
 
             }
-
 
         });
         return () => {
@@ -250,33 +413,73 @@ const Logs = () => {
                 "responseData": responseData,
                 ...parsedObj
             };
+
+            let parsedDate = moment(parsedObj.currentTime).add(5, 'hours').add(30, 'minutes');
+
+
             if (liveSocketData) {
-                setBootData((prev) => [...prev, newObj])
-                setLoggingData((prev) => [...prev, newObj])
 
-                if (newObj.purpose == "bootNotification" && bootNotificationIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(bootNotificationTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    newObj = { ...newObj, timestamp: newObj.timestamp }
-                    setBootFilterData((prev) => [...prev, newObj])
-                } else if (newObj.purpose == "bootNotification" && bootNotificationIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(bootNotificationTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    newObj = { ...newObj, timestamp: newObj.timestamp }
-                    setBootFilterData((prev) => [...prev, newObj])
 
+                if (startDateSelectedBoot && endDateSelectedBoot) {
+                    const startDate = moment(startDateSelectedBoot, 'DD-MM-YYYY');
+                    const endDate = moment(endDateSelectedBoot, 'DD-MM-YYYY');
+
+                    // Check if the timestamp is within the selected date range
+                    const isInDateRange = parsedDate.isSameOrAfter(startDate) && parsedDate.isSameOrBefore(endDate);
+                    if (isInDateRange) {
+
+                        if (newObj.purpose == "bootNotification" && bootNotificationIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(bootNotificationTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                            newObj = { ...newObj, timestamp: newObj.timestamp }
+                            setBootFilterData((prev) => [...prev, newObj])
+                        } else if (newObj.purpose == "bootNotification" && bootNotificationIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(bootNotificationTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                            newObj = { ...newObj, timestamp: newObj.timestamp }
+                            setBootFilterData((prev) => [...prev, newObj])
+
+                        } else {
+                            console.log('cnot')
+                        }
+
+                        let isMatch = (
+                            (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
+                            (moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                            (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
+                        )
+                        if (isMatch) {
+                            var stillUtc = moment.utc(parsedObj.timestamp).toDate();
+                            var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                            newObj = { ...newObj, timestamp: newObj.timestamp }
+
+                            setLoggingFilterData((prev) => [...prev, newObj])
+                        }
+
+                    }
                 } else {
-                    console.log('cnot')
+
+                    if (startDateSelectedLogging && endDateSelectedLogging) {
+
+                        const startDate1 = moment(startDateSelectedLogging, 'DD-MM-YYYY').startOf('day');
+                        const endDate1 = moment(endDateSelectedLogging, 'DD-MM-YYYY').endOf('day');
+                        const parsedDate1 = moment(parsedDate, 'YYYY-MM-DD').startOf('day'); // Strip time component
+
+                        // Check if the timestamp is within the selected date range
+                        const isInDateRange1 = parsedDate1.isSameOrAfter(startDate1) && parsedDate1.isSameOrBefore(endDate1);
+                        if (isInDateRange1) {
+                            setBootFilterData((prev) => [...prev, newObj])
+                            setBootData((prev) => [...prev, newObj])
+                            setLoggingData((prev) => [...prev, newObj])
+                        }
+
+                    } else {
+                        setBootFilterData((prev) => [...prev, newObj]);
+                        setBootData((prev) => [...prev, newObj]);
+                        setLoggingData((prev) => [...prev, newObj]);
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    }
+
+
+
                 }
 
-                let isMatch = (
-                    (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
-                    (moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                    (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
-                )
-                if (isMatch) {
-                    var stillUtc = moment.utc(parsedObj.timestamp).toDate();
-                    var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                    newObj = { ...newObj, timestamp: newObj.timestamp }
-
-                    setLoggingFilterData((prev) => [...prev, newObj])
-                }
 
             }
 
@@ -300,80 +503,79 @@ const Logs = () => {
             };
 
             if (liveSocketData) {
+                // Convert newObj.timestamp to local time
+                let parsedDate = moment(newObj.timestamp).add(5, 'hours').add(30, 'minutes');
+                newObj = { ...newObj, timestamp: parsedDate };
 
-                setStatusData((prev) => [...prev, newObj])
-                setLoggingData((prev) => [...prev, newObj])
+                // Define formattedDate once for reuse
+                const formattedDate = parsedDate.format('DD-MM-YYYY');
+                // Only proceed with date range check if startDateSelectedStatus and endDateSelectedStatus are defined
+                if (startDateSelectedStatus && endDateSelectedStatus) {
+                    const startDate = moment(startDateSelectedStatus, 'DD-MM-YYYY');
+                    const endDate = moment(endDateSelectedStatus, 'DD-MM-YYYY');
 
-                if (newObj.purpose == "statusNotifications" && statusNotifications == null && statusNotificationsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                    // Check if the timestamp is within the selected date range
+                    const isInDateRange = parsedDate.isSameOrAfter(startDate) && parsedDate.isSameOrBefore(endDate);
 
-                    // var stillUtc = moment.utc(parsedObj.timestamp);
+                    if (isInDateRange) {
+                        // Apply logic for matching records within date range
+                        setStatusData((prev) => [...prev, newObj]);
+                        setLoggingData((prev) => [...prev, newObj]);
+                        setLoggingFilterData((prev) => [...prev, newObj]);
 
-                    // var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                    // console.log(parsedObj.timestamp, 'timestamp')
-                    let parsedDate = moment(parsedObj.timestamp).add(5, 'hours').add(30, 'minutes');
-
-                    newObj = { ...newObj, timestamp: parsedDate }
-
-                    setStatusFilterData((prev) => [...prev, newObj])
-
-                } else if (newObj.purpose == "statusNotifications" && newObj.status == statusNotifications?.value && statusNotificationsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setStatusData((prev) => [...prev, newObj])
-                    // var stillUtc = moment.utc(parsedObj.timestamp).toDate();
-                    // var local = moment(stillUtc).local();
-                    let parsedDate = moment(parsedObj.timestamp).add(5, 'hours').add(30, 'minutes');
-
-                    newObj = { ...newObj, timestamp: parsedDate }
-
-                    setStatusFilterData((prev) => [...prev, newObj])
-
-                }
-                else if (newObj.purpose == "statusNotifications" && newObj.status == statusNotifications?.value && statusNotificationsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setStatusData((prev) => [...prev, newObj])
-                    // var stillUtc = moment.utc(parsedObj.timestamp).toDate();
-                    // var local = moment(stillUtc).local();
-                    let parsedDate = moment(parsedObj.timestamp).add(5, 'hours').add(30, 'minutes');
-
-                    // Add 5 hours and 30 minutes
-
-                    newObj = { ...newObj, timestamp: parsedDate }
-
-
-
-                    setStatusFilterData((prev) => [...prev, newObj])
-
+                        // Status Notifications Conditions
+                        if (
+                            newObj.purpose === "statusNotifications" &&
+                            statusNotifications == null &&
+                            statusNotificationsIdVlaue === '' &&
+                            formattedDate === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')
+                        ) {
+                            setStatusFilterData((prev) => [...prev, newObj]);
+                        } else if (
+                            newObj.purpose === "statusNotifications" &&
+                            newObj.status === statusNotifications?.value &&
+                            statusNotificationsIdVlaue === newObj.chargerId &&
+                            formattedDate === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')
+                        ) {
+                            setStatusFilterData((prev) => [...prev, newObj]);
+                        } else if (
+                            newObj.purpose === "statusNotifications" &&
+                            newObj.status === statusNotifications?.value &&
+                            statusNotificationsIdVlaue === '' &&
+                            formattedDate === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')
+                        ) {
+                            setStatusFilterData((prev) => [...prev, newObj]);
+                        } else {
+                            console.log('No match for status notification conditions');
+                        }
+                    }
                 } else {
-                    console.log('not')
+                    if (startDateSelectedLogging && endDateSelectedLogging) {
+
+                        const startDate1 = moment(startDateSelectedLogging, 'DD-MM-YYYY').startOf('day');
+                        const endDate1 = moment(endDateSelectedLogging, 'DD-MM-YYYY').endOf('day');
+                        const parsedDate1 = moment(parsedDate, 'YYYY-MM-DD').startOf('day'); // Strip time component
+
+                        // Check if the timestamp is within the selected date range
+                        const isInDateRange1 = parsedDate1.isSameOrAfter(startDate1) && parsedDate1.isSameOrBefore(endDate1);
+                        if (isInDateRange1) {
+                            setStatusData((prev) => [...prev, newObj]);
+                            setLoggingData((prev) => [...prev, newObj]);
+                            setLoggingFilterData((prev) => [...prev, newObj]);
+                        }
+
+                    } else {
+                        setStatusFilterData((prev) => [...prev, newObj]);
+                        setStatusData((prev) => [...prev, newObj]);
+                        setLoggingData((prev) => [...prev, newObj]);
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    }
+                    // When date range is not specified, handle newObj without date filtering
+
                 }
-                // let isMatch = (
-                //     (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
-                //     (newObj?.timestamp.split(' ')[0] === moment(logsTabsFilterDate).format('DD-MM-YYYY') || newObj?.timestamp?.split(' ')[0] === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                //     (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
-                // )
-
-                // if (isMatch) {
-
-                setLoggingFilterData((prev) => [...prev, newObj])
-                // }
-
-
-
-                // if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                //     setLoggingData((prev) => [...prev, newObj])
-                //     setLoggingFilterData((prev) => [...prev, newObj])
-
-                // } else if (newObj.purpose == logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                //     setLoggingData((prev) => [...prev, newObj])
-                //     setLoggingFilterData((prev) => [...prev, newObj])
-
-                // }
-                // else if (newObj.purpose == logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                //     setLoggingData((prev) => [...prev, newObj])
-                //     setLoggingFilterData((prev) => [...prev, newObj])
-
-                // } else {
-                // }
-                // setStatusFilterData(customerData)
             }
+
+
         });
         return () => {
             socket.off('statusNotificationsWEB');
@@ -419,62 +621,98 @@ const Logs = () => {
             if (liveSocketData) {
 
                 let fullDate = moment(remoteStartTabsFilterDate[0]).format('DD-MM-YYYY');
-                let queryParams = '';
+                let parsedDate = moment(newObj.timeStamp).add(5, 'hours').add(30, 'minutes');
 
-                if (fullDate) {
-                    queryParams += `date=${fullDate}&`;
+                if (startDateSelectedStart && endDateSelectedStart) {
+                    const startDate = moment(startDateSelectedStart, 'DD-MM-YYYY');
+                    const endDate = moment(endDateSelectedStart, 'DD-MM-YYYY');
+
+                    // Check if the timestamp is within the selected date range
+                    const isInDateRange = parsedDate.isSameOrAfter(startDate) && parsedDate.isSameOrBefore(endDate);
+
+                    if (isInDateRange) {
+
+
+                        let queryParams = '';
+
+                        if (fullDate) {
+                            queryParams += `date=${fullDate}&`;
+                        }
+
+                        if (activeKey) {
+                            queryParams += `purpose=${activeKey}&`;
+                        }
+
+                        if (remoteStartIdVlaue) {
+                            queryParams += `chargerId=${remoteStartIdVlaue}&`;
+                        }
+
+                        if (remoteStartStatus) {
+                            queryParams += `status=${remoteStartStatus.value}&`;
+                        }
+
+                        if (remoteStartTransactionIdVlaue) {
+                            queryParams += `transactionId=${remoteStartTransactionIdVlaue}&`;
+                        }
+
+                        if (remoteStartRfidTag) {
+                            queryParams += `idTag=${remoteStartRfidTag}&`;
+                        }
+
+                        // Remove trailing '&' if there are any parameters
+                        queryParams = queryParams.length > 0 ? `?${queryParams.slice(0, -1)}` : '';
+
+                        // Convert query parameters string to object
+                        const queryParamsObject = queryParamsToObject(queryParams);
+                        let isMatch = (queryParamsObject?.chargerId === newObj?.chargerId || queryParamsObject.chargerId === undefined) &&
+                            queryParamsObject?.date === moment(newObj?.timeStamp).format('DD-MM-YYYY') &&
+                            (queryParamsObject?.status === newObj?.status || queryParamsObject.status === undefined) &&
+                            (queryParamsObject?.idTag === newObj?.idTag || queryParamsObject.idTag === undefined) &&
+                            (queryParamsObject?.transactionId === newObj?.transactionId || queryParamsObject.transactionId === undefined);
+                        if (isMatch) {
+                            // setRemoteStartData((prev) => [...prev, newObj])
+                            newObj.timestamp = newObj.timeStamp;
+                            var stillUtc = moment.utc(newObj.timestamp).toDate();
+                            var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                            newObj = { ...newObj, timestamp: newObj.timestamp }
+
+                            setStartTraFilterData((prev) => [...prev, newObj])
+
+                        }
+
+
+                        let isMatch1 = (
+                            (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
+                            (newObj?.timestamp.split(' ')[0] === moment(logsTabsFilterDate).format('DD-MM-YYYY') || newObj?.timestamp.split(' ')[0] === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                            (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
+                        )
+                        // if (isMatch1) {
+                        setLoggingFilterData((prev) => [...prev, newObj])
+                        // }
+                    }
+                } else {
+                    if (startDateSelectedLogging && endDateSelectedLogging) {
+
+                        const startDate1 = moment(startDateSelectedLogging, 'DD-MM-YYYY').startOf('day');
+                        const endDate1 = moment(endDateSelectedLogging, 'DD-MM-YYYY').endOf('day');
+                        const parsedDate1 = moment(parsedDate, 'YYYY-MM-DD').startOf('day'); // Strip time component
+
+                        // Check if the timestamp is within the selected date range
+                        const isInDateRange1 = parsedDate1.isSameOrAfter(startDate1) && parsedDate1.isSameOrBefore(endDate1);
+                        if (isInDateRange1) {
+                            setStartTraFilterData((prev) => [...prev, newObj])
+                            setRemoteStartData((prev) => [...prev, newObj])
+                            setLoggingData((prev) => [...prev, newObj])
+                        }
+
+                    } else {
+                        setStartTraFilterData((prev) => [...prev, newObj]);
+                        setRemoteStartData((prev) => [...prev, newObj]);
+                        setLoggingData((prev) => [...prev, newObj]);
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    }
                 }
 
-                if (activeKey) {
-                    queryParams += `purpose=${activeKey}&`;
-                }
-
-                if (remoteStartIdVlaue) {
-                    queryParams += `chargerId=${remoteStartIdVlaue}&`;
-                }
-
-                if (remoteStartStatus) {
-                    queryParams += `status=${remoteStartStatus.value}&`;
-                }
-
-                if (remoteStartTransactionIdVlaue) {
-                    queryParams += `transactionId=${remoteStartTransactionIdVlaue}&`;
-                }
-
-                if (remoteStartRfidTag) {
-                    queryParams += `idTag=${remoteStartRfidTag}&`;
-                }
-
-                // Remove trailing '&' if there are any parameters
-                queryParams = queryParams.length > 0 ? `?${queryParams.slice(0, -1)}` : '';
-
-                // Convert query parameters string to object
-                const queryParamsObject = queryParamsToObject(queryParams);
-                let isMatch = (queryParamsObject?.chargerId === newObj?.chargerId || queryParamsObject.chargerId === undefined) &&
-                    queryParamsObject?.date === moment(newObj?.timeStamp).format('DD-MM-YYYY') &&
-                    (queryParamsObject?.status === newObj?.status || queryParamsObject.status === undefined) &&
-                    (queryParamsObject?.idTag === newObj?.idTag || queryParamsObject.idTag === undefined) &&
-                    (queryParamsObject?.transactionId === newObj?.transactionId || queryParamsObject.transactionId === undefined);
-                if (isMatch) {
-                    // setRemoteStartData((prev) => [...prev, newObj])
-                    newObj.timestamp = newObj.timeStamp;
-                    var stillUtc = moment.utc(newObj.timestamp).toDate();
-                    var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                    newObj = { ...newObj, timestamp: newObj.timestamp }
-
-                    setStartTraFilterData((prev) => [...prev, newObj])
-
-                }
-
-
-                let isMatch1 = (
-                    (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
-                    (newObj?.timestamp.split(' ')[0] === moment(logsTabsFilterDate).format('DD-MM-YYYY') || newObj?.timestamp.split(' ')[0] === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                    (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
-                )
-                // if (isMatch1) {
-                setLoggingFilterData((prev) => [...prev, newObj])
-                // }
 
             }
         });
@@ -500,6 +738,7 @@ const Logs = () => {
                     // value: Math.round(da[0].value),
 
                     value: da.length > 0 ? `${Math.round(da[0].value)}${percentValue ? ` (${percentValue.value})%` : ''}` : undefined,
+                    percent: percentValue ? ` ${percentValue.value}%` : undefined,
                     "requestData": res,
 
                 }
@@ -515,53 +754,91 @@ const Logs = () => {
                     if (item1.unit === 'Wh' && item1.context !== "Sample.Clock") {
                         if (liveSocketData) {
 
-                            if (meterValuesTransactionId == '' && meterValuesId === '' && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                                // setMeterValueData((prev) => [...prev, newObj1])
-                                var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
-                                var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                                newObj1 = { ...newObj1, timeStamp: JSON.parse(res).timeStamp }
-                                setMeterFilterData((prev) => [...prev, newObj1])
+
+                            let parsedDate = moment(JSON.parse(res).timeStamp).add(5, 'hours').add(30, 'minutes');
+
+                            if (startDateSelectedMeter && endDateSelectedMeter) {
+                                const startDate = moment(startDateSelectedMeter, 'DD-MM-YYYY');
+                                const endDate = moment(endDateSelectedMeter, 'DD-MM-YYYY');
+
+                                // Check if the timestamp is within the selected date range
+                                const isInDateRange = parsedDate.isSameOrAfter(startDate) && parsedDate.isSameOrBefore(endDate);
+
+                                if (isInDateRange) {
+
+                                    if (meterValuesTransactionId == '' && meterValuesId === '' && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                                        // setMeterValueData((prev) => [...prev, newObj1])
+                                        var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
+                                        var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                                        newObj1 = { ...newObj1, timeStamp: JSON.parse(res).timeStamp }
+                                        setMeterFilterData((prev) => [...prev, newObj1])
 
 
-                            } else if (JSON.parse(res).transactionId.toString() !== meterValuesTransactionId.toString() && meterValuesId === JSON.parse(res).station && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                                // setMeterValueData((prev) => [...prev, newObj1])
-                                var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
-                                var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                                newObj1 = { ...newObj1, timeStamp: JSON.parse(res).timeStamp }
-                                setMeterFilterData((prev) => [...prev, newObj1])
+                                    } else if (JSON.parse(res).transactionId.toString() !== meterValuesTransactionId.toString() && meterValuesId === JSON.parse(res).station && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                                        // setMeterValueData((prev) => [...prev, newObj1])
+                                        var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
+                                        var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                                        newObj1 = { ...newObj1, timeStamp: JSON.parse(res).timeStamp }
+                                        setMeterFilterData((prev) => [...prev, newObj1])
 
-                            }
-                            else if (JSON.parse(res).transactionId.toString() === meterValuesTransactionId.toString() && meterValuesId === '' && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                                // setMeterValueData((prev) => [...prev, newObj1])
-                                var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
-                                var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                                newObj1 = { ...newObj1, timeStamp: JSON.parse(res).timeStamp }
-                                setMeterFilterData((prev) => [...prev, newObj1])
-
-
-                            } else if (JSON.parse(res).transactionId.toString() === meterValuesTransactionId.toString() && meterValuesId === JSON.parse(res).station && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                                // setMeterValueData((prev) => [...prev, newObj1])
-                                var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
-                                var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                                newObj1 = { ...newObj1, timeStamp: JSON.parse(res).timeStamp }
-                                setMeterFilterData((prev) => [...prev, newObj1])
+                                    }
+                                    else if (JSON.parse(res).transactionId.toString() === meterValuesTransactionId.toString() && meterValuesId === '' && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                                        // setMeterValueData((prev) => [...prev, newObj1])
+                                        var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
+                                        var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                                        newObj1 = { ...newObj1, timeStamp: JSON.parse(res).timeStamp }
+                                        setMeterFilterData((prev) => [...prev, newObj1])
 
 
+                                    } else if (JSON.parse(res).transactionId.toString() === meterValuesTransactionId.toString() && meterValuesId === JSON.parse(res).station && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                                        // setMeterValueData((prev) => [...prev, newObj1])
+                                        var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
+                                        var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                                        newObj1 = { ...newObj1, timeStamp: JSON.parse(res).timeStamp }
+                                        setMeterFilterData((prev) => [...prev, newObj1])
+
+
+                                    } else {
+                                        console.log('fnot')
+                                    }
+
+                                    let isMatch = (
+                                        (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
+                                        (moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                                        (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
+                                    )
+                                    // if (isMatch) {
+                                    var stillUtc = moment.utc(newObj.timeStamp).toDate();
+                                    var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                                    newObj = { ...newObj, timestamp: newObj.timeStamp }
+                                    setLoggingFilterData((prev) => [...prev, newObj])
+                                    // }
+                                }
                             } else {
-                                console.log('fnot')
+                                if (startDateSelectedLogging && endDateSelectedLogging) {
+
+                                    const startDate1 = moment(startDateSelectedLogging, 'DD-MM-YYYY').startOf('day');
+                                    const endDate1 = moment(endDateSelectedLogging, 'DD-MM-YYYY').endOf('day');
+                                    const parsedDate1 = moment(parsedDate, 'YYYY-MM-DD').startOf('day'); // Strip time component
+
+                                    // Check if the timestamp is within the selected date range
+                                    const isInDateRange1 = parsedDate1.isSameOrAfter(startDate1) && parsedDate1.isSameOrBefore(endDate1);
+                                    if (isInDateRange1) {
+                                        setMeterFilterData((prev) => [...prev, newObj])
+                                        setMeterValueData((prev) => [...prev, newObj])
+                                        setLoggingData((prev) => [...prev, newObj])
+                                    }
+
+                                } else {
+                                    setMeterFilterData((prev) => [...prev, newObj]);
+                                    setMeterValueData((prev) => [...prev, newObj]);
+                                    setLoggingData((prev) => [...prev, newObj]);
+                                    setLoggingFilterData((prev) => [...prev, newObj]);
+                                }
                             }
 
-                            let isMatch = (
-                                (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
-                                (moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                                (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
-                            )
-                            // if (isMatch) {
-                            var stillUtc = moment.utc(newObj.timeStamp).toDate();
-                            var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                            newObj = { ...newObj, timestamp: newObj.timeStamp }
-                            setLoggingFilterData((prev) => [...prev, newObj])
-                            // }
+
+
 
                         }
                     }
@@ -596,59 +873,96 @@ const Logs = () => {
 
                 if (liveSocketData) {
                     let fullDate = moment(remoteStopTabsFilterDate[0]).format('DD-MM-YYYY');
-                    let queryParams = '';
 
-                    if (fullDate) {
-                        queryParams += `date=${fullDate}&`;
+
+                    let parsedDate = moment(newObj.timeStamp).add(5, 'hours').add(30, 'minutes');
+
+                    if (endDateSelectedStop && endDateSelectedStop) {
+                        const startDate = moment(endDateSelectedStop, 'DD-MM-YYYY');
+                        const endDate = moment(endDateSelectedStop, 'DD-MM-YYYY');
+
+                        // Check if the timestamp is within the selected date range
+                        const isInDateRange = parsedDate.isSameOrAfter(startDate) && parsedDate.isSameOrBefore(endDate);
+
+                        if (isInDateRange) {
+                            let queryParams = '';
+
+                            if (fullDate) {
+                                queryParams += `date=${fullDate}&`;
+                            }
+
+                            if (activeKey) {
+                                queryParams += `purpose=${activeKey}&`;
+                            }
+
+                            if (remoteStopIdVlaue) {
+                                queryParams += `chargerId=${remoteStopIdVlaue}&`;
+                            }
+
+                            if (remoteStopStatus) {
+                                queryParams += `status=${remoteStopStatus.value}&`;
+                            }
+
+                            if (remoteStopTransactionIdVlaue) {
+                                queryParams += `transactionId=${remoteStopTransactionIdVlaue}&`;
+                            }
+
+                            // Remove trailing '&' if there are any parameters
+                            queryParams = queryParams.length > 0 ? `?${queryParams.slice(0, -1)}` : '';
+
+
+
+                            const queryParamsObject = queryParamsToObject(queryParams);
+
+                            let isMatch = (queryParamsObject?.chargerId === newObj?.chargerId || queryParamsObject.chargerId === undefined) &&
+                                queryParamsObject?.date === moment(newObj?.timeStamp).format('DD-MM-YYYY') &&
+                                (queryParamsObject?.status === newObj?.status || queryParamsObject.status === undefined) &&
+                                (queryParamsObject?.transactionId === newObj?.transactionId || queryParamsObject.transactionId === undefined);
+
+                            var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
+                            var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                            newObj = { ...newObj, timeStamp: JSON.parse(res).timeStamp }
+
+                            if (isMatch) {
+                                setStopTraFilterData((prev) => [...prev, newObj])
+                            }
+
+
+                            let isMatch1 = (
+                                (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
+                                (moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                                (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
+                            )
+                            var stillUtc = moment.utc(newObj.timestamp).toDate();
+                            var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
+                            newObj = { ...newObj, timestamp: newObj.timestamp }
+                            // if (isMatch1) {
+                            setLoggingFilterData((prev) => [...prev, newObj])
+                        }
+                    } else {
+                        if (startDateSelectedLogging && endDateSelectedLogging) {
+
+                            const startDate1 = moment(startDateSelectedLogging, 'DD-MM-YYYY').startOf('day');
+                            const endDate1 = moment(endDateSelectedLogging, 'DD-MM-YYYY').endOf('day');
+                            const parsedDate1 = moment(parsedDate, 'YYYY-MM-DD').startOf('day'); // Strip time component
+
+                            // Check if the timestamp is within the selected date range
+                            const isInDateRange1 = parsedDate1.isSameOrAfter(startDate1) && parsedDate1.isSameOrBefore(endDate1);
+                            if (isInDateRange1) {
+                                setStopTraFilterData((prev) => [...prev, newObj])
+                                setRemoteStopData((prev) => [...prev, newObj])
+                                setLoggingFilterData((prev) => [...prev, newObj])
+                            }
+
+                        } else {
+                            setStopTraFilterData((prev) => [...prev, newObj]);
+                            setRemoteStopData((prev) => [...prev, newObj]);
+                            setLoggingData((prev) => [...prev, newObj]);
+                            setLoggingFilterData((prev) => [...prev, newObj]);
+                        }
                     }
 
-                    if (activeKey) {
-                        queryParams += `purpose=${activeKey}&`;
-                    }
 
-                    if (remoteStopIdVlaue) {
-                        queryParams += `chargerId=${remoteStopIdVlaue}&`;
-                    }
-
-                    if (remoteStopStatus) {
-                        queryParams += `status=${remoteStopStatus.value}&`;
-                    }
-
-                    if (remoteStopTransactionIdVlaue) {
-                        queryParams += `transactionId=${remoteStopTransactionIdVlaue}&`;
-                    }
-
-                    // Remove trailing '&' if there are any parameters
-                    queryParams = queryParams.length > 0 ? `?${queryParams.slice(0, -1)}` : '';
-
-
-
-                    const queryParamsObject = queryParamsToObject(queryParams);
-
-                    let isMatch = (queryParamsObject?.chargerId === newObj?.chargerId || queryParamsObject.chargerId === undefined) &&
-                        queryParamsObject?.date === moment(newObj?.timeStamp).format('DD-MM-YYYY') &&
-                        (queryParamsObject?.status === newObj?.status || queryParamsObject.status === undefined) &&
-                        (queryParamsObject?.transactionId === newObj?.transactionId || queryParamsObject.transactionId === undefined);
-
-                    var stillUtc = moment.utc(JSON.parse(res).timeStamp).toDate();
-                    var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                    newObj = { ...newObj, timeStamp: JSON.parse(res).timeStams }
-
-                    if (isMatch) {
-                        setStopTraFilterData((prev) => [...prev, newObj])
-                    }
-
-
-                    let isMatch1 = (
-                        (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
-                        (moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                        (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
-                    )
-                    var stillUtc = moment.utc(newObj.timestamp).toDate();
-                    var local = moment(stillUtc).local().format('DD-MM-YYYY HH:mm:ss');
-                    newObj = { ...newObj, timestamp: newObj.timestamp }
-                    // if (isMatch1) {
-                    setLoggingFilterData((prev) => [...prev, newObj])
                     // }
                 }
             }
@@ -924,11 +1238,25 @@ const Logs = () => {
 
     const statusNotificationNextPage = async (data) => {
 
+
+        // let fullDate = moment(startDateSelectedStatus).format('DD-MM-YYYY');
+        let fullDate = moment(statusNotificationsTabsFilterDate[0]).format("DD-MM-YYYY");
+        if (startDateSelectedStatus) {
+            fullDate = moment(startDateSelectedStatus).format('DD-MM-YYYY');
+
+        }
+        let endDate;
+        if (endDateSelectedStatus) {
+            endDate = moment(endDateSelectedStatus).format('DD-MM-YYYY');
+
+        }
+
+
         setCurrentPageIndex(currentPageIndex + 1)
         setSkipPageSize((currentPageIndex) * currentPageSize)
         setCurrentPayloadData([`?date=${moment(statusNotificationsTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=statusNotifications`])
 
-        let queryParams = `?date=${moment(statusNotificationsTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=statusNotifications&limit=${currentPageSize}&skip=${currentPageIndex * currentPageSize}`
+        let queryParams = `?date=${fullDate}&purpose=statusNotifications&limit=${currentPageSize}&skip=${currentPageIndex * currentPageSize}`
         if (statusNotificationsIdVlaue && statusNotificationsIdVlaue != '') {
             queryParams += `&chargerId=${statusNotificationsIdVlaue}`
         }
@@ -936,6 +1264,13 @@ const Logs = () => {
         if (statusNotifications && statusNotifications != null) {
             queryParams += `&status=${statusNotifications.value}`
         }
+
+        if (endDateSelectedStatus) {
+            queryParams += `&endDate=${endDate}`
+
+        }
+
+
 
         dispatch(allLogs(queryParams, (response) => {
 
@@ -947,19 +1282,40 @@ const Logs = () => {
     }
 
     const statusNotificationPrevPage = async (data) => {
+
+        // let fullDate = moment(startDateSelectedStatus).format('DD-MM-YYYY');
+        let fullDate = moment(statusNotificationsTabsFilterDate[0]).format("DD-MM-YYYY");
+        if (startDateSelectedStatus) {
+            fullDate = moment(startDateSelectedStatus).format('DD-MM-YYYY');
+
+        }
+        let endDate;
+        if (endDateSelectedStatus) {
+            endDate = moment(endDateSelectedStatus).format('DD-MM-YYYY');
+
+        }
+
+
+
+
         setSkipPageSize(((currentPageIndex - 2) * currentPageSize))
         setCurrentPageIndex(currentPageIndex - 1)
 
         setCurrentPayloadData([`?date=${moment(statusNotificationsTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=statusNotifications`])
 
 
-        let queryParams = `?date=${moment(statusNotificationsTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=statusNotifications&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+        let queryParams = `?date=${fullDate}&purpose=statusNotifications&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
         if (statusNotificationsIdVlaue && statusNotificationsIdVlaue != '') {
             queryParams += `&chargerId=${statusNotificationsIdVlaue}`
         }
 
         if (statusNotifications && statusNotifications != null) {
             queryParams += `&status=${statusNotifications.value}`
+        }
+
+        if (endDateSelectedStatus) {
+            queryParams += `&endDate=${endDate}`
+
         }
 
 
@@ -973,12 +1329,14 @@ const Logs = () => {
     }
 
     const heartBeatNextPage = async (data) => {
+        let endDate = moment(endDateSelected11).format('DD-MM-YYYY');
+        let fullDate = moment(startDateSelected11).format('DD-MM-YYYY');
 
         setCurrentPageIndex(currentPageIndex + 1)
         setSkipPageSize((currentPageIndex) * currentPageSize)
-        setCurrentPayloadData([`?date=${moment(heartbeatTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=Heartbeat`])
+        setCurrentPayloadData([`?date=${fullDate}&endDate=${endDate}&purpose=Heartbeat`])
 
-        let queryParams = `?date=${moment(heartbeatTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=Heartbeat&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+        let queryParams = `?date=${fullDate}&endDate=${endDate}&purpose=Heartbeat&limit=${currentPageSize}&skip=${((currentPageIndex) * currentPageSize)}`
         if (heartbeatIdVlaue && heartbeatIdVlaue != '') {
             queryParams += `&chargerId=${heartbeatIdVlaue}`
         }
@@ -1002,8 +1360,11 @@ const Logs = () => {
         setSkipPageSize(((currentPageIndex - 2) * currentPageSize))
         setCurrentPageIndex(currentPageIndex - 1)
 
-        setCurrentPayloadData([`?date=${moment(heartbeatTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=Heartbeat`])
-        let queryParams = `?date=${moment(heartbeatTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=Heartbeat&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+        let endDate = moment(endDateSelected11).format('DD-MM-YYYY');
+        let fullDate = moment(startDateSelected11).format('DD-MM-YYYY');
+
+        setCurrentPayloadData([`?date=${fullDate}&endDate=${endDate}&purpose=Heartbeat`])
+        let queryParams = `?date=${fullDate}&endDate=${endDate}&purpose=Heartbeat&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
         if (heartbeatIdVlaue) {
             queryParams += `&chargerId=${heartbeatIdVlaue}`
         }
@@ -1026,11 +1387,12 @@ const Logs = () => {
 
         setCurrentPageIndex(currentPageIndex + 1)
         setSkipPageSize((currentPageIndex) * currentPageSize)
-
+        let endDate = moment(endDateSelectedBoot).format('DD-MM-YYYY');
+        let fullDate = moment(startDateSelectedBoot).format('DD-MM-YYYY');
 
         setCurrentPayloadData([`?date=${moment(bootNotificationTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=bootNotification`])
 
-        let queryParams = `?date=${moment(bootNotificationTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=bootNotification&limit=${currentPageSize}&skip=${currentPageIndex * currentPageSize}`
+        let queryParams = `?date=${fullDate}&endDate=${endDate}&purpose=bootNotification&limit=${currentPageSize}&skip=${currentPageIndex * currentPageSize}`
         if (bootNotificationIdVlaue) {
             queryParams += `&chargerId=${bootNotificationIdVlaue}`
         }
@@ -1047,9 +1409,10 @@ const Logs = () => {
     const bootPrevPage = async (data) => {
         setSkipPageSize(((currentPageIndex - 2) * currentPageSize))
         setCurrentPageIndex(currentPageIndex - 1)
-
+        let endDate = moment(endDateSelectedBoot).format('DD-MM-YYYY');
+        let fullDate = moment(startDateSelectedBoot).format('DD-MM-YYYY');
         setCurrentPayloadData([`?date=${moment(bootNotificationTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=bootNotification`])
-        let queryParams = `?date=${moment(bootNotificationTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=bootNotification&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+        let queryParams = `?date=${fullDate}&endDate=${endDate}&purpose=bootNotification&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
         if (bootNotificationIdVlaue) {
             queryParams += `&chargerId=${bootNotificationIdVlaue}`
         }
@@ -1065,13 +1428,32 @@ const Logs = () => {
 
 
     const loggingNextPage = async (data) => {
+        let fullDate = moment(logsTabsFilterDate[0]).format("DD-MM-YYYY")
 
         setCurrentPageIndex(currentPageIndex + 1)
         setSkipPageSize((currentPageIndex) * currentPageSize)
 
-        setCurrentPayloadData([`?date=${moment(logsTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=`])
+        setCurrentPayloadData([`?date=${fullDate}&purpose=`])
 
-        let queryParams = `?date=${moment(logsTabsFilterDate[0]).format("DD-MM-YYYY")}&limit=${currentPageSize}&skip=${currentPageIndex * currentPageSize}`
+
+        if (startDateSelectedLogging) {
+            fullDate = moment(startDateSelectedLogging).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedLogging) {
+            endDate = moment(endDateSelectedLogging).format('DD-MM-YYYY');
+        }
+
+
+
+        let queryParams = `?date=${fullDate}&limit=${currentPageSize}&skip=${currentPageIndex * currentPageSize}`
+
+        if (endDateSelectedLogging) {
+            queryParams += `&endDate=${endDate}`;
+
+        }
+
         if (logsAction) {
             queryParams += `&purpose=${logsAction.value}`;
 
@@ -1095,8 +1477,25 @@ const Logs = () => {
         setSkipPageSize(((currentPageIndex - 2) * currentPageSize))
         setCurrentPageIndex(currentPageIndex - 1)
 
-        setCurrentPayloadData([`?date=${moment(logsTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=`])
-        let queryParams = `?date=${moment(logsTabsFilterDate[0]).format("DD-MM-YYYY")}&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+
+        let fullDate = moment(logsTabsFilterDate[0]).format("DD-MM-YYYY");
+        if (startDateSelectedLogging) {
+            fullDate = moment(startDateSelectedLogging).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedLogging) {
+            endDate = moment(endDateSelectedLogging).format('DD-MM-YYYY');
+        }
+
+
+
+        setCurrentPayloadData([`?date=${fullDate}&purpose=`])
+        let queryParams = `?date=${fullDate}&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+        if (endDateSelectedLogging) {
+            queryParams += `&endDate=${endDate}`;
+        }
+
         if (logsAction) {
             queryParams += `&purpose=${logsAction.value}`;
 
@@ -1122,15 +1521,23 @@ const Logs = () => {
         setCurrentPayloadData([`?date=${moment(remoteStartTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=RemoteStart`])
 
 
-
+        // let fullDate = moment(startDateSelectedStatus).format('DD-MM-YYYY');
         let fullDate = moment(remoteStartTabsFilterDate[0]).format('DD-MM-YYYY');
-        let queryParams = `?date=${moment(remoteStartTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=RemoteStart`
+        if (startDateSelectedStart) {
+            fullDate = moment(startDateSelectedStart).format('DD-MM-YYYY');
+        }
 
+        let endDate;
+        if (endDateSelectedStart) {
+            endDate = moment(endDateSelectedStart).format('DD-MM-YYYY');
+        }
 
+        let queryParams = `?date=${fullDate}&purpose=RemoteStart`
 
+        if (endDateSelectedStart) {
+            queryParams += `&endDate=${endDate}`
 
-
-
+        }
         if (remoteStartIdVlaue) {
             queryParams += `&chargerId=${remoteStartIdVlaue}`;
         }
@@ -1162,19 +1569,26 @@ const Logs = () => {
 
     const remoteStartPrevPage = async (data) => {
 
+
+        // let fullDate = moment(startDateSelectedStatus).format('DD-MM-YYYY');
+        let fullDate = moment(remoteStartTabsFilterDate[0]).format('DD-MM-YYYY');
+        if (startDateSelectedStart) {
+            fullDate = moment(startDateSelectedStart).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedStart) {
+            endDate = moment(endDateSelectedStart).format('DD-MM-YYYY');
+        }
+
+
         // setSkipPageSize(currentPageSize - skipPageSize)
         setSkipPageSize(((currentPageIndex - 2) * currentPageSize))
         setCurrentPageIndex(currentPageIndex - 1)
 
         setCurrentPayloadData([`?date=${moment(remoteStartTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=RemoteStart`])
 
-
-
-
-        let fullDate = moment(remoteStartTabsFilterDate[0]).format('DD-MM-YYYY');
-        let queryParams = `?date=${moment(remoteStartTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=RemoteStart`
-
-
+        let queryParams = `?date=${fullDate}&purpose=RemoteStart`
 
         if (remoteStartIdVlaue) {
             queryParams += `&chargerId=${remoteStartIdVlaue}`;
@@ -1191,7 +1605,10 @@ const Logs = () => {
         if (remoteStartRfidTag) {
             queryParams += `&idTag=${remoteStartRfidTag}`;
         }
+        if (endDateSelectedStart) {
+            queryParams += `&endDate=${endDate}`
 
+        }
 
         queryParams += `&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
 
@@ -1211,13 +1628,28 @@ const Logs = () => {
         setSkipPageSize((currentPageIndex) * currentPageSize)
         setCurrentPayloadData([`?date=${moment(meterValuesTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=meterValue`])
 
-        let queryParams = `?date=${moment(meterValuesTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=meterValue&limit=${currentPageSize}&skip=${currentPageIndex * currentPageSize}`
+        let fullDate = moment(meterValuesTabsFilterDate[0]).format("DD-MM-YYYY");
+        if (startDateSelectedMeter) {
+            fullDate = moment(startDateSelectedMeter).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedMeter) {
+            endDate = moment(endDateSelectedMeter).format('DD-MM-YYYY');
+        }
+
+
+        let queryParams = `?date=${fullDate}&purpose=meterValue&limit=${currentPageSize}&skip=${currentPageIndex * currentPageSize}`
         if (meterValuesId) {
             queryParams += `&chargerId=${meterValuesId}`;
         }
 
         if (meterValuesTransactionId) {
             queryParams += `&transactionId=${meterValuesTransactionId}`;
+        }
+
+        if (endDateSelectedMeter) {
+            queryParams += `&endDate=${endDate}`;
         }
 
 
@@ -1248,15 +1680,27 @@ const Logs = () => {
         setCurrentPageIndex(currentPageIndex - 1)
 
         setCurrentPayloadData([`?date=${moment(meterValuesTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=meterValue`])
+        let fullDate = moment(meterValuesTabsFilterDate[0]).format("DD-MM-YYYY");
+        if (startDateSelectedMeter) {
+            fullDate = moment(startDateSelectedMeter).format('DD-MM-YYYY');
+        }
 
+        let endDate;
+        if (endDateSelectedMeter) {
+            endDate = moment(endDateSelectedMeter).format('DD-MM-YYYY');
+        }
 
-        let queryParams = `?date=${moment(meterValuesTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=meterValue&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+        let queryParams = `?date=${fullDate}&purpose=meterValue&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
         if (meterValuesId) {
             queryParams += `&chargerId=${meterValuesId}`;
         }
 
         if (meterValuesTransactionId) {
             queryParams += `&transactionId=${meterValuesTransactionId}`;
+        }
+
+        if (endDateSelectedMeter) {
+            queryParams += `&endDate=${endDate}`;
         }
 
         dispatch(allLogs(queryParams, (response) => {
@@ -1284,8 +1728,23 @@ const Logs = () => {
         setCurrentPageIndex(currentPageIndex + 1)
         setSkipPageSize((currentPageIndex) * currentPageSize)
 
+        let fullDate = moment(remoteStopTabsFilterDate[0]).format("DD-MM-YYYY")
+
+        if (startDateSelectedStop) {
+            fullDate = moment(startDateSelectedStop).format('DD-MM-YYYY');
+        }
+        let endDate;
+        if (endDateSelectedStop) {
+            endDate = moment(endDateSelectedStop).format('DD-MM-YYYY');
+        }
+
         setCurrentPayloadData([`?date=${moment(remoteStopTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=remoteStop`])
-        let queryParams = `?date=${moment(remoteStopTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=remoteStop&limit=${currentPageSize}&skip=${currentPageIndex * skipPageSize}`
+        let queryParams = `?date=${fullDate}&purpose=remoteStop&limit=${currentPageSize}&skip=${currentPageIndex * skipPageSize}`
+
+
+        if (endDateSelectedStop) {
+            queryParams += `&endDate=${endDate}`;
+        }
 
         if (remoteStopIdVlaue) {
             queryParams += `&chargerId=${remoteStopIdVlaue}`;
@@ -1315,11 +1774,25 @@ const Logs = () => {
 
         setSkipPageSize(((currentPageIndex - 2) * currentPageSize))
         setCurrentPageIndex(currentPageIndex - 1)
+        let fullDate = moment(remoteStopTabsFilterDate[0]).format("DD-MM-YYYY")
+        setCurrentPayloadData([`?date=${fullDate}&purpose=remoteStop`])
 
-        setCurrentPayloadData([`?date=${moment(remoteStopTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=remoteStop`])
+        if (startDateSelectedStop) {
+            fullDate = moment(startDateSelectedStop).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedStop) {
+            endDate = moment(endDateSelectedStop).format('DD-MM-YYYY');
+        }
 
 
-        let queryParams = `?date=${moment(remoteStopTabsFilterDate[0]).format("DD-MM-YYYY")}&purpose=remoteStop&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+
+        let queryParams = `?date=${fullDate}&purpose=remoteStop&limit=${currentPageSize}&skip=${((currentPageIndex - 2) * currentPageSize)}`
+
+        if (endDateSelectedStop) {
+            queryParams += `&endDate=${endDate}`;
+        }
 
         if (remoteStopIdVlaue) {
             queryParams += `&chargerId=${remoteStopIdVlaue}`;
@@ -1443,7 +1916,7 @@ const Logs = () => {
                 filterable: true,
                 show: true,
                 Cell: (cell) => {
-                    return <p className='text textOverflow'>{moment.utc(cell.value).format("DD-MM-YYYY HH:mm:ss")}</p>;
+                    return <p className='text textOverflow'>{moment(cell.value).format("DD-MM-YYYY HH:mm:ss")}</p>;
                 },
             },
             {
@@ -1789,6 +2262,16 @@ const Logs = () => {
                 },
             },
             {
+                Header: "Percentage",
+                accessor: "percent",
+                filterable: false,
+                disableSortBy: true,
+                show: true,
+                Cell: (cell) => {
+                    return <p className='text textOverflow'>{cell.value}</p>;
+                },
+            },
+            {
                 Header: "Transaction",
                 accessor: "transactionId",
                 filterable: false,
@@ -1937,7 +2420,7 @@ const Logs = () => {
                 show: true,
                 Cell: (cell) => {
 
-                    return <p className='text show textOverflow'>{moment.utc(cell.value).format("DD-MM-YYYY HH:mm:ss")}</p>;
+                    return <p className='text show textOverflow'>{moment(cell.value).format("DD-MM-YYYY HH:mm:ss")}</p>;
                 },
             },
             {
@@ -1959,6 +2442,13 @@ const Logs = () => {
         [history]
     );
     const handleTabSelect = (eventKey, datee) => {
+        setDateRange11([null, null])
+        setDateRangeBoot([null, null])
+        setDateRangeStatus([null, null])
+        setDateRangeLogging([null, null])
+        setDateRangeStop([null, null])
+        setDateRangeMeter([null, null])
+        setDateRangeStart([null, null])
         setStatusNotificationsTabsFilterDate(new Date())
         setHeartbeatTabsFilterDate(new Date())
         setBootNotificationTabsFilterDate(new Date())
@@ -1967,7 +2457,6 @@ const Logs = () => {
         setRemoteStopTabsFilterDate(new Date())
         setLogsTabsFilterDate(new Date())
         setCustomLoader(false)
-
         setLogsIdVlaue('')
         setLogsAction(null)
         setHeartbeatIdVlaue('')
@@ -1983,12 +2472,18 @@ const Logs = () => {
         setRemoteStopIdVlaue('')
         setRemoteStopTransactionIdVlaue('')
         setRemoteStopStatus(null)
-
-
-
-
         setActiveKey(eventKey);
         let fullDate = moment(datee[0]).format('DD-MM-YYYY');
+        let endDate = moment(endDateSelected11).format('DD-MM-YYYY');
+
+        if (startDateSelected11) {
+            fullDate = moment(startDateSelected11).format('DD-MM-YYYY');
+        }
+
+        let query = `?date=${fullDate}&purpose=${eventKey}&limit=${currentPageSize}&skip=${0}`;
+        if (endDateSelected11) {
+            query += `&endDate=${endDate}`
+        }
 
         if (!liveSocketData) {
 
@@ -1996,8 +2491,7 @@ const Logs = () => {
             setCurrentPageIndex(1)
 
             setCurrentPayloadData([`?date=${fullDate}&purpose=${eventKey}`])
-
-            dispatch(allLogs(`?date=${fullDate}&purpose=${eventKey}&limit=${currentPageSize}&skip=${0}`, (response) => {
+            dispatch(allLogs(query, (response) => {
                 if (eventKey === 'Heartbeat') {
                     let newArray = response.map(obj => {
                         // Destructure the 'name' property and create a new object with 'fullname'
@@ -2051,17 +2545,38 @@ const Logs = () => {
 
     const handleLogsFilterSearchClick = () => {
 
+        console.log(startDateSelectedLogging, '121212')
+        console.log(endDateSelectedLogging, '121212')
+        setStartDateSelectedLogging(startDateSelectedLogging)
+        setEndDateSelectedLogging(endDateSelectedLogging)
         setCurrentPageIndex(1)
         let fullDate = moment(logsTabsFilterDate[0]).format('DD-MM-YYYY');
         let queryParams = '';
         let checkPayloadObj = ''
-        console.log(logsIdVlaue, 'logsIdVlaue')
+
+
+        if (startDateSelectedLogging) {
+            fullDate = moment(startDateSelectedLogging).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedLogging) {
+            endDate = moment(endDateSelectedLogging).format('DD-MM-YYYY');
+        }
+
+
+
         setLogsIdVlaue(logsIdVlaue)
         setLogsTabsFilterDate(logsTabsFilterDate)
         setLogsAction(logsAction)
         if (fullDate) {
             queryParams += `?date=${fullDate}&`;
             checkPayloadObj += `?date=${fullDate}&`;
+        }
+
+        if (endDateSelectedLogging) {
+            queryParams += `endDate=${endDate}&`;
+            checkPayloadObj += `?endDate=${endDate}&`;
         }
 
         if (logsAction) {
@@ -2090,33 +2605,46 @@ const Logs = () => {
             loggingData.map((newObj, index) => {
 
 
-                let isMatch = (
-                    (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
-                    (moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                    (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
-                )
+                const timestamp = moment(newObj.timestamp).format('DD-MM-YYYY');
 
-                let timeStampValue;
-                if (newObj.timestamp) {
-                    timeStampValue = newObj.timestamp;
-                } else if (newObj.currentTime) {
-                    timeStampValue = newObj.currentTime;
-                } else if (newObj.timeStamp) {
-                    timeStampValue = newObj.timeStamp;
+                // Set the start and end date range if they are defined
+                const startDate = startDateSelectedLogging ? moment(startDateSelectedLogging).format('DD-MM-YYYY') : undefined;
+                const endDate = endDateSelectedLogging ? moment(endDateSelectedLogging).format('DD-MM-YYYY') : undefined;
+
+                // Check if the timestamp falls within the date range only if the range is defined
+                const isInDateRange = (!startDate || moment(timestamp).isSameOrAfter(startDate)) && (!endDate || moment(timestamp).isSameOrBefore(endDate));
+                // Apply filtering only if the date is within range
+                if (isInDateRange) {
+                    let isMatch = (
+                        (newObj?.chargerId === logsIdVlaue || logsIdVlaue === undefined || logsIdVlaue === null || logsIdVlaue === '') &&
+                        (moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                        (newObj?.purpose === logsAction?.value || logsAction?.value === undefined || logsAction?.value === null)
+                    )
+
+                    let timeStampValue;
+                    if (newObj.timestamp) {
+                        timeStampValue = newObj.timestamp;
+                    } else if (newObj.currentTime) {
+                        timeStampValue = newObj.currentTime;
+                    } else if (newObj.timeStamp) {
+                        timeStampValue = newObj.timeStamp;
+                    }
+
+                    // Create a new object with the timeStampValue
+                    if (isMatch && timeStampValue) {
+                        newObj = {
+                            ...newObj,
+                            timestamp: timeStampValue
+                        };
+                    }
+
+
+                    if (isMatch) {
+                        setLoggingFilterData((prev) => [...prev, { ...newObj, newObj }])
+                    }
+
                 }
 
-                // Create a new object with the timeStampValue
-                if (isMatch && timeStampValue) {
-                    newObj = {
-                        ...newObj,
-                        timestamp: timeStampValue
-                    };
-                }
-
-
-                if (isMatch) {
-                    setLoggingFilterData((prev) => [...prev, { ...newObj, newObj }])
-                }
 
 
                 // if (logsAction == null && logsIdVlaue === '' && (moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate).format('DD-MM-YYYY') || moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY'))) {
@@ -2138,16 +2666,17 @@ const Logs = () => {
     // Heartbeat tab filter
 
     const handleHeartbeatFilterSearchClick = () => {
-        let fullDate = moment(heartbeatTabsFilterDate[0]).format('DD-MM-YYYY');
-        setHeartbeatTabsFilterDate(heartbeatTabsFilterDate)
+        let fullDate = moment(startDateSelected11).format('DD-MM-YYYY');
+        let endDate = moment(endDateSelected11).format('DD-MM-YYYY');
+        setHeartbeatTabsFilterDate(startDateSelected11)
         setHeartbeatIdVlaue(heartbeatIdVlaue)
         setCurrentPageIndex(1)
 
         if (!liveSocketData) {
             if (heartbeatIdVlaue !== '') {
 
-                setCurrentPayloadData([`?date=${fullDate}&purpose=${activeKey}&chargerId=${heartbeatIdVlaue}`])
-                dispatch(allLogs(`?date=${fullDate}&purpose=${activeKey}&chargerId=${heartbeatIdVlaue}&limit=${currentPageSize}&skip=${(0 * currentPageSize)}`, (response) => {
+                setCurrentPayloadData([`?date=${fullDate}&purpose=${activeKey}&chargerId=${heartbeatIdVlaue}&endDate=${endDateSelected11}`])
+                dispatch(allLogs(`?date=${fullDate}&endDate=${endDate}&purpose=${activeKey}&chargerId=${heartbeatIdVlaue}&limit=${currentPageSize}&skip=${(0 * currentPageSize)}`, (response) => {
                     // setHeartData(response);
                     let newArray = response.map(obj => {
                         // Destructure the 'name' property and create a new object with 'fullname'
@@ -2160,7 +2689,7 @@ const Logs = () => {
             } else {
                 setCurrentPayloadData([`?date=${fullDate}&purpose=${activeKey}`])
 
-                dispatch(allLogs(`?date=${fullDate}&purpose=${activeKey}&limit=${currentPageSize}&skip=${(0 * currentPageSize)}`, (response) => {
+                dispatch(allLogs(`?date=${fullDate}&endDate=${endDate}&purpose=${activeKey}&limit=${currentPageSize}&skip=${(0 * currentPageSize)}`, (response) => {
                     // setHeartData(response);
                     let newArray = response.map(obj => {
                         // Destructure the 'name' property and create a new object with 'fullname'
@@ -2175,37 +2704,39 @@ const Logs = () => {
         } else {
             setHeartFilterData([])
             heartData.map((newObj, index) => {
+                // Convert the current time to the required format
+                const timestamp = moment(newObj.currentTime).format('DD-MM-YYYY');
 
-                if (newObj.purpose == "Heartbeat" && heartbeatIdVlaue === '' && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(heartbeatTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setHeartData((prev) => [...prev, newObj])
-                    setHeartFilterData((prev) => [...prev, newObj])
+                // Set the start and end date range if they are defined
+                const startDate = startDateSelected11 ? moment(startDateSelected11).format('DD-MM-YYYY') : undefined;
+                const endDate = endDateSelected11 ? moment(endDateSelected11).format('DD-MM-YYYY') : undefined;
 
-                } else if (newObj.purpose == "Heartbeat" && heartbeatIdVlaue === newObj.chargerId && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(heartbeatTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setHeartData((prev) => [...prev, newObj])
-                    setHeartFilterData((prev) => [...prev, newObj])
-                } else {
-                    console.log('hnot')
-                }
+                // Check if the timestamp falls within the date range only if the range is defined
+                const isInDateRange = (!startDate || moment(timestamp).isSameOrAfter(startDate)) && (!endDate || moment(timestamp).isSameOrBefore(endDate));
+                // Apply filtering only if the date is within range
+                if (isInDateRange) {
+                    // Heartbeat filtering conditions
+                    if (newObj.purpose === "Heartbeat" && heartbeatIdVlaue === '' && moment(newObj.currentTime).isSame(moment(heartbeatTabsFilterDate[0]), 'day')) {
+                        setHeartFilterData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === "Heartbeat" && heartbeatIdVlaue === newObj.chargerId && moment(newObj.currentTime).isSame(moment(heartbeatTabsFilterDate[0]), 'day')) {
+                        setHeartFilterData((prev) => [...prev, newObj]);
+                    } else {
+                        console.log('No match for heartbeat conditions');
+                    }
 
-
-
-
-                if (logsAction == null && logsIdVlaue === '' && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setLoggingData((prev) => [...prev, newObj])
-                    setLoggingFilterData((prev) => [...prev, newObj])
-                } else if (newObj.purpose == logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setLoggingData((prev) => [...prev, newObj])
-                    setLoggingFilterData((prev) => [...prev, newObj])
-
-                }
-                else if (newObj.purpose == logsAction?.value && logsIdVlaue === '' && moment(newObj.currentTime).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setLoggingData((prev) => [...prev, newObj])
-                    setLoggingFilterData((prev) => [...prev, newObj])
-
-                } else {
-                    console.log('bnot')
+                    // Logging filter conditions
+                    if (logsAction == null && logsIdVlaue === '' && moment(newObj.currentTime).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.currentTime).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === logsAction?.value && logsIdVlaue === '' && moment(newObj.currentTime).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    } else {
+                        console.log('No match for logging conditions');
+                    }
                 }
             });
+
         }
 
     };
@@ -2214,22 +2745,38 @@ const Logs = () => {
 
     const handleBootNotificationFilterSearchClick = () => {
         let fullDate = moment(bootNotificationTabsFilterDate[0]).format('DD-MM-YYYY');
+        let endDate;
+        if (startDateSelectedBoot) {
+            fullDate = moment(startDateSelectedBoot).format('DD-MM-YYYY');
+        }
+
+        if (endDateSelectedBoot) {
+            endDate = moment(endDateSelectedBoot).format('DD-MM-YYYY');
+        }
+
+
         setBootNotificationIdVlaue(bootNotificationIdVlaue)
         setBootNotificationTabsFilterDate(bootNotificationTabsFilterDate)
         setCurrentPageIndex(1)
 
+        let query = `?date=${fullDate}&purpose=${activeKey}&limit=${currentPageSize}&skip=${(0 * currentPageSize)}`
         if (!liveSocketData) {
             if (bootNotificationIdVlaue !== '') {
+                query += `&chargerId=${bootNotificationIdVlaue}`
                 setCurrentPayloadData([`?date=${fullDate}&purpose=${activeKey}&chargerId=${bootNotificationIdVlaue}`])
-
-                dispatch(allLogs(`?date=${fullDate}&purpose=${activeKey}&chargerId=${bootNotificationIdVlaue}&limit=${currentPageSize}&skip=${(0 * currentPageSize)}`, (response) => {
+                if (endDateSelectedBoot) {
+                    query += `&endDate=${endDate}`
+                }
+                dispatch(allLogs(query, (response) => {
                     // setBootData(response);
                     setBootFilterData(response)
                 }, (error) => { }));
             } else {
                 setCurrentPayloadData([`?date=${fullDate}&purpose=${activeKey}`])
-
-                dispatch(allLogs(`?date=${fullDate}&purpose=${activeKey}&limit=${currentPageSize}&skip=${(0 * currentPageSize)}`, (response) => {
+                if (endDateSelectedBoot) {
+                    query += `&endDate=${endDate}`
+                }
+                dispatch(allLogs(query, (response) => {
                     // setBootData(response);
                     setBootFilterData(response)
 
@@ -2237,35 +2784,45 @@ const Logs = () => {
             }
 
         } else {
+
+            // startDateSelectedBoot
+
+
             setBootFilterData([])
             bootNotificationData.map((newObj, index) => {
-                // setBootData((prev) => [...prev, newObj])
-                if (newObj.purpose == "bootNotification" && bootNotificationIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(bootNotificationTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setBootFilterData((prev) => [...prev, newObj])
-                } else if (newObj.purpose == "bootNotification" && bootNotificationIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(bootNotificationTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setBootFilterData((prev) => [...prev, newObj])
+                // Format the timestamp and date range
+                const timestamp = moment(newObj.timestamp).format('DD-MM-YYYY');
+                const startDate = startDateSelectedBoot ? moment(startDateSelectedBoot).format('DD-MM-YYYY') : undefined;
+                const endDate = endDateSelectedBoot ? moment(endDateSelectedBoot).format('DD-MM-YYYY') : undefined;
 
+                // Check if the timestamp falls within the date range only if the range is defined
+                const isInDateRange = (!startDate || moment(timestamp).isSameOrAfter(startDate)) && (!endDate || moment(timestamp).isSameOrBefore(endDate));
+
+                if (isInDateRange) {
+                    // Boot Notification filtering conditions
+                    if (newObj.purpose === "bootNotification" && bootNotificationIdVlaue === '' && moment(newObj.timestamp).isSame(moment(bootNotificationTabsFilterDate[0]), 'day')) {
+                        setBootFilterData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === "bootNotification" && bootNotificationIdVlaue === newObj.chargerId && moment(newObj.timestamp).isSame(moment(bootNotificationTabsFilterDate[0]), 'day')) {
+                        setBootFilterData((prev) => [...prev, newObj]);
+                    } else {
+                        console.log('No match for boot notification conditions');
+                    }
+
+                    // Logging filter conditions
+                    if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingFilterData((prev) => [...prev, newObj]);
+                    } else {
+                        console.log('No match for logging conditions');
+                    }
                 } else {
-                    setBootFilterData([])
-                }
-
-                if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setLoggingData((prev) => [...prev, newObj])
-                    setLoggingFilterData((prev) => [...prev, newObj])
-
-                } else if (newObj.purpose == logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setLoggingData((prev) => [...prev, newObj])
-                    setLoggingFilterData((prev) => [...prev, newObj])
-
-                }
-                else if (newObj.purpose == logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    // setLoggingData((prev) => [...prev, newObj])
-                    setLoggingFilterData((prev) => [...prev, newObj])
-
-                } else {
-                    console.log('dnot')
+                    console.log('No match within date range for boot notification or logging conditions');
                 }
             });
+
 
         }
 
@@ -2284,7 +2841,20 @@ const Logs = () => {
     ];
 
     const handleStatusNotificationsFilterSearchClick = () => {
+
+
+
+
+
         let fullDate = moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY');
+
+        if (startDateSelectedStatus) {
+            fullDate = moment(startDateSelectedStatus).format('DD-MM-YYYY');
+            setStartDateSelectedStatus(fullDate)
+
+        }
+        let endDate = moment(endDateSelectedStatus).format('DD-MM-YYYY');
+        setEndDateSelectedStatus(endDate)
 
         setStatusNotificationsTabsFilterDate(statusNotificationsTabsFilterDate)
         setStatusNotificationsIdVlaue(statusNotificationsIdVlaue)
@@ -2308,6 +2878,10 @@ const Logs = () => {
                 query = `?date=${fullDate}&purpose=${activeKey}&limit=${currentPageSize}&skip=${(0 * currentPageSize)}`;
                 checkPayloadObj = `?date=${fullDate}&purpose=${activeKey}`;
             }
+            if (endDateSelectedStatus) {
+                query += `&endDate=${endDate}`
+                checkPayloadObj += `&endDate=${endDate}`
+            }
             setCurrentPayloadData([checkPayloadObj])
             dispatch(allLogs(query, (response) => {
                 // setStatusData(response);
@@ -2316,30 +2890,42 @@ const Logs = () => {
 
         } else {
 
-
+            // console.log(startDateSelectedStatus, 'startDateSelectedStatus')
+            // console.log(endDateSelectedStatus, 'endDateSelectedStatus')
+            // console.log(customerData, 'customerData')
             customerData.map((newObj, index) => {
-                if (newObj.purpose == "statusNotifications" && statusNotifications == null && statusNotificationsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setStatusFilterData((prev) => [...prev, newObj])
-                } else if (newObj.purpose == "statusNotifications" && newObj.status == statusNotifications?.value && statusNotificationsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setStatusFilterData((prev) => [...prev, newObj])
-                }
-                else if (newObj.purpose == "statusNotifications" && newObj.status == statusNotifications?.value && statusNotificationsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(statusNotificationsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setStatusFilterData((prev) => [...prev, newObj])
-                } else {
-                    setStatusFilterData([])
-                }
-                if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                } else if (newObj.purpose == logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                }
-                else if (newObj.purpose == logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                } else {
-                    console.log('dnot')
-                }
+                const timestamp = moment(newObj.timestamp).format('YYYY-MM-DD');
+                const startDate = moment(startDateSelectedStatus).format('YYYY-MM-DD');
+                const endDate = moment(endDateSelectedStatus).format('YYYY-MM-DD');
 
-            })
+                // Check if the timestamp falls within the date range inclusively
+                const isInDateRange = moment(timestamp).isSameOrAfter(startDate) && moment(timestamp).isSameOrBefore(endDate);
+
+                if (isInDateRange) {
+                    if (newObj.purpose === "statusNotifications" && statusNotifications == null && statusNotificationsIdVlaue === '' && moment(newObj.timestamp).isSame(moment(statusNotificationsTabsFilterDate[0]), 'day')) {
+                        setStatusFilterData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === "statusNotifications" && newObj.status === statusNotifications?.value && statusNotificationsIdVlaue === newObj.chargerId && moment(newObj.timestamp).isSame(moment(statusNotificationsTabsFilterDate[0]), 'day')) {
+                        setStatusFilterData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === "statusNotifications" && newObj.status === statusNotifications?.value && statusNotificationsIdVlaue === '' && moment(newObj.timestamp).isSame(moment(statusNotificationsTabsFilterDate[0]), 'day')) {
+                        setStatusFilterData((prev) => [...prev, newObj]);
+                    } else {
+                        setStatusFilterData([]);
+                    }
+
+                    if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingData((prev) => [...prev, newObj]);
+                    } else if (newObj.purpose === logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).isSame(moment(logsTabsFilterDate[0]), 'day')) {
+                        setLoggingData((prev) => [...prev, newObj]);
+                    } else {
+                        console.log('dnot');
+                    }
+                }
+            });
+
+
+
 
 
 
@@ -2361,17 +2947,30 @@ const Logs = () => {
         setRemoteStartTransactionIdVlaue(remoteStartTransactionIdVlaue)
         setRemoteStartTabsFilterDate(remoteStartTabsFilterDate)
         setRemoteStartStatus(remoteStartStatus)
-        let fullDate = moment(remoteStartTabsFilterDate[0]).format('DD-MM-YYYY');
         let queryParams = '';
         let checkPayloadObj = ''
         setCurrentPageIndex(1)
 
+        // let fullDate = moment(startDateSelectedStatus).format('DD-MM-YYYY');
+        let fullDate = moment(remoteStartTabsFilterDate[0]).format('DD-MM-YYYY');
+        if (startDateSelectedStart) {
+            fullDate = moment(startDateSelectedStart).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedStart) {
+            endDate = moment(endDateSelectedStart).format('DD-MM-YYYY');
+        }
 
 
 
         if (fullDate) {
             queryParams += `?date=${fullDate}&`;
             checkPayloadObj += `?date=${fullDate}&`;
+        }
+        if (endDateSelectedStart) {
+            queryParams += `endDate=${endDate}&`;
+            checkPayloadObj += `?endDate=${endDate}&`;
         }
 
         if (activeKey) {
@@ -2414,30 +3013,39 @@ const Logs = () => {
 
         } else {
             setStartTraFilterData([])
+
             remoteStartData.map((newObj, index) => {
-                let isMatch = (
-                    (newObj?.chargerId === remoteStartIdVlaue || remoteStartIdVlaue === undefined || remoteStartIdVlaue === null || remoteStartIdVlaue === '') &&
-                    (moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(remoteStartTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(remoteStartTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                    (newObj?.status === remoteStartStatus?.value || remoteStartStatus?.value === undefined || remoteStartStatus?.value === null) &&
-                    (newObj?.idTag === remoteStartRfidTag || remoteStartRfidTag === '') &&
-                    (newObj?.transactionId.toString() === remoteStartTransactionIdVlaue.toString() || remoteStartTransactionIdVlaue === '')
-                );
+                const timestamp = moment(newObj.timestamp).format('YYYY-MM-DD');
+                const startDate = moment(startDateSelectedStart).format('YYYY-MM-DD');
+                const endDate = moment(endDateSelectedStart).format('YYYY-MM-DD');
+                // Check if the timestamp falls within the date range inclusively
+                const isInDateRange = moment(timestamp).isSameOrAfter(startDate) && moment(timestamp).isSameOrBefore(endDate);
+                if (isInDateRange) {
+                    let isMatch = (
+                        (newObj?.chargerId === remoteStartIdVlaue || remoteStartIdVlaue === undefined || remoteStartIdVlaue === null || remoteStartIdVlaue === '') &&
+                        (moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(remoteStartTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(remoteStartTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                        (newObj?.status === remoteStartStatus?.value || remoteStartStatus?.value === undefined || remoteStartStatus?.value === null) &&
+                        (newObj?.idTag === remoteStartRfidTag || remoteStartRfidTag === '') &&
+                        (newObj?.transactionId.toString() === remoteStartTransactionIdVlaue.toString() || remoteStartTransactionIdVlaue === '')
+                    );
+                    if (isMatch) {
+                        setStartTraFilterData((prev) => [...prev, newObj])
+                    }
+                    if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                        setLoggingData((prev) => [...prev, newObj])
+                    } else if (newObj.purpose == logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                        setLoggingData((prev) => [...prev, newObj])
+                    }
+                    else if (newObj.purpose == logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                        setLoggingData((prev) => [...prev, newObj])
+                    } else {
+                        console.log('enot')
+                    }
 
-                if (isMatch) {
-                    setStartTraFilterData((prev) => [...prev, newObj])
                 }
 
 
-                if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                } else if (newObj.purpose == logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                }
-                else if (newObj.purpose == logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                } else {
-                    console.log('enot')
-                }
+
 
             });
 
@@ -2453,12 +3061,30 @@ const Logs = () => {
         setCurrentPageIndex(1)
 
         let fullDate = moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY');
+
+
+        if (startDateSelectedMeter) {
+            fullDate = moment(startDateSelectedMeter).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedMeter) {
+            endDate = moment(endDateSelectedMeter).format('DD-MM-YYYY');
+        }
+
+
+
         let queryParams = '';
         let checkPayloadObj = ''
 
         if (fullDate) {
             queryParams += `?date=${fullDate}&`;
             checkPayloadObj += `?date=${fullDate}&`;
+        }
+
+        if (endDateSelectedMeter) {
+            queryParams += `endDate=${endDate}&`;
+            checkPayloadObj += `?endDate=${endDate}&`;
         }
 
         if (activeKey) {
@@ -2505,19 +3131,24 @@ const Logs = () => {
                 setMeterFilterData(newArray1)
             }, (error) => { }));
         } else {
-
             meterValueData.map((newObj, index) => {
+                const timestamp = moment(newObj.timeStamp).format('YYYY-MM-DD');
+                const startDate = moment(startDateSelectedMeter).format('YYYY-MM-DD');
+                const endDate = moment(endDateSelectedMeter).format('YYYY-MM-DD');
+                // Check if the timestamp falls within the date range inclusively
+                const isInDateRange = moment(timestamp).isSameOrAfter(startDate) && moment(timestamp).isSameOrBefore(endDate);
+                if (isInDateRange) {
+                    let isMatch = (
+                        (newObj?.chargerId === meterValuesId || meterValuesId === undefined || meterValuesId === null || meterValuesId === '') &&
+                        (moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                        (newObj?.transactionId.toString() === meterValuesTransactionId.toString() || meterValuesTransactionId === '')
+                    );
 
-
-                let isMatch = (
-                    (newObj?.chargerId === meterValuesId || meterValuesId === undefined || meterValuesId === null || meterValuesId === '') &&
-                    (moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                    (newObj?.transactionId.toString() === meterValuesTransactionId.toString() || meterValuesTransactionId === '')
-                );
-
-                if (isMatch) {
-                    setMeterFilterData((prev) => [...prev, newObj])
+                    if (isMatch) {
+                        setMeterFilterData((prev) => [...prev, newObj])
+                    }
                 }
+
                 // if (JSON.parse(res).purpose == "meterValue" && meterValuesTransactionId == '' && meterValuesId === '' && moment(JSON.parse(res).timeStamp).format('DD-MM-YYYY') === moment(meterValuesTabsFilterDate[0]).format('DD-MM-YYYY')) {
                 //     // setMeterValueData((prev) => [...prev, newObj1])
                 //     setMeterFilterData((prev) => [...prev, newObj1])
@@ -2578,9 +3209,24 @@ const Logs = () => {
         let fullDate = moment(remoteStopTabsFilterDate[0]).format('DD-MM-YYYY');
         let queryParams = '';
 
+        if (startDateSelectedStop) {
+            fullDate = moment(startDateSelectedStop).format('DD-MM-YYYY');
+        }
+
+        let endDate;
+        if (endDateSelectedStop) {
+            endDate = moment(endDateSelectedStop).format('DD-MM-YYYY');
+        }
+
+
         if (fullDate) {
             queryParams += `?date=${fullDate}&`;
             checkPayloadObj += `?date=${fullDate}&`;
+        }
+
+        if (endDateSelectedStop) {
+            queryParams += `endDate=${endDate}&`;
+            checkPayloadObj += `?endDate=${endDate}&`;
         }
 
         if (activeKey) {
@@ -2623,29 +3269,38 @@ const Logs = () => {
 
             remoteStopData.map((newObj, index) => {
 
-                let isMatch = (
-                    (newObj?.chargerId === remoteStopIdVlaue || remoteStopIdVlaue === undefined || remoteStopIdVlaue === null || remoteStopIdVlaue === '') &&
-                    (moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(remoteStopTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(remoteStopTabsFilterDate[0]).format('DD-MM-YYYY')) &&
-                    (newObj?.status === remoteStopStatus?.value || remoteStopStatus?.value === undefined || remoteStopStatus?.value === null) &&
-                    (newObj?.transactionId.toString() === remoteStopTransactionIdVlaue.toString() || remoteStopTransactionIdVlaue === '')
-                );
+                const timestamp = moment(newObj.timeStamp).format('YYYY-MM-DD');
+                const startDate = moment(startDateSelectedStop).format('YYYY-MM-DD');
+                const endDate = moment(endDateSelectedStop).format('YYYY-MM-DD');
+                // Check if the timestamp falls within the date range inclusively
+                const isInDateRange = moment(timestamp).isSameOrAfter(startDate) && moment(timestamp).isSameOrBefore(endDate);
+                if (isInDateRange) {
+                    let isMatch = (
+                        (newObj?.chargerId === remoteStopIdVlaue || remoteStopIdVlaue === undefined || remoteStopIdVlaue === null || remoteStopIdVlaue === '') &&
+                        (moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(remoteStopTabsFilterDate).format('DD-MM-YYYY') || moment(newObj?.timeStamp).format('DD-MM-YYYY') === moment(remoteStopTabsFilterDate[0]).format('DD-MM-YYYY')) &&
+                        (newObj?.status === remoteStopStatus?.value || remoteStopStatus?.value === undefined || remoteStopStatus?.value === null) &&
+                        (newObj?.transactionId.toString() === remoteStopTransactionIdVlaue.toString() || remoteStopTransactionIdVlaue === '')
+                    );
 
-                if (isMatch) {
-                    setStopTraFilterData((prev) => [...prev, newObj])
+                    if (isMatch) {
+                        setStopTraFilterData((prev) => [...prev, newObj])
+                    }
+
+
+
+                    if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                        setLoggingData((prev) => [...prev, newObj])
+                    } else if (newObj.purpose == logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                        setLoggingData((prev) => [...prev, newObj])
+                    }
+                    else if (newObj.purpose == logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
+                        setLoggingData((prev) => [...prev, newObj])
+                    } else {
+                        console.log('hnot')
+                    }
+
                 }
 
-
-
-                if (logsAction == null && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                } else if (newObj.purpose == logsAction?.value && logsIdVlaue === newObj.chargerId && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                }
-                else if (newObj.purpose == logsAction?.value && logsIdVlaue === '' && moment(newObj.timestamp).format('DD-MM-YYYY') === moment(logsTabsFilterDate[0]).format('DD-MM-YYYY')) {
-                    setLoggingData((prev) => [...prev, newObj])
-                } else {
-                    console.log('hnot')
-                }
             });
 
 
@@ -2702,6 +3357,13 @@ const Logs = () => {
                                                     setRemoteStopData([])
                                                     setMeterValueData([])
                                                     setLoggingFilterData([])
+                                                    // setDateRange11([null, null])
+                                                    // setDateRangeBoot([null, null])
+                                                    // setDateRangeStatus([null, null])
+                                                    // setDateRangeLogging([null, null])
+                                                    // setDateRangeStop([null, null])
+                                                    // setDateRangeMeter([null, null])
+                                                    // setDateRangeStart([null, null])
                                                     // handleTabSelect(activeKey, new Date())
                                                 }}
                                             />
@@ -2740,7 +3402,25 @@ const Logs = () => {
                                                     />
                                                 </div>
                                                 <div className='dateInputStyle'>
-                                                    <Flatpickr
+
+
+                                                    <DatePicker
+                                                        selected={startDatePickerLogging}
+                                                        onChange={handleDateChangeLogging}
+                                                        startDate={startDatePickerLogging}
+                                                        maxDate={new Date()}
+                                                        endDate={endDatePickerLogging}
+                                                        selectsRange
+                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                        placeholderText="Select a date range"
+                                                        inline={false}
+                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                        popperPlacement="bottom-start" // Position the calendar below the icon
+                                                    />
+
+
+
+                                                    {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
                                                         options={{
@@ -2751,7 +3431,7 @@ const Logs = () => {
                                                         onChange={(date) => {
                                                             // setDate(date);
                                                             setLogsTabsFilterDate(date);
-                                                        }} />
+                                                        }} /> */}
                                                 </div>
                                                 <div className="actionstyle">
                                                     <CustomDropdown
@@ -2816,7 +3496,21 @@ const Logs = () => {
                                                     />
                                                 </div>
                                                 <div className='dateInputStyle'>
-                                                    <Flatpickr
+                                                    <DatePicker
+                                                        selected={startDatePicker11}
+                                                        maxDate={new Date()}
+                                                        onChange={handleDateChange11}
+                                                        startDate={startDatePicker11}
+                                                        endDate={endDatePicker11}
+                                                        selectsRange
+                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                        placeholderText="Select a date range"
+                                                        inline={false}
+                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                        popperPlacement="bottom-start" // Position the calendar below the icon
+                                                    />
+
+                                                    {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
                                                         options={{
@@ -2826,7 +3520,7 @@ const Logs = () => {
                                                         value={heartbeatTabsFilterDate}
                                                         onChange={(date) => {
                                                             setHeartbeatTabsFilterDate(date);
-                                                        }} />
+                                                        }} /> */}
                                                 </div>
                                                 <div className='searchStyle'>
                                                     <button onClick={handleHeartbeatFilterSearchClick} className='searchBtnStyle'>search</button>
@@ -2879,7 +3573,20 @@ const Logs = () => {
                                                     />
                                                 </div>
                                                 <div className='dateInputStyle'>
-                                                    <Flatpickr
+                                                    <DatePicker
+                                                        selected={startDatePickerBoot}
+                                                        maxDate={new Date()}
+                                                        onChange={handleDateChangeBoot}
+                                                        startDate={startDatePickerBoot}
+                                                        endDate={endDatePickerBoot}
+                                                        selectsRange
+                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                        placeholderText="Select a date range"
+                                                        inline={false}
+                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                        popperPlacement="bottom-start" // Position the calendar below the icon
+                                                    />
+                                                    {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
                                                         options={{
@@ -2889,7 +3596,7 @@ const Logs = () => {
                                                         value={bootNotificationTabsFilterDate}
                                                         onChange={(date) => {
                                                             setBootNotificationTabsFilterDate(date);
-                                                        }} />
+                                                        }} /> */}
                                                 </div>
                                                 <div className='searchStyle'>
                                                     <button onClick={handleBootNotificationFilterSearchClick} className='searchBtnStyle'>search</button>
@@ -2944,7 +3651,20 @@ const Logs = () => {
                                                     />
                                                 </div>
                                                 <div className='dateInputStyle'>
-                                                    <Flatpickr
+                                                    <DatePicker
+                                                        selected={startDatePickerStatus}
+                                                        maxDate={new Date()}
+                                                        onChange={handleDateChangeStatus}
+                                                        startDate={startDatePickerStatus}
+                                                        endDate={endDatePickerStatus}
+                                                        selectsRange
+                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                        placeholderText="Select a date range"
+                                                        inline={false}
+                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                        popperPlacement="bottom-start" // Position the calendar below the icon
+                                                    />
+                                                    {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
                                                         options={{
@@ -2955,7 +3675,7 @@ const Logs = () => {
                                                         onChange={(date) => {
                                                             // setDate(date);
                                                             setStatusNotificationsTabsFilterDate(date);
-                                                        }} />
+                                                        }} /> */}
                                                 </div>
                                                 <div className="actionstyle">
                                                     <CustomDropdown
@@ -3046,7 +3766,20 @@ const Logs = () => {
                                                     />
                                                 </div>
                                                 <div className='dateInputStyle'>
-                                                    <Flatpickr
+                                                    <DatePicker
+                                                        selected={startDatePickerStart}
+                                                        maxDate={new Date()}
+                                                        onChange={handleDateChangeStart}
+                                                        startDate={startDatePickerStart}
+                                                        endDate={endDatePickerStart}
+                                                        selectsRange
+                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                        placeholderText="Select a date range"
+                                                        inline={false}
+                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                        popperPlacement="bottom-start" // Position the calendar below the icon
+                                                    />
+                                                    {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
                                                         options={{
@@ -3057,7 +3790,7 @@ const Logs = () => {
                                                         onChange={(date) => {
                                                             // setDate(date);
                                                             setRemoteStartTabsFilterDate(date);
-                                                        }} />
+                                                        }} /> */}
                                                 </div>
                                                 <div className="actionstyle">
                                                     <CustomDropdown
@@ -3147,7 +3880,21 @@ const Logs = () => {
                                                     />
                                                 </div> */}
                                                 <div className='dateInputStyle'>
-                                                    <Flatpickr
+                                                    <DatePicker
+                                                        selected={startDatePickerMeter}
+                                                        maxDate={new Date()}
+                                                        onChange={handleDateChangeMeter}
+                                                        startDate={startDatePickerMeter}
+                                                        endDate={endDatePickerMeter}
+                                                        selectsRange
+                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                        placeholderText="Select a date range"
+                                                        inline={false}
+                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                        popperPlacement="bottom-start" // Position the calendar below the icon
+                                                    />
+
+                                                    {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
                                                         options={{
@@ -3158,7 +3905,7 @@ const Logs = () => {
                                                         onChange={(date) => {
                                                             // setDate(date);
                                                             setMeterValuesTabsFilterDate(date);
-                                                        }} />
+                                                        }} /> */}
                                                 </div>
                                                 <div className='searchStyle'>
                                                     <button onClick={handleMeterValuesFilterSearchClick} className='searchBtnStyle'>search</button>
@@ -3237,7 +3984,20 @@ const Logs = () => {
                                                     />
                                                 </div> */}
                                                 <div className='dateInputStyle'>
-                                                    <Flatpickr
+                                                    <DatePicker
+                                                        selected={startDatePickerStop}
+                                                        maxDate={new Date()}
+                                                        onChange={handleDateChangeStop}
+                                                        startDate={startDatePickerStop}
+                                                        endDate={endDatePickerStop}
+                                                        selectsRange
+                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                        placeholderText="Select a date range"
+                                                        inline={false}
+                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                        popperPlacement="bottom-start" // Position the calendar below the icon
+                                                    />
+                                                    {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
                                                         options={{
@@ -3248,7 +4008,7 @@ const Logs = () => {
                                                         onChange={(date) => {
                                                             // setDate(date);
                                                             setRemoteStopTabsFilterDate(date);
-                                                        }} />
+                                                        }} /> */}
                                                 </div>
                                                 <div className="actionstyle">
                                                     <CustomDropdown
