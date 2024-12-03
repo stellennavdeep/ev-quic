@@ -1,0 +1,1235 @@
+.dash-filter-picker {
+  min-width: 210px !important;
+}
+
+.dropDownBusiness {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+
+  .btn {
+    margin-right: 5px;
+  }
+
+  .form-label {
+    margin-right: 10px;
+  }
+}
+
+.setButtonFilter {
+  &.active {
+    background-color: var(--stellenevcolor);
+    color: white;
+  }
+}
+
+.setButtonFilter.active:hover {
+  background-color: var(--stellenevcolor);
+  color: white;
+  border: none;
+}
+
+.dashboardLubi {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0px 0px 0px;
+
+
+  .dashboardLubiTopCard {
+
+    .dashboardLubiTopCardCol {
+      // width: 548px;
+      max-width: 548px;
+      min-width: 380px;
+      
+      .totalBusinessesTitle {
+        font-size: $FONT16;
+        font-weight: 400;
+        color: $gray-700;
+        font-family: $font-family-primary;
+      }
+
+      .totalBusinessesRow {
+        display: flex;
+        margin-top: 16px;
+        align-items: center;
+
+        .totalBusinessesColLeft {
+          width: 157px;
+
+          .totalBusinessesCountText {
+            font-weight: 700;
+            font-size: $font-family-primary;
+            font-size: $FONT36;
+            color: $gray-700;
+          }
+        }
+
+        .totalBusinessesColRight {
+          display: flex;
+          justify-content: space-between;
+          width: 289px;
+
+          .totalBusinessesColRightInner {
+            display: flex;
+
+            .title {
+              font-size: $FONT12;
+              color: $TableTh;
+              font-weight: 400;
+              line-height: 16px;
+              text-align: right;
+              margin-right: 10px;
+            }
+
+            .totalBusinessesCountBoxCard {
+              background: rgba(102, 169, 48, 0.1);
+              border-radius: 4px;
+              width: 71px;
+              padding: 4px 16px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              height: 30px;
+              font-weight: 500;
+              font-size: $FONT16;
+              color: var(--stellenevcolor);
+
+              &.color2 {
+                background: rgba(109, 112, 128, 0.1);
+                border-radius: 4px;
+                color: #6D7080;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .lubiDashboardTbleViewTopHeaderListLeft {
+    .filterBtn {
+      color: #6D7080;
+      background: none;
+      height: 39px;
+      width: 55px;
+    }
+  }
+
+  .dashboardLubiTitleSection {
+    .mainTitle {
+      font-size: $FONT24;
+      color: $gray-700;
+      text-transform: uppercase;
+      font-family: $font-family-primary;
+      padding-left: 10px;
+    }
+  }
+
+  .lubiDashboardTbleView {
+    margin-top: 16px;
+
+    .lubiDashboardTbleViewTopHeader {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+
+      .lubiDashboardTbleViewTopHeaderListLeft {
+        display: flex;
+        margin-bottom: 24px;
+        width: 30%;
+        max-width: 30%;
+
+        .tabblingClickButton {
+          outline: none;
+          border: none;
+          background: #F9FBFC;
+          border: 1px solid #CED4DA;
+          border-radius: 4px;
+          margin-right: 8px;
+          padding: 9px 12px;
+          font-size: $FONT14;
+          font-family: $font-family-primary;
+          color: #6D7080;
+          height: 39px;
+
+          &.active {
+            background-color: var(--stellenevcolor);
+            color: white;
+          }
+        }
+      }
+
+      .lubiDashboardTbleViewTopHeaderListRight {
+        display: flex;
+        justify-content: flex-end;
+        width: 70%;
+        max-width: 70%;
+        flex-wrap: wrap;
+
+        .lubiDashboardTbleViewFullYear {
+          display: flex;
+          align-items: center;
+          margin-bottom: 24px;
+
+          .customDropdown {
+            width: 148px;
+
+            .dropdown {
+              .dropdown-menu {
+                .dropdownData {
+                  .dropdown-item {
+                    color: #040404;
+                    font-weight: 400;
+                    letter-spacing: 0.4px;
+                    font-weight: 400;
+
+                    &:hover {
+                      background-color: var(--stellenevcolor);
+                      color: white;
+                    }
+
+                    &:focus {
+                      background-color: var(--stellenevcolor);
+                      color: white;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .form-label {
+            margin-right: 9px;
+            margin-bottom: 0px;
+          }
+        }
+      }
+    }
+
+    .tableContainer {
+      .tableTaskBar {
+        display: none;
+      }
+
+      .dashboardTable {
+        .customTable {
+          thead {
+            vertical-align: middle;
+
+            tr {
+              th {
+                width: 246px;
+                max-width: 246px;
+
+                .headerDiv {
+                  .dashboardTableHeader {
+                    .registrationValueSort {
+                      background: #FFFFFF;
+                      border: 1px solid #CED4DA;
+                      border-radius: 4px;
+                      padding: 4px 8px;
+                      color: #6D7080;
+                      font-weight: 500;
+                      font-size: 10px;
+                      font-family: $font-family-primary;
+                      line-height: 14px;
+                      margin-left: 10px;
+                      outline: none;
+                    }
+                  }
+
+                  .dashBoardTableHeadingChanging {
+                    flex-direction: column;
+                    align-items: flex-start;
+                  }
+
+                  .dashBoardTableHeadingRevenue {
+                    p {
+                      display: flex;
+                      flex-direction: column;
+                      margin-bottom: 0px;
+
+                      .highestRevenueTextCount {
+                        color: var(--stellenevcolor);
+                      }
+                    }
+
+                    .highestRevenueText {
+                      background: #FFFFFF;
+                      border: 1px solid #CED4DA;
+                      border-radius: 4px;
+                      padding: 4px 8px;
+                      color: #6D7080;
+                      font-weight: 500;
+                      font-size: 10px;
+                      font-family: $font-family-primary;
+                      line-height: 14px;
+                      margin-left: 10px;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          tbody {
+            tr {
+              td {
+                width: 246px;
+                max-width: 246px;
+                color: #212529;
+                font-size: 14px;
+                word-break: break-all;
+
+                .text {
+                  color: #212529;
+                  font-size: 14px;
+                }
+
+                .managerBox {
+                  .text {
+                    color: #212529;
+                    font-size: 14px;
+                    font-style: normal;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Flatpickr Calendar
+
+.upcoming-scheduled {
+  position: relative;
+
+  .flatpickr-months {
+    position: absolute !important;
+    top: -45px !important;
+    left: auto !important;
+    right: 0px !important;
+    width: 200px;
+    background-color: transparent;
+
+    .flatpickr-month {
+      color: $gray-600 !important;
+      fill: $gray-600 !important;
+    }
+
+    .flatpickr-prev-month,
+    .flatpickr-next-month {
+      display: none;
+    }
+  }
+
+  .flatpickr-calendar {
+    box-shadow: none !important;
+
+    .flatpickr-current-month {
+      font-size: 13px;
+      width: 100%;
+      left: 0;
+    }
+
+    .flatpickr-monthDropdown-months {
+      border: 1px solid $border-color;
+      border-radius: 4px;
+      height: 26px;
+    }
+
+    .flatpickr-weekdays {
+      background-color: var(--#{$prefix}light);
+      border: none;
+
+      span.flatpickr-weekday {
+        color: var(--#{$prefix}dark);
+        background-color: var(--#{$prefix}light);
+      }
+    }
+
+    .flatpickr-day {
+      &.today {
+        color: $white !important;
+        background-color: $success;
+        border-color: $success !important;
+
+        &:hover {
+          color: $success !important;
+          background-color: rgba($success, 0.2) !important;
+        }
+      }
+
+      &.selected {
+        background-color: $success !important;
+        border-color: $success !important;
+        color: $white;
+      }
+    }
+
+    .numInputWrapper {
+      width: 7.5ch;
+      margin-left: 10px;
+    }
+  }
+
+  .flatpickr-days {
+    border: none !important;
+  }
+}
+
+.crm-widget {
+  .col {
+    border-right: 1px solid $border-color;
+
+    &:last-child {
+      border: 0px;
+    }
+
+    @media (min-width: 768px) and (max-width: 1399.98px) {
+      &:nth-child(3) {
+        border-right: 0px;
+      }
+
+      &:last-child {
+        border-right: 1px solid $border-color;
+      }
+    }
+
+    @media (max-width: 767.98px) {
+      border-right: 0px;
+      border-bottom: 1px solid $border-color;
+    }
+  }
+}
+
+@media (min-width: 1400px) and (max-width: 1599.98px) {
+  .project-wrapper {
+
+    >.col-xxl-8,
+    .col-xxl-4 {
+      width: 100%;
+    }
+  }
+}
+
+.crypto-widget {
+  max-width: 130px !important;
+}
+@media (min-width: 1280px) and (max-width: 1366px) {
+.dashboardLubiTopCard{
+  .topCard{
+    width: 40%;
+  }
+}
+}
+//nft dashboard
+
+.bg-marketplace {
+  background-image: url(../../images/nft/marketplace.png);
+  background-size: cover;
+}
+
+.dash-countdown {
+  .countdownlist {
+    .count-num {
+      background-color: var(--#{$prefix}card-bg-custom);
+      padding: 16px 8px;
+      font-size: 22px;
+
+      @media (max-width: 575.98px) {
+        font-size: 16px;
+        padding: 8px 6px;
+      }
+    }
+
+    .count-title {
+      @media (max-width: 575.98px) {
+        font-size: 10px;
+      }
+    }
+  }
+}
+
+.marketplace-icon {
+  position: absolute;
+  float: right;
+  top: 30px;
+  left: 30px;
+}
+
+.marketplace-swiper {
+
+  .swiper-button-next,
+  .swiper-button-prev {
+    top: 34px;
+    width: 28px;
+    height: 28px;
+    background-color: rgba($primary, 0.1);
+    color: $primary;
+    border-radius: 0.3rem;
+    right: 16px !important;
+  }
+
+  .swiper-button-prev {
+    right: 58px !important;
+    left: auto !important;
+  }
+}
+
+.dash-collection {
+  .content {
+    background-color: rgba($white, 0.25);
+    backdrop-filter: blur(5px);
+  }
+}
+
+.dash-nft {
+  @media (max-width: 1441.98px) {
+
+    .col-xxl-9,
+    .col-xxl-3 {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+}
+
+.jvectormap-legend-cnt-h .jvectormap-legend-tick-sample {
+  width: 32px;
+  height: 32px;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+@media screen and (max-width: 640px) {
+  .dashboardLubi {
+    .dashboardLubiTopCard {
+      .dashboardLubiTopCardCol {
+        .card {
+          .card-body {
+            padding: 10px;
+
+            .totalBusinessesRow {
+              margin-top: 10px;
+
+              .totalBusinessesColLeft {
+                .totalBusinessesCountText {
+                  margin-bottom: 0px;
+                }
+              }
+
+              .totalBusinessesColRight {
+                .totalBusinessesColRightInner {
+                  margin-right: 24px;
+
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+
+                  .title {
+                    margin-right: 4px;
+                  }
+
+                  .totalBusinessesCountBoxCard {
+                    width: 100%;
+                    padding: 4px 8px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .dashboardLubiTitleSection {
+      .mainTitle {
+        font-size: $FONT16;
+      }
+    }
+
+    .lubiDashboardTbleView {
+      .card {
+        .card-body {
+          padding: 10px;
+
+          .lubiDashboardTbleViewTopHeader {
+            .lubiDashboardTbleViewTopHeaderListLeft {
+              .tabblingClickButton {
+                padding: 6px 12px;
+              }
+            }
+
+            .lubiDashboardTbleViewTopHeaderListRight {
+              .lubiDashboardTbleViewFullYear {
+                margin-right: 10px;
+
+                &:last-child {
+                  margin-right: 0px;
+                }
+
+                .customDropdown {
+                  width: 88px;
+
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+                }
+
+                &:nth-child(3) {
+                  .customDropdown {
+                    width: 98px;
+                  }
+                }
+
+              }
+            }
+          }
+
+          .tableContainer {
+            .dashboardTable {
+              .customTable {
+                thead {
+                  tr {
+                    th {
+                      font-size: $FONT12;
+
+                      .headerDiv {
+                        .dashboardTableHeader {
+                          flex-direction: column;
+                          align-items: flex-start !important;
+                          justify-content: flex-start !important;
+
+                          span {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            .dateBlock {
+                              width: 100%;
+                            }
+
+                          }
+
+                          .registrationValueSort {
+                            margin-left: 0px;
+                            font-size: $FONT8;
+                          }
+                        }
+
+                        span {
+                          .blockTextHeader {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            span {
+                              width: 100%;
+                            }
+                          }
+                        }
+
+                        .dashBoardTableHeadingRevenue {
+                          flex-direction: column;
+                          align-items: flex-start !important;
+                          justify-content: flex-start !important;
+
+                          .highestRevenueText {
+                            margin-left: 0px;
+                            font-size: $FONT8;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+
+                tbody {
+                  tr {
+                    td {
+                      .text {
+                        font-size: $FONT13;
+                        color: $solidblack;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 641px) and (max-width: 768px) {
+  .dashboardLubi {
+    .dashboardLubiTopCard {
+      .dashboardLubiTopCardCol {
+        max-width: 50%;
+        width: 50%;
+
+        .card {
+          .card-body {
+            padding: 10px;
+
+            .totalBusinessesRow {
+              margin-top: 10px;
+
+              .totalBusinessesColLeft {
+                .totalBusinessesCountText {
+                  margin-bottom: 0px;
+                }
+              }
+
+              .totalBusinessesColRight {
+                .totalBusinessesColRightInner {
+                  margin-right: 24px;
+
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+
+                  .title {
+                    margin-right: 4px;
+                  }
+
+                  .totalBusinessesCountBoxCard {
+                    width: 100%;
+                    padding: 4px 8px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .dashboardLubiTitleSection {
+      .mainTitle {
+        font-size: $FONT16;
+      }
+    }
+
+    .lubiDashboardTbleView {
+      .card {
+        .card-body {
+          padding: 10px;
+
+          .lubiDashboardTbleViewTopHeader {
+            .lubiDashboardTbleViewTopHeaderListLeft {
+              .tabblingClickButton {
+                padding: 6px 12px;
+              }
+            }
+
+            .lubiDashboardTbleViewTopHeaderListRight {
+              .lubiDashboardTbleViewFullYear {
+                margin-right: 10px;
+
+                &:last-child {
+                  margin-right: 0px;
+                }
+
+                .customDropdown {
+                  width: 88px;
+
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+                }
+
+                &:nth-child(3) {
+                  .customDropdown {
+                    width: 98px;
+                  }
+                }
+
+              }
+            }
+          }
+
+          .tableContainer {
+            .dashboardTable {
+              .customTable {
+                thead {
+                  tr {
+                    th {
+                      font-size: $FONT12;
+
+                      .headerDiv {
+                        .dashboardTableHeader {
+                          flex-direction: column;
+                          align-items: flex-start !important;
+                          justify-content: flex-start !important;
+
+                          span {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            .dateBlock {
+                              width: 100%;
+                            }
+
+                          }
+
+                          .registrationValueSort {
+                            margin-left: 0px;
+                            font-size: $FONT8;
+                          }
+                        }
+
+                        span {
+                          .blockTextHeader {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            span {
+                              width: 100%;
+                            }
+                          }
+                        }
+
+                        .dashBoardTableHeadingRevenue {
+                          flex-direction: column;
+                          align-items: flex-start !important;
+                          justify-content: flex-start !important;
+
+                          .highestRevenueText {
+                            margin-left: 0px;
+                            font-size: $FONT8;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+
+                tbody {
+                  tr {
+                    td {
+                      .text {
+                        font-size: $FONT13;
+                        color: $solidblack;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .dashboardLubi {
+    .dashboardLubiTopCard {
+      .dashboardLubiTopCardCol {
+        max-width: 50% !important;
+        width: 50% !important;
+
+        .card {
+          .card-body {
+            padding: 10px;
+
+            .totalBusinessesRow {
+              margin-top: 10px;
+
+              .totalBusinessesColLeft {
+                .totalBusinessesCountText {
+                  margin-bottom: 0px;
+                }
+              }
+
+              .totalBusinessesColRight {
+                .totalBusinessesColRightInner {
+                  margin-right: 36px;
+
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+
+                  .title {
+                    margin-right: 10px;
+                  }
+
+                  .totalBusinessesCountBoxCard {
+                    width: 100%;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .dashboardLubiTitleSection {
+      .mainTitle {
+        font-size: $FONT16;
+      }
+    }
+
+    .lubiDashboardTbleView {
+      .card {
+        .card-body {
+          padding: 10px;
+
+          .lubiDashboardTbleViewTopHeader {
+            .lubiDashboardTbleViewTopHeaderListRight {
+              .lubiDashboardTbleViewFullYear {
+                margin-right: 10px;
+
+                &:last-child {
+                  margin-right: 0px;
+                }
+
+                .customDropdown {
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+                }
+
+              }
+            }
+          }
+
+          .tableContainer {
+            .dashboardTable {
+              .customTable {
+                thead {
+                  tr {
+                    th {
+                      font-size: $FONT14;
+
+                      .headerDiv {
+                        .dashboardTableHeader {
+                          span {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            .dateBlock {
+                              width: 100%;
+                            }
+                          }
+
+                          .registrationValueSort {
+                            margin-left: 10px;
+                            font-size: $FONT10;
+                          }
+                        }
+
+                        span {
+                          .blockTextHeader {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            span {
+                              width: 100%;
+                            }
+                          }
+                        }
+
+                        .dashBoardTableHeadingRevenue {
+                          .highestRevenueText {
+                            margin-left: 10px;
+                            font-size: $FONT10;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+
+                tbody {
+                  tr {
+                    .text {
+                      font-size: $FONT13;
+                      color: $solidblack;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .dashboardLubi {
+    .dashboardLubiTopCard {
+    
+      .dashboardLubiTopCardCol {
+        max-width: 50% !important;
+        width: 50%;
+
+        .card {
+          .card-body {
+            padding: 10px;
+
+            .totalBusinessesRow {
+              margin-top: 10px;
+
+              .totalBusinessesColLeft {
+                .totalBusinessesCountText {
+                  margin-bottom: 0px;
+                }
+              }
+
+              .totalBusinessesColRight {
+                .totalBusinessesColRightInner {
+                  margin-right: 36px;
+
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+
+                  .title {
+                    margin-right: 10px;
+                  }
+
+                  .totalBusinessesCountBoxCard {
+                    width: 100%;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .dashboardLubiTitleSection {
+      .mainTitle {
+        font-size: $FONT16;
+      }
+    }
+
+    .lubiDashboardTbleView {
+      .card {
+        .card-body {
+          padding: 10px;
+
+          .lubiDashboardTbleViewTopHeader {
+            .lubiDashboardTbleViewTopHeaderListRight {
+              .lubiDashboardTbleViewFullYear {
+                margin-right: 10px;
+
+                &:last-child {
+                  margin-right: 0px;
+                }
+
+                .customDropdown {
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+                }
+
+              }
+            }
+          }
+
+          .tableContainer {
+            .dashboardTable {
+              .customTable {
+                thead {
+                  tr {
+                    th {
+                      // width: 107px;
+                      // max-width: 107px;
+                      font-size: $FONT14;
+
+                      .headerDiv {
+                        .dashboardTableHeader {
+                          span {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            .dateBlock {
+                              width: 100%;
+                            }
+                          }
+
+                          .registrationValueSort {
+                            margin-left: 10px;
+                            font-size: $FONT10;
+                          }
+                        }
+
+                        span {
+                          .blockTextHeader {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            span {
+                              width: 100%;
+                            }
+                          }
+                        }
+
+                        .dashBoardTableHeadingRevenue {
+                          .highestRevenueText {
+                            margin-left: 10px;
+                            font-size: $FONT10;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+
+                tbody {
+                  tr {
+                    .text {
+                      font-size: $FONT13;
+                      color: $solidblack;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1281px) and (max-width: 1440px) {
+  .dashboardLubi {
+    .dashboardLubiTopCard {
+      .dashboardLubiTopCardCol {
+          max-width: 50%;
+          width: 50%;
+        .card {
+          .card-body {
+            .totalBusinessesRow {
+              .totalBusinessesColLeft {
+                .totalBusinessesCountText {
+                  margin-bottom: 0px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .dashboardLubiTitleSection {
+      .mainTitle {
+        font-size: $FONT16;
+      }
+    }
+
+    .lubiDashboardTbleView {
+      .card {
+        .card-body {
+          padding: 10px;
+
+          .lubiDashboardTbleViewTopHeader {
+            .lubiDashboardTbleViewTopHeaderListRight {
+              .lubiDashboardTbleViewFullYear {
+                margin-right: 10px;
+
+                &:last-child {
+                  margin-right: 0px;
+                }
+
+                .customDropdown {
+                  &:last-child {
+                    margin-right: 0px;
+                  }
+                }
+
+              }
+            }
+          }
+
+          .tableContainer {
+            .dashboardTable {
+              .customTable {
+                thead {
+                  tr {
+                    th {
+                      width: 107px;
+                      // max-width: 107px;
+                      font-size: $FONT14;
+
+                      .headerDiv {
+                        .dashboardTableHeader {
+                          span {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            .dateBlock {
+                              width: 100%;
+                            }
+                          }
+
+                          .registrationValueSort {
+                            margin-left: 10px;
+                            font-size: $FONT10;
+                          }
+                        }
+
+                        span {
+                          .blockTextHeader {
+                            display: flex;
+                            flex-direction: column;
+                            align-items: flex-start;
+
+                            span {
+                              width: 100%;
+                            }
+                          }
+                        }
+
+                        .dashBoardTableHeadingRevenue {
+                          .highestRevenueText {
+                            margin-left: 10px;
+                            font-size: $FONT10;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+
+                tbody {
+                  tr {
+                    .text {
+                      font-size: $FONT13;
+                      color: $solidblack;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

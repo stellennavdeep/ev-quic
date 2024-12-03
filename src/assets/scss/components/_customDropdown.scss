@@ -1,0 +1,101 @@
+.customDropdown {
+  margin-right: 16px;
+  width: 100%;
+  .dropdown {
+    width: 100%;
+    text-align: left;
+    &.selected {
+      button {
+        &.btn-primary {
+          color: $gray-900;
+        }
+      }
+    }
+    button {
+      position: relative;
+      text-align: left;
+      width: 100%;
+      min-height: 36px;
+      padding: 10px 36px 10px 16px;
+      line-height: 0;
+      text-overflow: ellipsis;
+      overflow: hidden;
+      &.btn-primary {
+        background: $white;
+        font-family: $font-family-primary;
+        color: $gray-600;
+        font-size: $FONT14;
+        border-radius: 4px;
+        border: 1px solid $gray-400;
+      }
+      &::after {
+        margin: 0;
+        position: absolute;
+        right: 14px;
+        top: 12px;
+      }
+    }
+    .dropdown-menu {
+      margin: 0 !important;
+      padding: 0;
+      border: 0;
+      background-color: $white;
+      overflow: hidden;
+      box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+      -webkit-box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+      -moz-box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+      -ms-box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+      -o-box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+      width: 100%;
+
+      &.show {
+        position: absolute;
+        margin: 0px;
+        max-height: 226px;
+        overflow-y: auto;
+        z-index: 99 !important;
+        scrollbar-color: #e4e4e4;
+        scrollbar-width: thin;
+      }
+      &.show::-webkit-scrollbar {
+        -webkit-appearance: none;
+        width: 7px;
+        height: 7px;
+      }
+
+      &.show::-webkit-scrollbar-thumb {
+        border-radius: 4px;
+        background-color: #e4e4e4;
+        -webkit-box-shadow: 1px rgba(255, 255, 255, 0.5);
+      }
+
+      .dropdownData {
+        margin: 0 !important;
+        .dropdown-item {
+          font-family: $font-family-primary;
+          color: $OldMillBlue;
+          font-size: $FONT14;
+          padding: 8px 14px;
+          white-space: initial;
+          &:hover {
+            color: $gray-900;
+            text-decoration: none;
+            // background-color: $blizzard-blue;
+          }
+
+          &:last-child {
+            border-bottom: 0;
+          }
+          .noData {
+            font-family: $font-family-primary;
+            color: $OldMillBlue;
+            font-size: $FONT14;
+            font-weight: 600;
+            text-align: center;
+            margin: 0;
+          }
+        }
+      }
+    }
+  }
+}

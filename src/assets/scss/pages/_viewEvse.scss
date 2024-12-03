@@ -1,0 +1,526 @@
+.viewEvsePage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .card {
+    .card-header {
+      padding-bottom: 0;
+
+      .main {
+        padding: 16px;
+        border-radius: 4px;
+        height: 100%;
+        border: 1px solid $gray-300;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+
+        .boxRow {
+          margin: 0;
+          width: 20%;
+
+          &:first-child {}
+
+          &:nth-child(2) {
+            width: 60%;
+          }
+        }
+
+        .mainContect {
+          width: 100%;
+          display: block;
+
+          .content {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            width: 100%;
+
+            .box {
+              width: 33.3%;
+              padding-right: 10px;
+
+              .mainTitle {
+                font-size: $FONT14;
+                margin-bottom: 8px;
+                color: $gray-700;
+                width: 100%;
+                word-break: break-word;
+              }
+
+              .txt {
+                word-break: break-word;
+                margin-bottom: 2px;
+                width: 100%;
+                font-size: $FONT13;
+                color: $gray-600;
+              }
+            }
+          }
+        }
+
+        .lnameText {
+          font-family: $font-family-primary;
+          font-size: $FONT20;
+          margin: 0;
+          color: $gray-700;
+          color: var(--stellenevcolor);
+        }
+
+        .rName {
+          font-family: $font-family-primary;
+          font-size: $FONT14;
+          margin: 6px 0 0 0;
+          color: var(--stellenevcolor);
+        }
+
+        .option {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          justify-content: flex-end;
+
+          Button {
+            width: 45px;
+            height: 39px;
+            background-color: $gray-100;
+            padding: 7px 10px;
+            border: none;
+            margin-right: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            &:last-child {
+              margin-right: 0;
+            }
+
+            .form-check {
+              &:focus {
+                border-color: var(--stellenevcolor);
+              }
+
+              .form-check-input {
+                &:checked {
+                  background-color: var(--stellenevcolor);
+                  border-color: var(--stellenevcolor);
+                }
+              }
+            }
+
+            .form-check {
+              padding-left: 0;
+
+              .form-check-input {
+                margin-left: 0;
+              }
+            }
+
+            i {
+              font-size: $FONT20;
+
+              &.editBtn {
+                color: $OldMillBlue;
+              }
+
+              &.deleteBtn {
+                color: $red;
+              }
+            }
+          }
+        }
+      }
+
+      .mainEvse {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        background: #FFFFFF;
+        border: 1px solid #E9EBEC;
+        border-radius: 4px;
+        padding: 16px 16px 16px 16px;
+
+        .leftColumn {
+          width: 25%;
+
+          h6 {
+            font-weight: 400;
+            font-size: $FONT20;
+            line-height: 29px;
+            letter-spacing: 0.2px;
+            color: var(--stellenevcolor);
+          }
+        }
+
+        .centerColumn {
+          width: 50%;
+
+          .centerColumnRow {
+            display: flex;
+            justify-content: center;
+
+            .centerColumnColumn {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+              grid-gap: 9px;
+              column-gap: 20px;
+
+              .title {
+                font-weight: 400;
+                font-size: $FONT14;
+                line-height: 19px;
+                color: #495057;
+                margin: 0px 0px 0px 0px;
+              }
+
+              .subTitle {
+                font-weight: 400;
+                font-size: $FONT13;
+                line-height: 20px;
+                color: #878A99;
+                margin: 0px 0px 0px 0px;
+              }
+            }
+          }
+        }
+
+        .rightColumn {
+          width: 25%;
+          display: flex;
+          justify-content: flex-end;
+
+          .option {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+
+            Button {
+              width: 45px;
+              height: 39px;
+              background-color: $gray-100;
+              padding: 7px 10px;
+              border: none;
+              margin-right: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              &:last-child {
+                margin-right: 0;
+              }
+
+              .form-check {
+                &:focus {
+                  border-color: var(--stellenevcolor);
+                }
+
+                .form-check-input {
+                  &:checked {
+                    background-color: var(--stellenevcolor);
+                    border-color: var(--stellenevcolor);
+                  }
+                }
+              }
+
+              .form-check {
+                padding-left: 0;
+
+                .form-check-input {
+                  margin-left: 0;
+                }
+              }
+
+              i {
+                font-size: $FONT20;
+
+                &.editBtn {
+                  color: $OldMillBlue;
+                }
+
+                &.deleteBtn {
+                  color: $red;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        color: $gray-700;
+      }
+
+      border-bottom: none;
+    }
+
+    .card-body {
+      border-top: 1px dashed $gray-300;
+      border: none;
+
+      .title {
+        p {
+          font-size: $FONT16;
+          font-family: $font-family-primary;
+          margin-bottom: 10;
+          color: $gray-900;
+        }
+      }
+
+      .main {
+        width: 100%;
+        overflow-y: auto;
+        scrollbar-color: #e4e4e4 transparent;
+
+        &::-webkit-scrollbar {
+          width: 5px;
+          height: 5px !important;
+        }
+
+        &::-webkit-scrollbar-thumb {
+          border-radius: 4px;
+          background-color: rgba(0, 0, 0, 0.1);
+          -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+          box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+          -moz-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+          -ms-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+          -o-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .row {
+          width: 100%;
+          display: flex;
+          align-items: flex-start;
+          justify-content: flex-start;
+          flex-wrap: wrap;
+
+          .noData {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+
+            .contentNoData {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+              width: 300px;
+
+              p {
+                text-align: center;
+                font-family: $font-family-primary;
+                font-size: $FONT20;
+                font-weight: 400;
+                color: $OldMillBlue;
+                padding: 24px 0;
+              }
+            }
+          }
+        }
+      }
+
+      .customCard1 {
+        padding: 24px 12px;
+        min-height: 100%;
+
+        .card-body {
+          border: none;
+          padding: 0;
+
+          i {
+            // padding: px;
+            font-size: $FONT22;
+            cursor: pointer;
+
+            &.editBtn {
+              color: $OldMillBlue;
+            }
+          }
+
+          .upper {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            .mimage {
+              min-width: 36px;
+              width: 36px;
+
+              img {
+                width: 100%;
+              }
+            }
+
+            .content {
+              width: 85%;
+
+              table {
+                tbody {
+                  tr {
+                    td {
+                      width: 50%;
+                      max-width: 192px;
+                      border: none;
+
+                      &:first-child {
+                        p {
+                          word-break: break-word;
+                          width: 100%;
+                          margin-bottom: 0;
+                          color: $ShadeGray1;
+                          font-size: $FONT14;
+                          font-family: $font-family-primary;
+                        }
+                      }
+
+                      &:last-child {
+                        p {
+                          text-align: right;
+                          width: 100%;
+                          margin-bottom: 0;
+                          color: $solidblack;
+                          font-size: $FONT14;
+                          font-family: $font-family-primary;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .bottomPart {
+            button {
+              padding: 6px 16px;
+              border-radius: 4px;
+              font-size: $FONT12;
+              border: transparent;
+
+              &.green {
+                background: rgba(10, 179, 156, 0.0980392);
+                color: $greenLiten;
+              }
+
+              &.red {
+                color: $red;
+                background: rgba(240, 101, 72, 0.1);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1033px) {
+  .viewEvsePage {
+    .card {
+      .cardHeader {
+        .main {
+          .boxRow {
+            &:nth-child(1) {
+              width: 82px;
+            }
+
+            &:nth-child(2) {
+              width: 397px;
+            }
+
+            &:nth-child(3) {
+              width: 147px;
+            }
+
+            .mainContect {
+              padding-left: 0px;
+              padding-right: 0px;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1200px) and (max-width: 1499px) {
+  .viewEvsePage {
+    .card {
+      .card-body {
+        .main {
+          .connectorBox {
+            width: 50%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1500px) and (max-width: 1899px) {
+  .viewEvsePage {
+    .card {
+      .card-body {
+        .main {
+          .connectorBox {
+            width: 33.3%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1900px) {
+  .viewEvsePage {
+    .card {
+      .card-body {
+        .main {
+          .connectorBox {
+            width: 25%;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .viewEvsePage {
+    .card {
+      .card-header {
+        .mainEvse {
+          flex-direction: column;
+
+          .leftColumn {
+            width: 100%;
+            padding-bottom: 20px;
+          }
+
+          .centerColumn {
+            width: 100%;
+
+            .centerColumnRow {
+              justify-content: flex-start;
+            }
+
+            padding-bottom: 20px;
+          }
+
+          .rightColumn {
+            width: 100%;
+          }
+        }
+      }
+    }
+  }
+}

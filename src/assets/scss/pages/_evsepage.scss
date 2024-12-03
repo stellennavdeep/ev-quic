@@ -1,0 +1,76 @@
+.evsePage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .card {
+    .card-header {
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .card-body {
+      .table-content {
+        position: relative;
+
+        .connectorTable {
+          table {
+            thead {
+              th {
+                width: 20%;
+                max-width: 192px;
+
+                &:last-child {
+                  &::after {
+                    display: none;
+                  }
+                }
+
+                &:nth-child(2) {
+                  &::after {
+                    display: none;
+                  }
+                }
+              }
+            }
+
+            tbody {
+              tr {
+                td {
+                  color: $gray-900;
+                  font-size: $FONT14;
+                  width: 20%;
+                  max-width: 192px;
+
+                  p {
+                    width: 100%;
+                    margin-bottom: 2px;
+                  }
+
+                  &:nth-child(2) {
+                    color: var(--stellenevcolor);
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .newTable-Content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 700px;
+      }
+    }
+  }
+}

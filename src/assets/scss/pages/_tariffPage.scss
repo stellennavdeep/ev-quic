@@ -1,0 +1,424 @@
+.tariffPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .card {
+    .card-header {
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .table-content {
+      position: relative;
+
+      &.disablePointer {
+        .bussinessTable {
+          table {
+            tbody {
+              tr {
+                td {
+                  cursor: default !important;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .bussinessTable {
+        table {
+          thead {
+            th {
+              min-width: 100px;
+              width: 192px;
+
+              &:nth-child(3) {
+                &::after {
+                  display: none;
+                }
+              }
+
+              &:nth-child(5) {
+                &::after {
+                  display: none;
+                }
+              }
+            }
+          }
+
+          tbody {
+            tr {
+              td {
+                color: $gray-900;
+                font-size: $FONT14;
+                width: 375px;
+                max-width: 375px;
+                cursor: inherit;
+
+                &:nth-child(2) {
+                  padding-left: 50px;
+                }
+
+                &:nth-child(3) {
+                  padding-left: 50px;
+                }
+
+                &:last-child {
+                  cursor: pointer;
+                }
+
+                &:nth-child(1) {
+                  color: var(--stellenevcolor);
+                }
+
+                .viewBtn {
+                  .btn {
+                    margin: 0;
+                    padding: 0;
+                    background-color: transparent;
+                    text-decoration: underline;
+                    color: var(--stellenevcolor);
+                    font-size: $FONT14;
+                    border: none;
+                  }
+                }
+
+                &.disabled {
+                  opacity: 0.5;
+                  background: #fafafa;
+                }
+
+                ul {
+                  li {
+                    margin: 0;
+
+                    .form-check {
+                      margin: 0;
+
+                      &:focus {
+                        border-color: var(--stellenevcolor);
+                      }
+
+                      .form-check-input {
+                        &:checked {
+                          background-color: var(--stellenevcolor);
+                          border-color: var(--stellenevcolor);
+
+                          &:focus {
+                            background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27%23fff%27/%3e%3c/svg%3e") !important;
+                          }
+                        }
+                      }
+                    }
+
+                    .form-switch {
+                      .form-check-input {
+                        width: 28px;
+                        height: 16px;
+
+                        &:focus {
+                          border-color: $gray-400;
+                        }
+                      }
+
+                      &.disabled {
+                        cursor: no-drop;
+                      }
+
+                      &.form-check-left {
+                        .form-check-input {
+                          &:focus {
+                            background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27rgba%280, 0, 0, 0.25%29%27/%3e%3c/svg%3e");
+                          }
+                        }
+                      }
+                    }
+
+                    .edit-item-btn,
+                    .remove-item-btn {
+                      padding: 0;
+                      border: none;
+                      background-color: transparent;
+
+                      i {
+                        font-size: $FONT20;
+                        padding: 4px;
+
+                        &.editBtn {
+                          color: $OldMillBlue;
+                        }
+
+                        &.deleteBtn {
+                          color: $red;
+                        }
+
+                        &.ri-eye-fill {
+                          color: $gray-600;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.tariffModal {
+  .modal-body {
+    padding: 17px;
+
+    .model-field-wrapper {
+      ul {
+        display: grid;
+        list-style: none;
+        padding: 0px;
+        margin: 0px;
+        grid-template-columns: repeat(auto-fit, minmax(131px, 1fr));
+        grid-gap: 40px;
+        align-items: center;
+        margin-bottom: 20px;
+
+        .model-data-title {
+          font-weight: 200;
+          font-size: 14px;
+          line-height: 19px;
+          color: #acaeb0;
+          margin-bottom: 6px;
+        }
+
+        .model-data-small-title {
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 19px;
+          color: #040404;
+        }
+
+        li.btn-group {
+          text-align: right;
+          margin-left: auto;
+          padding: 8px 10px;
+          width: 88px;
+          height: 40px;
+          background: rgba(244, 106, 106, 0.0314);
+          border: 1px solid #f46a6a;
+          border-radius: 4px;
+          justify-content: space-between;
+
+          .edit-icon {
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            opacity: 1;
+            color: #74788d;
+            cursor: pointer;
+          }
+
+          .Delete-icon {
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            color: #f06548;
+          }
+        }
+      }
+    }
+
+    .Bottom-Table {
+      .form-check-outline {
+        &.form-check-secondary {
+          .form-check-input:checked[type="checkbox"] {
+            color: #3577f1;
+            background-color: transparent;
+            border-color: #3577f1;
+          }
+        }
+      }
+
+      .Table-header {
+        .Table-row {
+          list-style: none;
+          padding: 0px;
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr 2fr;
+          grid-gap: 20px;
+          background: $gray-100;
+          border-bottom: 1px solid $borderBottom;
+          padding: 0px 15px;
+          margin: 0px;
+
+          .Table-name {
+            padding: 13px 0px;
+
+            .form-label {
+              margin: 0px !important;
+              font-weight: 300;
+              font-size: 14px;
+              line-height: 19px;
+              color: $gray-600;
+              font-family: $font-family-primary;
+            }
+
+            .Date-Table-name {
+              display: grid;
+              grid-template-columns: repeat(7, 1fr);
+              grid-gap: 27px;
+              list-style: none;
+              padding: 0px;
+              text-align: center;
+
+              .Table-name {
+                padding: 0px 0px;
+              }
+            }
+
+            &.last-table {
+              position: relative;
+              padding-left: 20px;
+
+              &:before {
+                content: "";
+                width: 1px;
+                height: 100%;
+                background: $borderBottom;
+                position: absolute;
+                left: 0;
+                top: 0;
+              }
+            }
+          }
+        }
+
+        .Table-Body {
+          list-style: none;
+          padding: 0px;
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr 2fr;
+          grid-gap: 20px;
+          padding: 0px 15px;
+          margin: 0px;
+          border-bottom: 1px solid $borderBottom;
+          position: relative;
+          align-items: center;
+
+          .Table-name {
+            padding: 6px 0px;
+
+            &:first-child {
+              .timerDiv {
+                text-decoration: underline;
+                color: $blue;
+                font-size: 14px;
+                border: none;
+              }
+            }
+
+            .Date-Table-name {
+              display: grid;
+              grid-template-columns: repeat(7, 1fr);
+              grid-gap: 27px;
+              list-style: none;
+              height: 100%;
+              align-items: center;
+              text-align: center;
+              padding: 0px;
+            }
+
+            .timerDiv {
+              position: relative;
+              width: 100%;
+              font-weight: 400;
+              font-size: 13px;
+              line-height: 18px;
+              color: $gray-900;
+
+              i {
+                position: absolute;
+                right: 15px;
+                top: 10px;
+                color: $gray-900;
+
+                &.disabled {
+                  color: #b1b3bda8;
+                }
+              }
+
+              .react-datepicker-wrapper {
+                .react-datepicker__input-container {
+                  .simpleTimePicker {
+                    border: 1px solid $dropdownBorder;
+                    border-radius: 4px;
+                    padding: 8px 15px;
+                    width: 100%;
+                    position: relative;
+                    color: $gray-900;
+
+                    &.disabled {
+                      background: #f3f6f9bf;
+                      opacity: 0.63;
+                      color: $GlisteningGrey;
+                      cursor: no-drop;
+                    }
+
+                    &.error {
+                      border: 1px solid $red;
+                    }
+                 
+                  }
+
+                }
+              }
+            }
+
+            &.last-table {
+              position: relative;
+              padding-left: 20px;
+
+              &:before {
+                content: "";
+                width: 1px;
+                height: 100%;
+                background: $borderBottom;
+                position: absolute;
+                left: 0;
+                top: 0;
+              }
+            }
+          }
+        }
+
+        .BottomFormBtn {
+          margin-top: 16px;
+          text-align: right;
+
+          button {
+            height: 40px;
+            border-radius: 8px;
+            font-style: normal;
+            font-weight: 100 !important;
+            font-size: 13px;
+            line-height: 18px;
+          }
+        }
+      }
+    }
+
+    .tableTaskBar {
+      display: none;
+    }
+  }
+}

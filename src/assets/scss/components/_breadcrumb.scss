@@ -1,0 +1,66 @@
+//
+// breadcrumb.scss
+//
+
+// Breadcrumb item arrow
+.backButton {
+  color: $gray-700;
+  background-color: $white;
+  padding: 0 6px 0px 0;
+  line-height: 0;
+  border: none;
+  i {
+    position: relative;
+    top: 1px;
+  }
+  span {
+    font-style: normal;
+    font-weight: 400;
+    font-size: 14px;
+    color: #212529;
+    line-height: 19px;
+  }
+  &.btn:hover {
+    background-color: transparent;
+    color: $gray-700;
+  }
+}
+.breadcrumb-item {
+  &:last-child {
+    font-size: $FONT14;
+    font-family: $font-family-primary;
+    color: $solidblack;
+    font-weight: 600;
+  }
+  > a {
+    // color: var(--#{$prefix}gray-700);
+    color: $OldMillBlue;
+  }
+  + .breadcrumb-item {
+    &::before {
+      font-family: "Material Design Icons";
+      font-size: 15px;
+      line-height: inherit;
+    }
+  }
+}
+.page-title-right {
+  width: calc(100% - 60px);
+  ol {
+    width: 100%;
+    display: flex;
+    justify-content: flex-end;
+    // align-items: center;
+    // flex-direction: row;
+    li {
+      word-break: break-all;
+      display: flex;
+      &:nth-child(2) {
+        max-width: 40%;
+      }
+      &:nth-child(3) {
+        max-width: 40%;
+      }
+    }
+  }
+}

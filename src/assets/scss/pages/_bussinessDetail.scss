@@ -1,0 +1,664 @@
+.businessDetailPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0px 0px 0px;
+
+  .card {
+    .card-header {
+      border-bottom: none;
+
+      .headerTxt {
+        font-size: $FONT16;
+        font-family: $font-family-primary;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      .leftPart {
+        width: 100%;
+        padding: 16px;
+        border: 1px solid #e9ebec;
+        border-radius: 4px;
+        height: 100%;
+
+        .outLine {
+          width: 72px;
+          height: 72px;
+          border-radius: 50px;
+          border: 1px solid #e9ebec;
+          background-color: #f3f3f9;
+          overflow: hidden;
+
+          img {
+            width: 68px;
+            height: 68px;
+            object-fit: cover;
+          }
+        }
+
+        p {
+          margin: 0;
+          color: #495057;
+          font-size: $FONT16;
+          font-family: $font-family-primary;
+        }
+      }
+
+      .rightPart {
+        padding: 16px;
+        border: 1px solid #e9ebec;
+        border-radius: 4px;
+        height: 100%;
+
+        .lside {
+          .box {
+            width: 100%;
+            height: 100%;
+
+            .header {
+              // word-break: break-all;
+              width: 100%;
+              padding: 8px 24px;
+              gap: 5px;
+              flex-wrap: wrap;
+              border: 1px dashed #e9ebec;
+              border-radius: 4px;
+
+              i {
+                font-size: $FONT24;
+                color: var(--stellenevcolor);
+              }
+
+              .txt {
+                font-size: $FONT14;
+                color: #878a99;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+
+              .value {
+                font-size: $FONT16;
+                color: var(--stellenevcolor);
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+            }
+
+            .content {
+              width: 100%;
+
+              .title {
+                font-size: $FONT14;
+                color: #495057;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+
+              .txt1 {
+                font-size: $FONT13;
+                color: #878a99;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+            }
+
+            .themeTxt {
+              color: #495057;
+              font-size: $FONT14;
+              font-family: $font-family-primary;
+            }
+
+            .themeBox {
+              display: flex;
+
+              .round {
+                margin-right: 16px;
+                width: 32px;
+                height: 32px;
+                border-radius: 50px;
+                border: 1px solid #e9ebec;
+                background-color: $white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &:nth-child(2) {
+                  margin-right: 0;
+                }
+
+                span {
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 50px;
+                }
+              }
+            }
+          }
+        }
+
+        .rside {
+          .box {
+            width: 100%;
+            height: 100%;
+
+            .actionBox {
+              width: 102px;
+              padding: 10px;
+              height: 36px;
+              border: 1px solid $UsubeniRed;
+              border-radius: 4px;
+              background: rgba(244, 106, 106, 0.0314);
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+
+              .form-check {
+                margin: 0;
+
+                &:focus {
+                  border-color: var(--stellenevcolor);
+                }
+
+                .form-check-input {
+                  &:checked {
+                    background-color: var(--stellenevcolor);
+                    border-color: var(--stellenevcolor);
+                  }
+                }
+              }
+
+              .form-switch {
+                .form-check-input {
+                  width: 28px;
+                  height: 16px;
+                }
+              }
+
+              .editBtn {
+                background: transparent;
+                border: none;
+                padding: 0;
+
+                i {
+                  font-size: $FONT20;
+                  padding: 4px;
+                  color: #6d7080;
+                }
+              }
+
+              .remove-item-btn {
+                padding: 0;
+                border: none;
+                background-color: transparent;
+
+                i {
+                  font-size: $FONT20;
+                  padding: 4px;
+
+                  &.deleteBtn {
+                    color: $OldMillBlue;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .dStrucutre {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        margin: 0;
+
+        .dLeft {
+          display: flex;
+          align-items: flex-start;
+          justify-content: flex-start;
+          width: calc(100% - 162px);
+
+          .innerDiv {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(217px, 1fr));
+          }
+
+          .dBox {
+            padding: 8px;
+
+            &:nth-child(1) {
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+            }
+
+            &.imageBox {
+              // padding-right: 24px;
+              width: 70px !important;
+            }
+
+            .logoMain {
+              margin-right: 16px;
+
+              .outLine {
+                width: 56px;
+                height: 56px;
+                border-radius: 50px;
+                border: 1px solid $gray-300;
+                background-color: $body-bg;
+                overflow: hidden;
+
+                img {
+                  width: 51px;
+                  height: 51px;
+                  object-fit: cover;
+                }
+              }
+            }
+
+            .content {
+              width: 100%;
+
+              .title {
+                font-size: $FONT14;
+                color: $gray-700;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+
+              .txt1 {
+                font-size: $FONT13;
+                color: $gray-600;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+
+              a {
+                font-size: $FONT13;
+                color: $gray-600;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+            }
+
+            .themeTxt {
+              color: #495057;
+              font-size: $FONT14;
+              font-family: $font-family-primary;
+            }
+
+            .themeBox {
+              display: flex;
+
+              .round {
+                margin-right: 16px;
+                width: 32px;
+                height: 32px;
+                border-radius: 50px;
+                border: 1px solid $gray-300;
+                background-color: $white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &:nth-child(2) {
+                  margin-right: 0;
+                }
+
+                span {
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 50px;
+                }
+              }
+            }
+          }
+        }
+
+        .dRight {
+          display: flex;
+          justify-content: flex-end;
+          width: 162px;
+
+          .actionBox {
+            width: 132px;
+            padding: 10px;
+            height: 56px;
+            border: 1px solid $UsubeniRed;
+            border-radius: 4px;
+            background: rgba(244, 106, 106, 0.0314);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            .form-check {
+              margin: 0;
+
+              &:focus {
+                border-color: var(--stellenevcolor);
+              }
+
+              .form-check-input {
+                &:checked {
+                  background-color: var(--stellenevcolor);
+                  border-color: var(--stellenevcolor);
+                }
+              }
+            }
+
+            .form-switch {
+              .form-check-input {
+                width: 28px;
+                height: 16px;
+              }
+            }
+
+            .editBtn {
+              background: transparent !important;
+              border: none;
+              padding: 0;
+
+              i {
+                font-size: $FONT20;
+                padding: 4px;
+                color: #6d7080;
+              }
+
+              &.disabled {
+                background-color: transparent !important;
+              }
+            }
+
+            .remove-item-btn {
+              padding: 0;
+              border: none;
+              background-color: transparent;
+
+              i {
+                font-size: $FONT20;
+                padding: 4px;
+
+                &.deleteBtn {
+                  color: $OldMillBlue;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .card-body {
+      border-top: 1px dashed $gray-300;
+
+      .title {
+        p {
+          font-size: $FONT16;
+          font-family: $font-family-primary;
+          margin: 0;
+          color: $gray-700;
+          font-weight: 700;
+        }
+      }
+    }
+
+    .table-content {
+      position: relative;
+
+      .table-content {
+        .tableContainer {
+          .tableTaskBar {
+            border-top: none;
+
+            .card-body {
+              border-top: none;
+            }
+          }
+        }
+      }
+
+      .businessDetailTable {
+        table {
+          thead {
+            th {
+              width: 20%;
+            }
+          }
+
+          tbody {
+            tr {
+              td {
+                width: 20%;
+                color: $gray-900;
+                font-size: $FONT14;
+
+                p {
+                  margin-bottom: 2px;
+                  max-width: 300px;
+                  // width: 90%;
+                }
+
+                &:first-child {
+                  color: var(--stellenevcolor);
+                }
+
+                ul {
+                  li {
+                    margin: 0;
+
+                    .form-check {
+                      margin: 0;
+
+                      &:focus {
+                        border-color: var(--stellenevcolor);
+                      }
+
+                      .form-check-input {
+                        &:checked {
+                          background-color: var(--stellenevcolor);
+                          border-color: var(--stellenevcolor);
+                        }
+                      }
+                    }
+
+                    .form-switch {
+                      .form-check-input {
+                        width: 28px;
+                        height: 16px;
+
+                        &:focus {
+                          // border-color: $gray-400;
+                          // background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27rgba%280, 0, 0, 0.25%29%27/%3e%3c/svg%3e");
+                        }
+                      }
+
+                      &.disabled {
+                        cursor: no-drop;
+                      }
+                    }
+
+                    .edit-item-btn,
+                    .remove-item-btn {
+                      padding: 0;
+                      border: none;
+                      background-color: transparent;
+
+                      i {
+                        font-size: $FONT20;
+                        padding: 4px;
+
+                        &.editBtn {
+                          color: $OldMillBlue;
+                        }
+
+                        &.deleteBtn {
+                          color: $red;
+                        }
+
+                        &.ri-eye-fill {
+                          color: $gray-600;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 680px) {
+  .businessDetailPage {
+    .card {
+      .card-header {
+        .dStrucutre {
+          align-items: flex-start;
+
+          .dLeft {
+            .dBox {
+              width: 100%;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 681px) and (max-width: 768px) {
+  .businessDetailPage {
+    .card {
+      .card-header {
+        .dStrucutre {
+          align-items: flex-start;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .businessDetailPage {
+    .card {
+      .card-header {
+        .dStrucutre {
+          align-items: flex-start;
+        }
+
+        .cardHeaderBoxRow {
+          .leftPart {
+            height: auto;
+
+            .text-center {
+              font-size: $FONT14;
+            }
+          }
+
+          .rightPart {
+            .rightPartRow {
+              .lside {
+                .rightpartRowInner {
+                  .box {
+
+                    .header {
+                      padding: 8px 10px;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1240px) {
+  .businessDetailPage {
+    .card {
+      .card-header {
+        .cardHeaderBoxRow {
+
+          // flex-direction: column;
+          .leftPartCOlMain {
+            width: 25%;
+
+            .leftPart {
+              height: auto;
+
+              .text-center {
+                font-size: $FONT14;
+              }
+            }
+          }
+
+          .rightPartCOlMain {
+            width: 100%;
+
+            .rightPart {
+              .rightPartRow {
+                .lside {
+                  .rightpartRowInner {
+                    .box {
+
+                      .header {
+                        padding: 8px 10px;
+                        flex-wrap: inherit;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1440px) {
+  .businessDetailPage {
+    .card {
+      .card-header {
+        .dStrucutre {
+          align-items: flex-start;
+        }
+
+        .cardHeaderBoxRow {
+          .leftPartCOlMain {
+            .leftPart {
+              .text-center {
+                font-size: $FONT14;
+              }
+            }
+          }
+
+          .rightPartCOlMain {
+            .rightPart {
+              .rightPartRow {
+                .lside {
+                  .rightpartRowInner {
+                    .box {
+                      .header {
+                        padding: 8px 10px;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+        }
+      }
+    }
+  }
+}

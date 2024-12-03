@@ -1,0 +1,836 @@
+.LocationListingPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .card {
+    .locationManager {
+      padding: 16px 16px 0 16px;
+      margin: 0;
+
+      .headerTxt {
+        font-size: $FONT16;
+        margin-bottom: 0px;
+        padding-bottom: 16px;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      .dStrucutre {
+        width: 100%;
+        display: flex;
+        align-items: center;
+        margin: 0;
+
+        .dLeft {
+          display: flex;
+          align-items: flex-start;
+          justify-content: flex-start;
+
+          .innerDiv {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(243px, 1fr));
+          }
+
+          .dBox {
+            padding: 8px;
+
+            &:nth-child(1) {
+              display: flex;
+              align-items: center;
+              justify-content: flex-start;
+            }
+
+            &.imageBox {
+              // padding-right: 24px;
+              width: 70px !important;
+            }
+
+            .logoMain {
+              margin-right: 16px;
+
+              .outLine {
+                width: 56px;
+                height: 56px;
+                border-radius: 50px;
+                border: 1px solid $gray-300;
+                background-color: $body-bg;
+                overflow: hidden;
+
+                img {
+                  width: 51px;
+                  height: 51px;
+                  object-fit: cover;
+                }
+              }
+            }
+
+            .content {
+              width: 100%;
+
+              .title {
+                font-size: $FONT14;
+                color: $gray-700;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+
+              .txt1 {
+                font-size: $FONT13;
+                color: $gray-600;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+
+              a {
+                font-size: $FONT13;
+                color: $gray-600;
+                font-weight: 400;
+                font-family: $font-family-primary;
+              }
+            }
+
+            .themeTxt {
+              color: #495057;
+              font-size: $FONT14;
+              font-family: $font-family-primary;
+            }
+
+            .themeBox {
+              display: flex;
+
+              .round {
+                margin-right: 16px;
+                width: 32px;
+                height: 32px;
+                border-radius: 50px;
+                border: 1px solid $gray-300;
+                background-color: $white;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+
+                &:nth-child(2) {
+                  margin-right: 0;
+                }
+
+                span {
+                  width: 16px;
+                  height: 16px;
+                  border-radius: 50px;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      hr {
+        border-style: dashed;
+        border-color: #e9ebec;
+        opacity: 1;
+        margin-bottom: 0;
+        margin-top: 16px;
+      }
+    }
+
+    .card-header {
+
+      //ROLE VICE DATA START
+      .bussinessManager {
+        .leftPart {
+          width: 100%;
+          padding: 16px;
+          border: 1px solid #e9ebec;
+          border-radius: 4px;
+          height: 100%;
+
+          .outLine {
+            width: 72px;
+            height: 72px;
+            border-radius: 50px;
+            border: 1px solid #e9ebec;
+            background-color: #f3f3f9;
+            overflow: hidden;
+
+            img {
+              width: 68px;
+              height: 68px;
+              object-fit: cover;
+            }
+          }
+
+          p {
+            margin: 0;
+            color: #495057;
+            font-size: $FONT16;
+            font-family: $font-family-primary;
+          }
+        }
+
+        .rightPart {
+          padding: 16px;
+          border: 1px solid #e9ebec;
+          border-radius: 4px;
+          height: 100%;
+
+          .lside {
+            .box {
+              width: 100%;
+              height: 100%;
+
+              .header {
+                word-break: break-all;
+                width: 100%;
+                padding: 8px 24px;
+                gap: 10px;
+                flex-wrap: wrap;
+                border: 1px dashed #e9ebec;
+                border-radius: 4px;
+
+                i {
+                  font-size: $FONT24;
+                  color: var(--stellenevcolor);
+                }
+
+                .txt {
+                  font-size: $FONT14;
+                  color: #878a99;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+
+                .value {
+                  font-size: $FONT16;
+                  color: var(--stellenevcolor);
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+              }
+
+              .content {
+                width: 100%;
+
+                .title {
+                  font-size: $FONT14;
+                  color: #495057;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+
+                .txt1 {
+                  font-size: $FONT13;
+                  color: #878a99;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+              }
+
+              .themeTxt {
+                color: #495057;
+                font-size: $FONT14;
+                font-family: $font-family-primary;
+              }
+
+              .themeBox {
+                display: flex;
+
+                .round {
+                  margin-right: 16px;
+                  width: 32px;
+                  height: 32px;
+                  border-radius: 50px;
+                  border: 1px solid #e9ebec;
+                  background-color: $white;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+
+                  &:nth-child(2) {
+                    margin-right: 0;
+                  }
+
+                  span {
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 50px;
+                  }
+                }
+              }
+            }
+          }
+
+          .rside {
+            .box {
+              width: 100%;
+              height: 100%;
+
+              .actionBox {
+                display: flex;
+                align-items: center;
+
+                .form-check {
+                  margin: 0;
+                  margin-right: 12px;
+
+                  &:focus {
+                    border-color: var(--stellenevcolor);
+                  }
+
+                  .form-check-input {
+                    &:checked {
+                      background-color: var(--stellenevcolor);
+                      border-color: var(--stellenevcolor);
+                    }
+                  }
+                }
+
+                .form-switch {
+                  .form-check-input {
+                    width: 28px;
+                    height: 16px;
+                  }
+                }
+
+                i {
+                  cursor: pointer;
+                  font-size: $FONT20;
+                  padding: 4px;
+
+                  &.editBtn {
+                    color: #6d7080;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        .card-header {
+          border-bottom: none;
+        }
+      }
+
+      .locationManager {
+        .headerTxt {
+          font-size: $FONT16;
+          margin-bottom: 16px;
+          color: $gray-700;
+          font-weight: 700;
+        }
+
+        .dStrucutre {
+          width: 100%;
+          display: flex;
+          align-items: center;
+          margin: 0;
+
+          .dLeft {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+
+            .innerDiv {
+              width: 100%;
+              display: flex;
+              flex-wrap: wrap;
+              align-items: flex-start;
+              justify-content: flex-start;
+            }
+
+            .dBox {
+              padding: 8px;
+              width: 16.6%;
+
+              &:nth-child(1) {
+                display: flex;
+                align-items: center;
+                justify-content: flex-start;
+              }
+
+              &.imageBox {
+                // padding-right: 24px;
+                width: 70px !important;
+              }
+
+              .logoMain {
+                margin-right: 16px;
+
+                .outLine {
+                  width: 56px;
+                  height: 56px;
+                  border-radius: 50px;
+                  border: 1px solid $gray-300;
+                  background-color: $body-bg;
+                  overflow: hidden;
+
+                  img {
+                    width: 51px;
+                    height: 51px;
+                    object-fit: cover;
+                  }
+                }
+              }
+
+              .content {
+                width: 100%;
+
+                .title {
+                  font-size: $FONT14;
+                  color: $gray-700;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+
+                .txt1 {
+                  font-size: $FONT13;
+                  color: $gray-600;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+
+                a {
+                  font-size: $FONT13;
+                  color: $gray-600;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+              }
+
+              .themeTxt {
+                color: #495057;
+                font-size: $FONT14;
+                font-family: $font-family-primary;
+              }
+
+              .themeBox {
+                display: flex;
+
+                .round {
+                  margin-right: 16px;
+                  width: 32px;
+                  height: 32px;
+                  border-radius: 50px;
+                  border: 1px solid $gray-300;
+                  background-color: $white;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+
+                  &:nth-child(2) {
+                    margin-right: 0;
+                  }
+
+                  span {
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 50px;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        hr {
+          border-style: dashed;
+          border-color: #e9ebec;
+          opacity: 1;
+          margin-bottom: 0;
+          margin-top: 16px;
+        }
+      }
+
+      //ROLE VICE DATA END
+
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .card-body {
+      .mapContainer {
+        width: 100%;
+        height: 100%;
+
+        .infoBox {
+          width: 56px !important;
+          height: 64px;
+          margin-left: -28px;
+          margin-top: -54px;
+          overflow: initial;
+
+          >img {
+            display: none;
+          }
+
+          .customMarker {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .sPin {
+              position: absolute;
+              left: 0;
+              top: 0;
+              width: 100%;
+              font-size: 56px;
+              color: var(--stellenevcolor);
+            }
+
+            .graph {
+              z-index: 9;
+              position: relative;
+              padding: 4px 5px 5px 5px;
+              width: 46px;
+
+              .CircularProgressbar {
+                width: 100% !important;
+                height: 100% !important;
+                position: relative !important;
+
+                .CircularProgressbar-text {
+                  dominant-baseline: middle;
+                  text-anchor: middle;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .newTable-Content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 700px;
+      }
+    }
+
+    .table-content {
+      position: relative;
+
+      .locationTable {
+        table {
+          thead {
+            th {
+              // width: 16.6%;
+              white-space: normal;
+            }
+          }
+
+          tbody {
+            tr {
+              td {
+                // max-width: 300px;
+                // width: 16.6%;
+                color: $gray-900;
+                font-size: $FONT14;
+                margin-bottom: 2px;
+                word-break: normal;
+                white-space: normal;
+                &:nth-child(1) {
+                  color: var(--stellenevcolor);
+                }
+                ul {
+                  li {
+                    margin: 0;
+
+                    .resendBtn {
+                      background-color: var(--stellenevcolor);
+                      border-color: transparent;
+                      font-size: $FONT12;
+                      font-family: $font-family-primary;
+                      color: $white;
+                      padding: 4px 8px;
+                      min-height: auto;
+                      border-radius: 4px;
+                      width: 99px;
+                    }
+
+                    .form-check {
+                      margin: 0;
+
+                      &:focus {
+                        border-color: var(--stellenevcolor);
+                      }
+
+                      .form-check-input {
+                        &:checked {
+                          background-color: var(--stellenevcolor);
+                          border-color: var(--stellenevcolor);
+                        }
+                      }
+                    }
+
+                    .form-switch {
+                      .form-check-input {
+                        width: 28px;
+                        height: 16px;
+
+                        &:focus {
+                          // border-color: $gray-400;
+                          // background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27rgba%280, 0, 0, 0.25%29%27/%3e%3c/svg%3e");
+                        }
+                      }
+                    }
+
+                    .edit-item-btn,
+                    .remove-item-btn {
+                      padding: 0;
+                      border: none;
+                      background-color: transparent;
+
+                      i {
+                        font-size: $FONT20;
+                        padding: 4px;
+
+                        &.editBtn {
+                          color: $OldMillBlue;
+                        }
+
+                        &.deleteBtn {
+                          color: $red;
+                        }
+
+                        &.ri-eye-fill {
+                          color: $gray-600;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .mapButtons {
+    position: absolute;
+    z-index: 99;
+    bottom: 128px;
+    right: 0;
+
+    .btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50px;
+      background-color: var(--stellenevcolor);
+      box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      -webkit-box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      -moz-box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      -ms-box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      -o-box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease 0s;
+
+      &.btnWhite {
+        background-color: $white;
+      }
+
+      i {
+        color: $solidblack;
+
+        &.ri-road-map-line {
+          color: var(--stellenevcolor);
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .LocationListingPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              flex-direction: column;
+              border-top: none;
+
+              .card-body {
+                padding-bottom: 0px !important;
+                padding-top: 0px !important;
+
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                justify-content: space-between;
+                padding: 0px 0px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .LocationListingPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              .card-body {
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                padding: 0px 0px;
+
+                .dropdownMain {
+                  .customDropdown {
+                    width: 153px;
+                    margin-right: 0px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .LocationListingPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              .card-body {
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                padding: 0px 0px;
+
+                .dropdownMain {
+                  .customDropdown {
+                    width: 153px;
+                    margin-right: 0px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1220px) {
+  .LocationListingPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              flex-direction: column;
+              border-top: none;
+
+              .card-body {
+                padding-bottom: 0px !important;
+                padding-top: 0px !important;
+
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                justify-content: space-between;
+                padding: 0px 0px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1281px) and (max-width: 1325px) {
+  .LocationListingPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              .card-body {
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                padding: 0px 0px;
+
+                .dropdownMain {
+                  .customDropdown {
+                    width: 153px;
+                    margin-right: 0px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,23 @@
+.main {
+  width: 100%;
+
+  .text1 {
+    font-family: $font-family-sf-pro-bold;
+    font-size: $FONT20;
+    margin: 0;
+    color: $solidblack;
+    font-weight: 500;
+
+    span {
+      color: var(--stellenevcolor);
+    }
+  }
+
+  .text2 {
+    font-family: $font-family-sf-pro-regular;
+    font-size: $FONT12;
+    color: $logoText2;
+    margin: 0;
+    font-weight: 700;
+  }
+}

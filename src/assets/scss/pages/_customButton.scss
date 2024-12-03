@@ -1,0 +1,49 @@
+.btn {
+  &.custombtn {
+    background: var(--stellenevcolor);
+    border: none;
+    font-size: $FONT14;
+    font-weight: normal;
+    border-radius: 8px;
+    padding: 6px 14px;
+    color: $white;
+    box-shadow: none;
+    min-height: 40px;
+    font-weight: 600;
+    transition: none;
+    cursor: pointer;
+    width: 100%;
+    font-family: $font-family-primary;
+
+    &:focus {
+      box-shadow: none !important;
+    }
+
+    &:disabled {
+      cursor: no-drop;
+      background: rgba(135, 138, 153, 0.18);
+      pointer-events: all;
+      color: $OldMillBlue;
+      border: none;
+    }
+
+    &:not(:disabled) {
+      box-shadow: none;
+      background: var(--stellenevcolor);
+    }
+
+    &:not(:disabled):not(.disabled):active {
+      background: var(--stellenevcolor);
+    }
+
+    &:not(.disabled):focus {
+      box-shadow: none !important;
+      background: var(--stellenevcolor);
+    }
+
+    &.btn-loading {
+      opacity: 1 !important;
+      cursor: default;
+    }
+  }
+}

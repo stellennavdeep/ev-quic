@@ -1,0 +1,282 @@
+.connecterTypePage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .card {
+    .card-header {
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .card-body {
+      .table-content {
+        position: relative;
+
+        .connectorTable {
+          table {
+            thead {
+              th {
+                &:nth-child(1) {
+                  width: 200px;
+                  max-width: 200px;
+                }
+
+                &:nth-child(2) {
+                  width: 433px;
+                  max-width: 433px;
+                }
+
+                &:nth-child(3) {
+                  width: 433px;
+                  max-width: 433px;
+                }
+
+                &:nth-child(4) {
+                  width: 433px;
+                  max-width: 433px;
+                }
+
+                // width: 25%;
+                // max-width: 192px;
+                // &:last-child {
+                //   &::after {
+                //     display: none;
+                //   }
+                // }
+                // &:nth-child(2) {
+                //   &::after {
+                //     display: none;
+                //   }
+                // }
+              }
+            }
+
+            tbody {
+              tr {
+                td {
+                  color: $gray-900;
+                  font-size: $FONT14;
+
+                  &:nth-child(1) {
+                    width: 200px;
+                    max-width: 200px;
+                  }
+
+                  &:nth-child(2) {
+                    width: 433px;
+                    max-width: 433px;
+                  }
+
+                  &:nth-child(3) {
+                    width: 433px;
+                    max-width: 433px;
+                  }
+
+                  &:nth-child(4) {
+                    width: 433px;
+                    max-width: 433px;
+                  }
+
+                  // width: 25%;
+                  // max-width: 192px;
+                  p {
+                    width: 100%;
+                  }
+
+                  &:nth-child(2) {
+                    color: var(--stellenevcolor);
+                  }
+
+                  ul {
+                    li {
+                      margin: 0;
+
+                      .form-check {
+                        margin: 0;
+
+                        &:focus {
+                          border-color: var(--stellenevcolor);
+                        }
+
+                        .form-check-input {
+                          &:checked {
+                            background-color: var(--stellenevcolor);
+                            border-color: var(--stellenevcolor);
+
+                            &:focus {
+                              background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27%23fff%27/%3e%3c/svg%3e") !important;
+                            }
+                          }
+                        }
+                      }
+
+                      .form-switch {
+                        .form-check-input {
+                          width: 28px;
+                          height: 16px;
+
+                          &:focus {
+                            border-color: $gray-400;
+                          }
+                        }
+
+                        &.disabled {
+                          cursor: no-drop;
+                        }
+
+                        &.form-check-left {
+                          .form-check-input {
+                            &:focus {
+                              background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27rgba%280, 0, 0, 0.25%29%27/%3e%3c/svg%3e");
+                            }
+                          }
+                        }
+                      }
+
+                      .edit-item-btn,
+                      .remove-item-btn {
+                        padding: 0;
+                        border: none;
+                        background-color: transparent;
+
+                        i {
+                          font-size: $FONT20;
+                          padding: 4px;
+
+                          &.editBtn {
+                            color: $OldMillBlue;
+                          }
+
+                          &.deleteBtn {
+                            color: $red;
+                          }
+
+                          &.ri-eye-fill {
+                            color: $gray-600;
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        .tableContainer {
+          .connectorTable {
+            .customTable {
+              tbody {
+                tr {
+                  td {
+                    cursor: default;
+
+                    .hstack {
+                      li {
+                        cursor: pointer;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.addTypeModal {
+  .modal-content {
+    .modal-body {
+      .main {
+        .subMian {
+          .customDropdownAvtar {
+            .dropdown {
+              .dropdown-menu {
+                .dropdownData {
+                  .dropdown-item {
+                    img {
+                      width: 40px;
+                      height: 40px;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .connecterTypePage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              .card-body {
+                .search-box {
+                  max-width: 400px;
+                }
+              }
+            }
+
+            .connectorTable {
+              .customTable {
+                thead {
+                  tr {
+                    th {
+                      max-width: 150px;
+                      width: 150px;
+                    }
+                  }
+                }
+
+                tbody {
+                  tr {
+                    td {
+                      &:nth-child(1) {
+                        max-width: 150px;
+                        width: 150px;
+                      }
+
+                      &:nth-child(2) {
+                        max-width: 150px;
+                        width: 150px;
+                      }
+
+                      &:nth-child(3) {
+                        max-width: 150px;
+                        width: 150px;
+                      }
+
+                      &:nth-child(4) {
+                        max-width: 150px;
+                        width: 150px;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

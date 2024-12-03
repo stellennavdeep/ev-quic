@@ -1,0 +1,2959 @@
+// .viewStationPage {
+//   width: 100%;
+//   display: block;
+//   position: relative;
+//   padding: 24px 0;
+
+//   .card {
+//     .card-header {
+//       margin-bottom: 32px;
+
+//       .main {
+//         padding: 16px;
+//         border-radius: 4px;
+//         height: 100%;
+//         border: 1px solid $gray-300;
+
+//         .row {
+//           .lA {
+//             display: flex;
+//             align-items: center;
+//             justify-content: flex-start;
+
+//             .txt {
+//               font-family: $font-family-primary;
+//               font-size: $FONT13;
+//               font-weight: 400;
+//               color: $OldMillBlue;
+//               margin: 0 0 0 16px;
+//             }
+
+//             span {
+//               margin-left: 24px;
+//               padding: 6px 16px;
+//               border-radius: 4px;
+//               font-size: $FONT12;
+
+//               &.green {
+//                 background: rgba(10, 179, 156, 0.0980392);
+//                 color: $greenLiten;
+//               }
+
+//               &.red {
+//                 color: $red;
+//                 background: rgba(240, 101, 72, 0.1);
+//               }
+//             }
+//           }
+
+//           .qrSection {
+//             display: flex;
+//             align-items: center;
+//             justify-content: end;
+
+//             .reserveBtn {
+//               font-size: $FONT12;
+//               font-family: $font-family-primary;
+//               font-weight: 400;
+//               color: $solidblack;
+//               margin-right: 22px;
+//               background-color: $gray-100;
+//               padding: 12px 8px;
+//               border-color: transparent;
+
+//               i {
+//                 font-size: $FONT12;
+//                 margin-right: 8px;
+//                 color: $OldMillBlue;
+//               }
+//             }
+//           }
+//         }
+
+//         .lnameText {
+//           font-family: $font-family-primary;
+//           font-size: $FONT16;
+//           font-weight: 700;
+//           color: $gray-700;
+//           margin: 0;
+//         }
+
+//         .rName {
+//           font-family: $font-family-primary;
+//           font-size: $FONT14;
+//           margin: 6px 0 0 0;
+//           color: var(--stellenevcolor);
+//         }
+
+//         .mainContect {
+//           width: 100%;
+//           display: block;
+
+//           .content {
+//             width: 100%;
+//             display: flex;
+//             align-items: flex-start;
+//             justify-content: flex-start;
+//             flex-wrap: wrap;
+
+//             .box {
+//               width: 20%;
+//               padding-top: 16px;
+//               // width: 182px;
+//               // max-width: 182px;
+//               padding-right: 10px;
+
+//               .update {
+//                 padding: 4px 14px;
+//                 color: var(--stellenevcolor);
+//                 cursor: pointer;
+//               }
+
+//               &:last-child {
+//                 padding-right: 0;
+//                 padding-left: 5px;
+//               }
+
+//               &:nth-child(5) {
+//                 // max-width: 226px;
+//                 // width: 100%;
+//               }
+
+//               .mainTitle {
+//                 font-size: $FONT14;
+//                 margin-bottom: 8px;
+//                 color: $gray-700;
+//                 width: 100%;
+//                 word-break: break-all;
+//               }
+
+//               .txt {
+//                 word-break: break-all;
+//                 margin-bottom: 2px;
+//                 width: 100%;
+//                 font-size: $FONT13;
+//                 color: $gray-600;
+
+//                 &.blue {
+//                   font-size: $FONT13;
+//                   font-weight: 400;
+//                   color: $LvivianRain;
+//                 }
+//               }
+
+//               .aA {
+//                 position: relative;
+
+//                 p {
+//                   i {
+//                     position: relative;
+//                     top: 3px;
+//                     left: 3px;
+//                   }
+//                 }
+
+//                 .menu {
+//                   position: absolute;
+//                   top: 28px;
+//                   left: 0;
+//                   z-index: 999;
+//                   padding: 10px;
+//                   width: 267px;
+//                   background: #ffffff;
+//                   border: 1px solid #e9ebec;
+//                   box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+//                   border-radius: 8px;
+
+//                   .item {
+//                     display: flex;
+//                     justify-content: flex-start;
+//                     padding: 4px;
+//                     margin-bottom: 8px;
+
+//                     span {
+//                       font-size: $FONT13;
+//                       color: #6d7080;
+//                     }
+
+//                     &.selected {
+//                       background: #f9fbfc;
+
+//                       span {
+//                         color: #040404;
+//                       }
+//                     }
+
+//                     .day {
+//                       width: 98px;
+//                     }
+
+//                     span {
+//                       width: 60%;
+
+//                       &.closed {
+//                         color: $red;
+//                       }
+
+//                       &.fullDay {
+//                         color: $LvivianRain;
+//                       }
+//                     }
+//                   }
+//                 }
+//               }
+
+//               .inputBtn {
+//                 padding: 0;
+//                 border: none;
+//                 background-color: transparent;
+
+//                 .form-check {
+//                   &:focus {
+//                     border-color: var(--stellenevcolor);
+//                   }
+
+//                   .form-check-input {
+//                     &:checked {
+//                       background-color: var(--stellenevcolor);
+//                       border-color: var(--stellenevcolor);
+//                     }
+//                   }
+//                 }
+
+//                 .form-check {
+//                   padding-left: 0;
+
+//                   .form-check-input {
+//                     margin-left: 0;
+//                   }
+//                 }
+//               }
+//             }
+//           }
+
+//           &.BOmainContect {
+//             .content {
+//               .box {
+//                 width: 15.66%;
+//                 padding-right: 10px;
+
+//                 &:nth-child(5) {
+//                   width: 19.66%;
+//                 }
+//               }
+//             }
+//           }
+//         }
+
+//         .viewRfidBtn {
+//           margin-top: 16px;
+//           margin-right: 24px;
+//           background-color: var(--stellenevcolor);
+//           border-radius: 8px;
+//           color: $white;
+//           border: none;
+//         }
+
+//         .option {
+//           width: 132px;
+//           margin-top: 16px;
+//           padding: 10px;
+//           height: 40px;
+//           border: 1px solid $UsubeniRed;
+//           border-radius: 4px;
+//           background: rgba(244, 106, 106, 0.0314);
+//           display: flex;
+//           align-items: center;
+//           justify-content: space-between;
+
+//           Button {
+//             &:first-child {
+//               margin-left: 0px;
+//             }
+
+//             background-color: transparent;
+//             padding: 0;
+//             border: none;
+//             margin-left: 8px;
+//             display: flex;
+//             align-items: center;
+//             justify-content: center;
+
+//             .form-check {
+//               &:focus {
+//                 border-color: var(--stellenevcolor);
+//               }
+
+//               .form-check-input {
+//                 &:checked {
+//                   background-color: var(--stellenevcolor);
+//                   border-color: var(--stellenevcolor);
+//                 }
+//               }
+//             }
+
+//             .form-check {
+//               padding-left: 0;
+
+//               .form-check-input {
+//                 margin-left: 0;
+//               }
+//             }
+
+//             i {
+//               font-size: $FONT20;
+
+//               &.editBtn {
+//                 color: $OldMillBlue;
+//               }
+
+//               &.deleteBtn {
+//                 color: $red;
+//               }
+//             }
+//           }
+//         }
+//       }
+
+//       .headerTxt {
+//         font-size: $FONT16;
+//         margin: 0;
+//         font-weight: 700;
+//         color: $gray-700;
+//       }
+
+//       border-bottom: none;
+//     }
+
+//     .card-body {
+//       border-top: 1px dashed $gray-300;
+//       border: none;
+
+//       .title {
+//         p {
+//           font-size: $FONT16;
+//           font-family: $font-family-primary;
+//           margin-bottom: 10;
+//           color: $gray-900;
+//         }
+//       }
+
+//       .main {
+//         width: 100%;
+
+//         .row {
+//           width: 100%;
+//           display: flex;
+//           align-items: flex-start;
+//           justify-content: flex-start;
+//           flex-wrap: wrap;
+//         }
+//       }
+
+//       .customCard1 {
+//         padding: 24px 12px;
+//         min-height: 100%;
+
+//         .card-body {
+//           border: none;
+//           padding: 0;
+
+//           .upper {
+//             width: 100%;
+//             display: flex;
+//             justify-content: space-between;
+//             align-items: flex-start;
+
+//             .mimage {
+//               min-width: 36px;
+//               width: 36px;
+
+//               img {
+//                 width: 100%;
+//               }
+//             }
+
+//             .content {
+//               width: 85%;
+
+//               table {
+//                 tr {
+//                   td {
+//                     border: none;
+
+//                     &:first-child {
+//                       p {
+//                         word-break: break-all;
+//                         margin-bottom: 0;
+//                         color: $ShadeGray1;
+//                         font-size: $FONT14;
+//                         font-family: $font-family-primary;
+//                       }
+//                     }
+
+//                     &:last-child {
+//                       p {
+//                         text-align: right;
+//                         margin-bottom: 0;
+//                         color: $solidblack;
+//                         font-size: $FONT14;
+//                         font-family: $font-family-primary;
+//                       }
+//                     }
+//                   }
+//                 }
+//               }
+//             }
+//           }
+
+//           .bottomPart {
+//             button {
+//               padding: 6px 16px;
+//               border-radius: 4px;
+//               font-size: $FONT12;
+//               border: transparent;
+
+//               &.green {
+//                 background: rgba(10, 179, 156, 0.0980392);
+//                 color: $greenLiten;
+//               }
+
+//               &.red {
+//                 color: $red;
+//                 background: rgba(240, 101, 72, 0.1);
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+
+//   .tabButtons {
+//     width: 100%;
+//     display: flex;
+//     align-content: center;
+//     justify-content: flex-start;
+
+//     .orderTab {
+//       .tab {
+//         color: $OldMillBlue;
+//         border-radius: 4px 4px 0 0;
+//         margin-right: 10px;
+//         font-family: $font-family-primary;
+//         background-color: $WashMe;
+//         font-size: $FONT14;
+//         border: 1px solid $gray-400;
+
+//         &.activeTab {
+//           border: 1px solid var(--stellenevcolor);
+//           background-color: var(--stellenevcolor);
+//           color: $white;
+//         }
+//       }
+//     }
+//   }
+
+//   .tabContainer {
+//     border-radius: 0px 4px 4px 4px;
+
+//     .card-body {
+//       .bBorder {
+//         width: 100%;
+//         margin-bottom: 24px;
+//         border-bottom: 1.5px solid $gray-300;
+//       }
+
+//       .row {
+//         .headerTxt {
+//           font-size: $FONT16;
+//           margin-bottom: 24px;
+//           font-weight: 700;
+//           color: $gray-700;
+//         }
+
+//         .timeBar {
+//           display: flex;
+//           justify-content: flex-start;
+//           align-items: center;
+//           max-width: 800px;
+//           width: 100%;
+//           border-radius: 8px;
+//           border: 1px solid $gray-400;
+//           margin-bottom: 24px;
+
+//           .tBar {
+//             display: flex;
+//             align-items: center;
+//             justify-content: center;
+//             flex-direction: column;
+//             width: 14.28%;
+//             padding: 10px;
+//             background-color: $WashMe;
+//             border-left: 1px solid $gray-400;
+//             min-height: 48px;
+
+//             &.active {
+//               background-color: var(--stellenevcolor);
+
+//               p {
+//                 color: $white;
+//               }
+//             }
+
+//             &:first-child {
+//               border-left: none;
+//               border-radius: 8px 0 0 8px;
+//             }
+
+//             &:last-child {
+//               border-radius: 0px 8px 8px 0px;
+//             }
+
+//             p {
+//               margin: 0;
+//               font-size: $FONT12;
+//               color: $OldMillBlue;
+//               text-align: center;
+//             }
+//           }
+//         }
+
+//         .slotSignMain {
+//           display: flex;
+//           align-items: center;
+//           margin-bottom: 24px;
+
+//           .slotSign {
+//             width: auto;
+//             padding-right: 0;
+//             margin-right: 16px;
+//             display: flex;
+//             align-items: center;
+
+//             >div {
+//               width: 16px;
+//               height: 16px;
+//               border-radius: 2px;
+//               background: $white;
+//               border: 1px solid var(--stellenevcolor);
+//               margin-right: 4px;
+//             }
+
+//             span {
+//               font-size: $FONT13;
+//               color: $LvivianRain;
+//             }
+
+//             &:first-child {
+//               >div {
+//                 background: $SuperSilver;
+//                 opacity: 0.5;
+//                 border: transparent;
+//               }
+
+//               span {
+//                 color: $OldMillBlue;
+//               }
+//             }
+//           }
+//         }
+
+//         .statusDisplay {
+//           display: flex;
+//           flex-wrap: wrap;
+//           align-items: center;
+//           justify-content: flex-start;
+//           width: 100%;
+
+//           .slotBox {
+//             // width: 12%;
+//             margin-right: 0.5%;
+//             margin-bottom: 0.5%;
+//             display: flex;
+//             flex-direction: column;
+//             align-items: flex-start;
+//             justify-content: center;
+//             background: $WashMe;
+//             border: 1px solid $gray-400;
+//             border-radius: 8px;
+//             padding: 0 16px;
+//             height: 66px;
+
+//             p {
+//               margin: 0;
+//               font-size: $FONT14;
+//               color: $OldMillBlue;
+//             }
+
+//             &.active {
+//               border: 1px solid var(--stellenevcolor);
+//               background: $white;
+
+//               .txt {
+//                 color: $solidblack;
+//               }
+//             }
+
+//             .userAction {
+//               display: flex;
+//               align-items: center;
+//               margin-top: 8px;
+//               display: none;
+
+//               .btn {
+//                 margin-left: 10px;
+//                 padding: 0;
+//                 border: none;
+//                 background-color: transparent;
+//                 color: $red;
+//                 font-size: $FONT14;
+//                 font-family: $font-family-primary;
+//               }
+
+//               &.show {
+//                 display: flex;
+//               }
+//             }
+//           }
+//         }
+//       }
+
+//       .headerTxt {
+//         font-size: $FONT16;
+//         margin: 0;
+//         font-weight: 700;
+//         color: $gray-700;
+//       }
+
+//       .noData {
+//         display: flex;
+//         align-items: center;
+//         justify-content: center;
+//         width: 100%;
+
+//         .contentNoData {
+//           display: flex;
+//           align-items: center;
+//           justify-content: center;
+//           flex-direction: column;
+
+//           img {
+//             width: 80px;
+//           }
+
+//           p {
+//             text-align: center;
+//             font-family: $font-family-primary;
+//             font-size: $FONT20;
+//             font-weight: 400;
+//             color: $OldMillBlue;
+//             padding: 24px 0;
+//           }
+//         }
+//       }
+
+//       .mainConnector {
+//         display: flex;
+//         width: 100%;
+
+//         .boxColumn {
+//           display: flex;
+//           flex-wrap: wrap;
+//           max-width: 90%;
+//           width: 100%;
+
+//           .connectorColumn {
+//             max-width: 147px;
+//             width: 100%;
+//             padding: 10px;
+
+//             &:nth-child(1) {
+//               max-width: 100px;
+//             }
+
+//             &:last-child {
+//               max-width: 250px;
+//             }
+
+//             .imgDiv {
+//               width: 64px;
+//               height: 64px;
+//               overflow: hidden;
+//               object-fit: contain;
+
+//               img {
+//                 width: 100%;
+//                 height: 100%;
+//               }
+//             }
+
+//             .mainTitle {
+//               color: #ACAEB0;
+//               font-weight: 400;
+//               font-size: 14px;
+//               line-height: 19px;
+//               margin: 0px 0px 10px 0px;
+//             }
+
+//             .statusBtn {
+//               padding: 6px 16px;
+//               border-radius: 4px;
+//               font-size: $FONT12;
+//               font-family: $font-family-primary;
+
+//               &.green {
+//                 background: rgba(10, 179, 156, 0.0980392);
+//                 color: $greenLiten;
+//               }
+
+//               &.red {
+//                 color: $red;
+//                 background: rgba(240, 101, 72, 0.1);
+//               }
+
+//               &.blue {
+//                 color: blue;
+//                 background: rgba(240, 101, 72, 0.1);
+//               }
+
+//               &.orange {
+//                 color: orange;
+//                 background: rgba(240, 101, 72, 0.1);
+//               }
+
+//               &.black {
+//                 color: black;
+//                 background: rgba(240, 101, 72, 0.1);
+//               }
+//             }
+
+//             .txt {
+//               color: #040404;
+//               font-weight: 400;
+//               font-size: 14px;
+//               line-height: 19px;
+//               margin: 0px 0px 0px 0px;
+//             }
+
+//             .customDropdown {
+//               width: 100%;
+
+//               .dropdown {
+//                 width: 100%;
+//                 text-align: left;
+
+//                 .dropdown-toggle {
+//                   height: 40px;
+//                   border-radius: 8px;
+//                   min-width: 250px;
+//                 }
+//               }
+//             }
+//           }
+//         }
+
+//         .qrBox {
+//           width: 10%;
+
+//           .qrSection {
+//             display: flex;
+//             align-items: center;
+//             justify-content: end;
+//             padding: 10px;
+
+//             .reserveBtn {
+//               font-size: $FONT12;
+//               font-family: $font-family-primary;
+//               font-weight: 400;
+//               color: $solidblack;
+//               margin-right: 22px;
+//               background-color: $gray-100;
+//               padding: 12px 8px;
+//               border-color: transparent;
+
+//               i {
+//                 font-size: $FONT12;
+//                 margin-right: 8px;
+//                 color: $OldMillBlue;
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// @media screen and (max-width: 1700px) {
+//   .viewStationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .right {
+//             .row {
+//               .content {
+//                 flex-direction: column-reverse;
+//                 justify-content: end !important;
+//                 align-items: flex-end !important;
+
+//                 .viewRfidBtn {
+//                   margin-right: 0;
+//                 }
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// @media screen and (max-width: 768px) {
+//   .viewStationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .mainContect {
+//             .content {
+//               .box {
+//                 width: 100%;
+
+//                 &:nth-child(5) {
+//                   width: 100%;
+//                 }
+//               }
+//             }
+
+//             &.BOmainContect {
+//               .content {
+//                 .box {
+//                   width: 100%;
+
+//                   &:nth-child(5) {
+//                     width: 100%;
+//                   }
+//                 }
+//               }
+//             }
+//           }
+//         }
+//       }
+
+//       .card-body {
+//         .mainContect {
+//           padding-left: 0px;
+//           padding-right: 0px;
+
+//           .content {
+//             .box {
+//               &:nth-child(1) {
+//                 width: 64px;
+//               }
+
+//               &:nth-child(2) {
+//                 width: 100px !important;
+//               }
+
+//               &:nth-child(3) {
+//                 width: 147px !important;
+//               }
+
+//               &:nth-child(4) {
+//                 width: 100px !important;
+//               }
+
+//               &:nth-child(5) {
+//                 width: 100px !important;
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// @media screen and (min-width: 769px) and (max-width: 1024px) {
+//   .viewStationPage {
+//     .card {
+//       .cardHeader {
+//         .mainContect {
+//           .content {
+//             // .box{
+//             //   max-width: 180px;
+//             //   width: 100% !important;
+//             //   &:nth-child(1){
+//             //     max-width: 32px;
+//             //     width: 100% !important;
+//             //   }
+//             // }
+//           }
+//         }
+//       }
+
+//       .card-body {
+//         .mainContect {
+//           padding-left: 0px;
+//           padding-right: 0px;
+
+//           .content {
+//             .box {
+//               &:nth-child(1) {
+//                 width: 64px;
+//               }
+
+//               &:nth-child(2) {
+//                 width: 100px !important;
+//               }
+
+//               &:nth-child(3) {
+//                 width: 200px !important;
+//               }
+
+//               &:nth-child(4) {
+//                 width: 100px !important;
+//               }
+
+//               &:nth-child(5) {
+//                 width: 100px !important;
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// @media screen and (min-width: 1025px) and (max-width: 1280px) {
+//   .viewStationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .mainContect {
+//             .content {
+//               .box {
+//                 width: 33.3%;
+
+//                 &:nth-child(5) {
+//                   width: 33.3%;
+//                 }
+//               }
+//             }
+
+//             &.BOmainContect {
+//               .content {
+//                 .box {
+//                   width: 33.3%;
+
+//                   &:nth-child(5) {
+//                     width: 33.3%;
+//                   }
+//                 }
+//               }
+//             }
+//           }
+//         }
+//       }
+
+//       .card-body {
+//         .mainContect {
+//           padding-left: 0px;
+//           padding-right: 0px;
+
+//           .content {
+//             .box {
+//               &:nth-child(1) {
+//                 width: 64px;
+//               }
+
+//               &:nth-child(2) {
+//                 width: 100px !important;
+//               }
+
+//               &:nth-child(3) {
+//                 width: 200px !important;
+//               }
+
+//               &:nth-child(4) {
+//                 width: 100px !important;
+//               }
+
+//               &:nth-child(5) {
+//                 width: 100px !important;
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// @media screen and (min-width: 1281px) and (max-width: 1440px) {
+//   .viewStationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .mainContect {
+//             .content {
+//               .box {
+//                 width: 25%;
+
+//                 &:nth-child(5) {
+//                   width: 28%;
+//                 }
+//               }
+//             }
+
+//             &.BOmainContect {
+//               .content {
+//                 .box {
+//                   width: 33.3%;
+
+//                   &:nth-child(5) {
+//                     width: 33.3%;
+//                   }
+//                 }
+//               }
+//             }
+//           }
+//         }
+//       }
+
+//       .card-body {
+//         .mainContect {
+//           padding-left: 0px;
+//           padding-right: 0px;
+
+//           .content {
+//             .box {
+//               &:nth-child(1) {
+//                 width: 64px;
+//               }
+
+//               &:nth-child(2) {
+//                 width: 100px !important;
+//               }
+
+//               &:nth-child(3) {
+//                 width: 200px !important;
+//               }
+
+//               &:nth-child(4) {
+//                 width: 100px !important;
+//               }
+
+//               &:nth-child(5) {
+//                 width: 100px !important;
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+// @media screen and (min-width: 1440px) and (max-width: 1919px) {
+//   .viewStationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .mainContect {
+//             .content {
+//               .box {
+//                 width: 19%;
+
+//                 &:nth-child(5) {
+//                   width: 22%;
+//                 }
+//               }
+//             }
+
+//             &.BOmainContect {
+//               .content {
+//                 .box {
+//                   width: 25%;
+
+//                   &:nth-child(5) {
+//                     width: 25%;
+//                   }
+//                 }
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+
+// @media only screen and (min-width: 700px) and (max-width: 1180px) {
+//   .viewStationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .mainContect {
+//             .content {
+//               display: grid;
+//               grid-template-columns: 1fr 1fr 1fr;
+
+//               .box {
+//                 width: 100% !important;
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+
+
+.viewStationPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .customInputRowStyle {
+    &.row {
+      padding-top: 5px;
+      padding-bottom: 5px;
+
+      .col {
+        flex: none;
+
+        &:nth-child(1) {
+          width: 50%;
+        }
+
+        &:nth-child(2) {
+          width: 40%;
+        }
+
+        &:nth-child(3) {
+          width: 10%;
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+        }
+      }
+
+      .remove-item-btn.removeAddTriff {
+        cursor: pointer;
+        color: #f06548;
+      }
+
+      &.disable {
+        .remove-item-btn.removeAddTriff {
+          display: none !important;
+        }
+      }
+    }
+  }
+
+  .addMoreBtnRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin-right: 0px;
+
+    .btn-add-more {
+      display: flex;
+      width: auto;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+  }
+
+  .card {
+    .card-header {
+      margin-bottom: 32px;
+
+      .main {
+        padding: 16px;
+        border-radius: 4px;
+        height: 100%;
+        border: 1px solid $gray-300;
+
+        .row {
+          .lA {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+
+            .txt {
+              font-family: $font-family-primary;
+              font-size: $FONT13;
+              font-weight: 400;
+              color: $OldMillBlue;
+              margin: 0 0 0 16px;
+            }
+
+            span {
+              margin-left: 24px;
+              padding: 6px 16px;
+              border-radius: 4px;
+              font-size: $FONT12;
+
+              &.green {
+                background: rgba(10, 179, 156, 0.0980392);
+                color: $greenLiten;
+              }
+
+              &.red {
+                color: $red;
+                background: rgba(240, 101, 72, 0.1);
+              }
+            }
+          }
+
+          .qrSection {
+            display: flex;
+            align-items: center;
+            justify-content: end;
+
+            .reserveBtn {
+              font-size: $FONT12;
+              font-family: $font-family-primary;
+              font-weight: 400;
+              color: $solidblack;
+              margin-right: 22px;
+              background-color: $gray-100;
+              padding: 12px 8px;
+              border-color: transparent;
+
+              i {
+                font-size: $FONT12;
+                margin-right: 8px;
+                color: $OldMillBlue;
+              }
+            }
+          }
+        }
+
+        .lnameText {
+          font-family: $font-family-primary;
+          font-size: $FONT16;
+          font-weight: 700;
+          color: $gray-700;
+          margin: 0;
+        }
+
+        .rName {
+          font-family: $font-family-primary;
+          font-size: $FONT14;
+          margin: 6px 0 0 0;
+          color: var(--stellenevcolor);
+        }
+
+        .mainContect {
+          width: 100%;
+          display: block;
+
+          .content {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+
+            .box {
+              width: 20%;
+              padding-top: 16px;
+              // width: 182px;
+              // max-width: 182px;
+              padding-right: 10px;
+
+              .update {
+                padding: 4px 14px;
+                color: var(--stellenevcolor);
+                cursor: pointer;
+              }
+
+              &:last-child {
+                padding-right: 0;
+                padding-left: 5px;
+              }
+
+              &:nth-child(5) {
+                // max-width: 226px;
+                // width: 100%;
+              }
+
+              .mainTitle {
+                font-size: $FONT14;
+                margin-bottom: 8px;
+                color: $gray-700;
+                width: 100%;
+                word-break: break-all;
+              }
+
+              .txt {
+                word-break: break-all;
+                margin-bottom: 2px;
+                width: 100%;
+                font-size: $FONT13;
+                color: $gray-600;
+
+                &.blue {
+                  font-size: $FONT13;
+                  font-weight: 400;
+                  color: $LvivianRain;
+                }
+              }
+
+              .aA {
+                position: relative;
+
+                p {
+                  i {
+                    position: relative;
+                    top: 3px;
+                    left: 3px;
+                  }
+                }
+
+                .menu {
+                  position: absolute;
+                  top: 28px;
+                  left: 0;
+                  z-index: 999;
+                  padding: 10px;
+                  width: 267px;
+                  background: #ffffff;
+                  border: 1px solid #e9ebec;
+                  box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+                  border-radius: 8px;
+
+                  .item {
+                    display: flex;
+                    justify-content: flex-start;
+                    padding: 4px;
+                    margin-bottom: 8px;
+
+                    span {
+                      font-size: $FONT13;
+                      color: #6d7080;
+                    }
+
+                    &.selected {
+                      background: #f9fbfc;
+
+                      span {
+                        color: #040404;
+                      }
+                    }
+
+                    .day {
+                      width: 98px;
+                    }
+
+                    span {
+                      width: 60%;
+
+                      &.closed {
+                        color: $red;
+                      }
+
+                      &.fullDay {
+                        color: $LvivianRain;
+                      }
+                    }
+                  }
+                }
+              }
+
+              .inputBtn {
+                padding: 0;
+                border: none;
+                background-color: transparent;
+
+                .form-check {
+                  &:focus {
+                    border-color: var(--stellenevcolor);
+                  }
+
+                  .form-check-input {
+                    &:checked {
+                      background-color: var(--stellenevcolor);
+                      border-color: var(--stellenevcolor);
+                    }
+                  }
+                }
+
+                .form-check {
+                  padding-left: 0;
+
+                  .form-check-input {
+                    margin-left: 0;
+                  }
+                }
+              }
+            }
+          }
+
+          &.BOmainContect {
+            .content {
+              .box {
+                width: 15.66%;
+                padding-right: 10px;
+
+                &:nth-child(5) {
+                  width: 19.66%;
+                }
+              }
+            }
+          }
+        }
+
+        .viewRfidBtn {
+          margin-top: 16px;
+          margin-right: 24px;
+          background-color: var(--stellenevcolor);
+          border-radius: 8px;
+          color: $white;
+          border: none;
+        }
+
+        .option {
+          width: 132px;
+          margin-top: 16px;
+          padding: 10px;
+          height: 40px;
+          border: 1px solid $UsubeniRed;
+          border-radius: 4px;
+          background: rgba(244, 106, 106, 0.0314);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+
+          Button {
+            &:first-child {
+              margin-left: 0px;
+            }
+
+            background-color: transparent;
+            padding: 0;
+            border: none;
+            margin-left: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .form-check {
+              &:focus {
+                border-color: var(--stellenevcolor);
+              }
+
+              .form-check-input {
+                &:checked {
+                  background-color: var(--stellenevcolor);
+                  border-color: var(--stellenevcolor);
+                }
+              }
+            }
+
+            .form-check {
+              padding-left: 0;
+
+              .form-check-input {
+                margin-left: 0;
+              }
+            }
+
+            i {
+              font-size: $FONT20;
+
+              &.editBtn {
+                color: $OldMillBlue;
+              }
+
+              &.deleteBtn {
+                color: $red;
+              }
+            }
+          }
+        }
+      }
+
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        font-weight: 700;
+        color: $gray-700;
+      }
+
+      border-bottom: none;
+    }
+
+    .card-body {
+      border-top: 1px dashed $gray-300;
+      border: none;
+
+      .title {
+        p {
+          font-size: $FONT16;
+          font-family: $font-family-primary;
+          margin-bottom: 10;
+          color: $gray-900;
+        }
+      }
+
+      .main {
+        width: 100%;
+
+        .row {
+          width: 100%;
+          display: flex;
+          align-items: flex-start;
+          justify-content: flex-start;
+          flex-wrap: wrap;
+        }
+      }
+
+      .customCard1 {
+        padding: 24px 12px;
+        min-height: 100%;
+
+        .card-body {
+          border: none;
+          padding: 0;
+
+          .upper {
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+
+            .mimage {
+              min-width: 36px;
+              width: 36px;
+
+              img {
+                width: 100%;
+              }
+            }
+
+            .content {
+              width: 85%;
+
+              table {
+                tr {
+                  td {
+                    border: none;
+
+                    &:first-child {
+                      p {
+                        word-break: break-all;
+                        margin-bottom: 0;
+                        color: $ShadeGray1;
+                        font-size: $FONT14;
+                        font-family: $font-family-primary;
+                      }
+                    }
+
+                    &:last-child {
+                      p {
+                        text-align: right;
+                        margin-bottom: 0;
+                        color: $solidblack;
+                        font-size: $FONT14;
+                        font-family: $font-family-primary;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .bottomPart {
+            button {
+              padding: 6px 16px;
+              border-radius: 4px;
+              font-size: $FONT12;
+              border: transparent;
+
+              &.green {
+                background: rgba(10, 179, 156, 0.0980392);
+                color: $greenLiten;
+              }
+
+              &.red {
+                color: $red;
+                background: rgba(240, 101, 72, 0.1);
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .tabButtons {
+    width: 100%;
+    display: flex;
+    align-content: center;
+    justify-content: flex-start;
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.5;
+      width: 100%;
+      display: flex;
+      align-content: center;
+      justify-content: flex-start;
+      color: $OldMillBlue;
+      border-radius: 4px 4px 0 0;
+      margin-right: 10px;
+      font-family: $font-family-primary;
+      background-color: $WashMe;
+      font-size: $FONT14;
+      border: 1px solid $gray-400;
+      color: $white;
+
+      .activeTab {
+        border: 1px solid var(--stellenevcolor);
+        background-color: var(--stellenevcolor);
+        color: $white;
+      }
+    }
+
+    .orderTab {
+      .tab {
+        color: $OldMillBlue;
+        border-radius: 4px 4px 0 0;
+        margin-right: 10px;
+        font-family: $font-family-primary;
+        background-color: $WashMe;
+        font-size: $FONT14;
+        border: 1px solid $gray-400;
+
+        &.activeTab {
+          border: 1px solid var(--stellenevcolor);
+          background-color: var(--stellenevcolor);
+          color: $white;
+        }
+      }
+    }
+  }
+
+
+  .tabContainer {
+    border-radius: 0px 4px 4px 4px;
+
+    .disabled {
+      pointer-events: none;
+      opacity: 0.5;
+    }
+
+    .card-body {
+      .bBorder {
+        width: 100%;
+        margin-bottom: 24px;
+        border-bottom: 1.5px solid $gray-300;
+      }
+
+      .row {
+        .headerTxt {
+          font-size: $FONT16;
+          margin-top: 24px;
+          margin-bottom: 24px;
+          font-weight: 700;
+          color: $gray-700;
+        }
+
+        .timeBar {
+          display: flex;
+          justify-content: flex-start;
+          align-items: center;
+          max-width: 800px;
+          width: 100%;
+          border-radius: 8px;
+          border: 1px solid $gray-400;
+          margin-bottom: 24px;
+
+          .tBar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            width: 14.28%;
+            padding: 10px;
+            background-color: $WashMe;
+            border-left: 1px solid $gray-400;
+            min-height: 48px;
+
+            &.active {
+              background-color: var(--stellenevcolor);
+
+              p {
+                color: $white;
+              }
+            }
+
+            &:first-child {
+              border-left: none;
+              border-radius: 8px 0 0 8px;
+            }
+
+            &:last-child {
+              border-radius: 0px 8px 8px 0px;
+            }
+
+            p {
+              margin: 0;
+              font-size: $FONT12;
+              color: $OldMillBlue;
+              text-align: center;
+            }
+          }
+        }
+
+        .slotSignMain {
+          display: flex;
+          align-items: center;
+          margin-bottom: 24px;
+
+          .slotSign {
+            width: auto;
+            padding-right: 0;
+            margin-right: 16px;
+            display: flex;
+            align-items: center;
+
+            >div {
+              width: 16px;
+              height: 16px;
+              border-radius: 2px;
+              background: $white;
+              border: 1px solid var(--stellenevcolor);
+              margin-right: 4px;
+            }
+
+            span {
+              font-size: $FONT13;
+              color: $LvivianRain;
+            }
+
+            &:first-child {
+              >div {
+                background: $SuperSilver;
+                opacity: 0.5;
+                border: transparent;
+              }
+
+              span {
+                color: $OldMillBlue;
+              }
+            }
+          }
+        }
+
+        .statusDisplay {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: flex-start;
+          width: 100%;
+
+          .slotBox {
+            // width: 12%;
+            margin-right: 0.5%;
+            margin-bottom: 0.5%;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+            background: $WashMe;
+            border: 1px solid $gray-400;
+            border-radius: 8px;
+            padding: 0 16px;
+            height: 66px;
+
+            p {
+              margin: 0;
+              font-size: $FONT14;
+              color: $OldMillBlue;
+            }
+
+            &.active {
+              border: 1px solid var(--stellenevcolor);
+              background: $white;
+
+              .txt {
+                color: $solidblack;
+              }
+            }
+
+            .userAction {
+              display: flex;
+              align-items: center;
+              margin-top: 8px;
+              display: none;
+
+              .btn {
+                margin-left: 10px;
+                padding: 0;
+                border: none;
+                background-color: transparent;
+                color: $red;
+                font-size: $FONT14;
+                font-family: $font-family-primary;
+              }
+
+              &.show {
+                display: flex;
+              }
+            }
+          }
+        }
+      }
+
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        font-weight: 700;
+        color: $gray-700;
+      }
+
+      .noData {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+
+        .contentNoData {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          flex-direction: column;
+
+          img {
+            width: 80px;
+          }
+
+          p {
+            text-align: center;
+            font-family: $font-family-primary;
+            font-size: $FONT20;
+            font-weight: 400;
+            color: $OldMillBlue;
+            padding: 24px 0;
+          }
+        }
+      }
+
+      .mainConnector {
+        display: flex;
+        width: 100%;
+
+        .boxColumn {
+          display: flex;
+          flex-wrap: wrap;
+          max-width: 90%;
+          width: 100%;
+
+          .connectorColumn {
+            max-width: 147px;
+            width: 100%;
+            padding: 10px;
+
+            &:nth-child(1) {
+              max-width: 100px;
+            }
+
+            &:last-child {
+              max-width: 250px;
+            }
+
+            .imgDiv {
+              width: 64px;
+              height: 64px;
+              overflow: hidden;
+              object-fit: contain;
+
+              img {
+                width: 100%;
+                height: 100%;
+              }
+            }
+
+            .mainTitle {
+              color: #acaeb0;
+              font-weight: 400;
+              font-size: 14px;
+              line-height: 19px;
+              margin: 0px 0px 10px 0px;
+            }
+
+            .statusBtn {
+              padding: 6px 16px;
+              border-radius: 4px;
+              font-size: $FONT12;
+              font-family: $font-family-primary;
+
+              &.green {
+                background: rgba(10, 179, 156, 0.0980392);
+                color: $greenLiten;
+              }
+
+              &.red {
+                color: $red;
+                background: rgba(240, 101, 72, 0.1);
+              }
+
+              &.blue {
+                color: blue;
+                background: rgba(240, 101, 72, 0.1);
+              }
+
+              &.orange {
+                color: orange;
+                background: rgba(240, 101, 72, 0.1);
+              }
+
+              &.black {
+                color: black;
+                background: rgba(240, 101, 72, 0.1);
+              }
+            }
+
+            .txt {
+              color: #040404;
+              font-weight: 400;
+              font-size: 14px;
+              line-height: 19px;
+              margin: 0px 0px 0px 0px;
+            }
+
+            .customDropdown {
+              width: 100%;
+
+              .dropdown {
+                width: 100%;
+                text-align: left;
+
+                .dropdown-toggle {
+                  height: 40px;
+                  border-radius: 8px;
+                  min-width: 250px;
+                }
+              }
+            }
+          }
+        }
+
+        .qrBox {
+          width: 10%;
+
+          .qrSection {
+            display: flex;
+            align-items: center;
+            justify-content: end;
+            padding: 10px;
+
+            .reserveBtn {
+              font-size: $FONT12;
+              font-family: $font-family-primary;
+              font-weight: 400;
+              color: $solidblack;
+              margin-right: 22px;
+              background-color: $gray-100;
+              padding: 12px 8px;
+              border-color: transparent;
+
+              i {
+                font-size: $FONT12;
+                margin-right: 8px;
+                color: $OldMillBlue;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .customInputRowStyle {
+    &.row {
+      padding-top: 5px;
+      padding-bottom: 5px;
+
+      .col {
+        flex: none;
+
+        &:nth-child(1) {
+          width: 50%;
+        }
+
+        &:nth-child(2) {
+          width: 40%;
+        }
+
+        &:nth-child(3) {
+          width: 10%;
+          display: flex;
+          justify-content: flex-end;
+          align-items: center;
+        }
+      }
+
+      .remove-item-btn.removeAddTriff {
+        cursor: pointer;
+        color: #f06548;
+      }
+
+      &.disable {
+        .remove-item-btn.removeAddTriff {
+          display: none !important;
+        }
+      }
+    }
+  }
+
+  .addMoreBtnRow {
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    margin-right: 0px;
+
+    .btn-add-more {
+      display: flex;
+      width: auto;
+      margin-top: 5px;
+      margin-bottom: 5px;
+      cursor: pointer;
+    }
+  }
+}
+
+.configureSlotDesign {
+  .nav-item {
+    a {
+      color: #adb5bd;
+      padding: 8px 16px;
+      font-size: 13px;
+      max-height: 36px;
+      border: 1px solid transparent !important;
+
+      &:after {
+        display: none;
+      }
+
+      &.active.nav-link {
+        color: #fff !important;
+        background: #66a930;
+
+        &:after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .slotWrapper {
+    border: 1px solid #74788d;
+    padding: 10px;
+    background: #fcfcfc;
+    position: relative;
+
+    .slotFormTitle {
+      padding: 13px 15px;
+      background: rgba(191, 191, 191, 0.05);
+      border-bottom: 2px solid rgba(239, 242, 247, 1);
+
+      .row {
+        margin: 0px;
+
+        h5 {
+          margin: 0px;
+          font-size: 13px;
+          color: rgba(52, 58, 64, 1);
+          font-weight: 600;
+        }
+      }
+    }
+
+    button.btn.btn-secondary {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin-top: -50px;
+    }
+  }
+
+  // form {
+
+  // }
+  .configureslotWrapper {
+    padding: 0px 15px;
+    background: #ffffff;
+    overflow: auto;
+
+    .row {
+      border-bottom: 1px solid #eff2f7;
+      min-height: 48px;
+
+      .slotKey {
+        display: flex;
+        align-items: center;
+        height: 100%;
+
+        p {
+          margin: 0px !important;
+          text-transform: uppercase;
+          font-size: 13px;
+          color: rgba(52, 58, 64, 1);
+          font-weight: 600;
+        }
+      }
+
+      .center-input {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        position: relative;
+        width: fit-content;
+
+        .invalid-feedback {
+          padding-left: 15px;
+        }
+
+        input[type="text" i] {
+          min-width: 375px;
+          max-width: 375px;
+          border-radius: 8px;
+          min-height: 40px;
+        }
+
+        .secondText {
+          position: absolute;
+          right: 15px;
+          margin: 0px;
+          color: #878A99;
+          font-size: 14px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+.configureSlotDesign {
+  .nav-item {
+    a {
+      color: #adb5bd;
+      padding: 8px 16px;
+      font-size: 13px;
+      max-height: 36px;
+      border: 1px solid transparent !important;
+
+      &:after {
+        display: none;
+      }
+
+      &.active.nav-link {
+        color: #fff !important;
+        background: var(--stellenevcolor);
+
+        &:after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .slotWrapper {
+    border: 1px solid #74788d;
+    padding: 10px;
+    background: #fcfcfc;
+    position: relative;
+
+    .slotFormTitle {
+      padding: 13px 15px;
+      background: rgba(191, 191, 191, 0.05);
+      border-bottom: 2px solid rgba(239, 242, 247, 1);
+
+      .row {
+        margin: 0px;
+
+        h5 {
+          margin: 0px;
+          font-size: 13px;
+          color: rgba(52, 58, 64, 1);
+          font-weight: 600;
+        }
+      }
+    }
+
+    button.btn.btn-secondary {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin-top: -50px;
+    }
+  }
+
+  // form {
+
+  // }
+  .configureslotWrapper {
+    padding: 0px 15px;
+    background: #ffffff;
+    overflow: auto;
+
+    .row {
+      border-bottom: 1px solid #eff2f7;
+      min-height: 48px;
+
+      .slotKey {
+        display: flex;
+        align-items: center;
+        height: 100%;
+
+        p {
+          margin: 0px !important;
+          text-transform: uppercase;
+          font-size: 13px;
+          color: rgba(52, 58, 64, 1);
+          font-weight: 600;
+        }
+      }
+
+      .center-input {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        position: relative;
+        width: fit-content;
+
+        .invalid-feedback {
+          padding-left: 15px;
+        }
+
+        input[type="text" i] {
+          min-width: 375px;
+          max-width: 375px;
+          border-radius: 8px;
+          min-height: 40px;
+        }
+
+        .secondText {
+          position: absolute;
+          right: 15px;
+          margin: 0px;
+          color: #878A99;
+          font-size: 14px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+
+  .bookingDateTabs {
+    .headerTxt {
+      margin-top: 25px !important;
+      margin-bottom: 25px !important;
+    }
+
+    .timeBar {
+      padding-bottom: 25px;
+
+      .nav-tabs {
+        border: 1px solid $SatinWhite;
+        width: fit-content;
+        border-radius: 10px;
+        overflow: hidden;
+
+        .nav-link {
+          text-align: center;
+          border-radius: 0px;
+          border-right: 1px solid $SatinWhite !important;
+          border: none;
+          width: 115px;
+
+          &:hover {
+            border: none;
+          }
+
+          &.active {
+            background-color: $blue;
+
+            p {
+              color: $white;
+            }
+          }
+
+          &:last-child {
+            border-right: none !important;
+          }
+
+          p {
+            margin-bottom: 0px;
+            font-size: $FONT12;
+            line-height: 16px;
+            font-family: $font-family-primary;
+            color: $logoText3;
+          }
+        }
+      }
+    }
+
+    .tabsContainStyle {
+      .statusDisplay {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-start;
+        width: 100%;
+
+        .slotBox {
+          margin-right: 0.5%;
+          margin-bottom: 0.5%;
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          justify-content: center;
+          background: #f9fbfc;
+          border: 1px solid #ced4da;
+          border-radius: 8px;
+          padding: 0 16px;
+          height: 66px;
+
+          &.active {
+            border: 1px solid var(--stellenevcolor);
+            background: #fff;
+
+            .txt {
+              color: #040404;
+            }
+          }
+
+          p {
+            margin: 0;
+            font-size: 14px;
+            color: #6d7080;
+          }
+
+          .userAction {
+            display: flex;
+            align-items: center;
+            margin-top: 8px;
+            display: none;
+
+            .btn {
+              margin-left: 10px;
+              padding: 0;
+              border: none;
+              background-color: transparent;
+              color: #f06548;
+              font-size: 14px;
+              font-family: "Open Sans", sans-serif;
+            }
+
+            &.show {
+              display: flex;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+.configureSlotDesign {
+  .nav-item {
+    a {
+      color: #adb5bd;
+      padding: 8px 16px;
+      font-size: 13px;
+      max-height: 36px;
+      border: 1px solid transparent !important;
+
+      &:after {
+        display: none;
+      }
+
+      &.active.nav-link {
+        color: #fff !important;
+        background: #66a930;
+
+        &:after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .slotWrapper {
+    border: 1px solid #74788d;
+    padding: 10px;
+    background: #fcfcfc;
+    position: relative;
+
+    .slotFormTitle {
+      padding: 13px 15px;
+      background: rgba(191, 191, 191, 0.05);
+      border-bottom: 2px solid rgba(239, 242, 247, 1);
+
+      .row {
+        margin: 0px;
+
+        h5 {
+          margin: 0px;
+          font-size: 13px;
+          color: rgba(52, 58, 64, 1);
+          font-weight: 600;
+        }
+      }
+    }
+
+    button.btn.btn-secondary {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin-top: -50px;
+    }
+  }
+
+  // form {
+
+  // }
+  .configureslotWrapper {
+    padding: 0px 15px;
+    background: #ffffff;
+    overflow: auto;
+
+    .row {
+      border-bottom: 1px solid #eff2f7;
+      min-height: 48px;
+
+      .slotKey {
+        display: flex;
+        align-items: center;
+        height: 100%;
+
+        p {
+          margin: 0px !important;
+          text-transform: uppercase;
+          font-size: 13px;
+          color: rgba(52, 58, 64, 1);
+          font-weight: 600;
+        }
+      }
+
+      .center-input {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        position: relative;
+        width: fit-content;
+
+        .invalid-feedback {
+          padding-left: 15px;
+        }
+
+        input[type="text" i] {
+          min-width: 375px;
+          max-width: 375px;
+          border-radius: 8px;
+          min-height: 40px;
+        }
+
+        .secondText {
+          position: absolute;
+          right: 15px;
+          margin: 0px;
+          color: #878A99;
+          font-size: 14px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+.configureSlotDesign {
+  .nav-item {
+    a {
+      color: #adb5bd;
+      padding: 8px 16px;
+      font-size: 13px;
+      max-height: 36px;
+      border: 1px solid transparent !important;
+
+      &:after {
+        display: none;
+      }
+
+      &.active.nav-link {
+        color: #fff !important;
+        background: #230C38;
+
+        &:after {
+          display: none;
+        }
+      }
+    }
+  }
+
+  .slotWrapper {
+    border: 1px solid #74788d;
+    padding: 10px;
+    background: #fcfcfc;
+    position: relative;
+
+    .slotFormTitle {
+      padding: 13px 15px;
+      background: rgba(191, 191, 191, 0.05);
+      border-bottom: 2px solid rgba(239, 242, 247, 1);
+
+      .row {
+        margin: 0px;
+
+        h5 {
+          margin: 0px;
+          font-size: 13px;
+          color: rgba(52, 58, 64, 1);
+          font-weight: 600;
+        }
+      }
+    }
+
+    button.btn.btn-secondary {
+      position: absolute;
+      top: 0;
+      right: 0;
+      margin-top: -50px;
+    }
+  }
+
+  // form {
+
+  // }
+  .configureslotWrapper {
+    padding: 0px 15px;
+    background: #ffffff;
+    overflow: auto;
+
+    .row {
+      border-bottom: 1px solid #eff2f7;
+      min-height: 48px;
+
+      .slotKey {
+        display: flex;
+        align-items: center;
+        height: 100%;
+
+        p {
+          margin: 0px !important;
+          text-transform: uppercase;
+          font-size: 13px;
+          color: rgba(52, 58, 64, 1);
+          font-weight: 600;
+        }
+      }
+
+      .center-input {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        position: relative;
+        width: fit-content;
+
+        .invalid-feedback {
+          padding-left: 15px;
+        }
+
+        input[type="text" i] {
+          min-width: 375px;
+          max-width: 375px;
+          border-radius: 8px;
+          min-height: 40px;
+        }
+
+        .secondText {
+          position: absolute;
+          right: 15px;
+          margin: 0px;
+          color: #878A99;
+          font-size: 14px;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1700px) {
+  .viewStationPage {
+    .card {
+      .card-header {
+        .main {
+          .right {
+            .row {
+              .content {
+                flex-direction: column-reverse;
+                justify-content: end !important;
+                align-items: flex-end !important;
+
+                .viewRfidBtn {
+                  margin-right: 0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .viewStationPage {
+    .card {
+      .card-header {
+        .main {
+          .mainContect {
+            .content {
+              .box {
+                width: 100%;
+
+                &:nth-child(5) {
+                  width: 100%;
+                }
+              }
+            }
+
+            &.BOmainContect {
+              .content {
+                .box {
+                  width: 100%;
+
+                  &:nth-child(5) {
+                    width: 100%;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .card-body {
+        .mainContect {
+          padding-left: 0px;
+          padding-right: 0px;
+
+          .content {
+            .box {
+              &:nth-child(1) {
+                width: 64px;
+              }
+
+              &:nth-child(2) {
+                width: 100px !important;
+              }
+
+              &:nth-child(3) {
+                width: 147px !important;
+              }
+
+              &:nth-child(4) {
+                width: 100px !important;
+              }
+
+              &:nth-child(5) {
+                width: 100px !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .viewStationPage {
+    .card {
+      .cardHeader {
+        .mainContect {
+          .content {
+            // .box{
+            //   max-width: 180px;
+            //   width: 100% !important;
+            //   &:nth-child(1){
+            //     max-width: 32px;
+            //     width: 100% !important;
+            //   }
+            // }
+          }
+        }
+      }
+
+      .card-body {
+        .mainContect {
+          padding-left: 0px;
+          padding-right: 0px;
+
+          .content {
+            .box {
+              &:nth-child(1) {
+                width: 64px;
+              }
+
+              &:nth-child(2) {
+                width: 100px !important;
+              }
+
+              &:nth-child(3) {
+                width: 200px !important;
+              }
+
+              &:nth-child(4) {
+                width: 100px !important;
+              }
+
+              &:nth-child(5) {
+                width: 100px !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .viewStationPage {
+    .card {
+      .card-header {
+        .main {
+          .mainContect {
+            .content {
+              .box {
+                width: 33.3%;
+
+                &:nth-child(5) {
+                  width: 33.3%;
+                }
+              }
+            }
+
+            &.BOmainContect {
+              .content {
+                .box {
+                  width: 33.3%;
+
+                  &:nth-child(5) {
+                    width: 33.3%;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .card-body {
+        .mainContect {
+          padding-left: 0px;
+          padding-right: 0px;
+
+          .content {
+            .box {
+              &:nth-child(1) {
+                width: 64px;
+              }
+
+              &:nth-child(2) {
+                width: 100px !important;
+              }
+
+              &:nth-child(3) {
+                width: 200px !important;
+              }
+
+              &:nth-child(4) {
+                width: 100px !important;
+              }
+
+              &:nth-child(5) {
+                width: 100px !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1281px) and (max-width: 1440px) {
+  .viewStationPage {
+    .card {
+      .card-header {
+        .main {
+          .mainContect {
+            .content {
+              .box {
+                width: 25%;
+
+                &:nth-child(5) {
+                  width: 28%;
+                }
+              }
+            }
+
+            &.BOmainContect {
+              .content {
+                .box {
+                  width: 33.3%;
+
+                  &:nth-child(5) {
+                    width: 33.3%;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .card-body {
+        .mainContect {
+          padding-left: 0px;
+          padding-right: 0px;
+
+          .content {
+            .box {
+              &:nth-child(1) {
+                width: 64px;
+              }
+
+              &:nth-child(2) {
+                width: 100px !important;
+              }
+
+              &:nth-child(3) {
+                width: 200px !important;
+              }
+
+              &:nth-child(4) {
+                width: 100px !important;
+              }
+
+              &:nth-child(5) {
+                width: 100px !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1440px) and (max-width: 1919px) {
+  .viewStationPage {
+    .card {
+      .card-header {
+        .main {
+          .mainContect {
+            .content {
+              .box {
+                width: 19%;
+
+                &:nth-child(5) {
+                  width: 22%;
+                }
+              }
+            }
+
+            &.BOmainContect {
+              .content {
+                .box {
+                  width: 25%;
+
+                  &:nth-child(5) {
+                    width: 25%;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (min-width: 700px) and (max-width: 1180px) {
+  .viewStationPage {
+    .card {
+      .card-header {
+        .main {
+          .mainContect {
+            .content {
+              display: grid;
+              grid-template-columns: 1fr 1fr 1fr;
+
+              .box {
+                width: 100% !important;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+
+
+.readOnly {
+  pointer-events: none;
+  opacity: 0.5;
+  display: none;
+}
+
+
+
+.statusBtn.charging {
+  background-color: #F5BE4F;
+  /* Charging */
+}
+
+.statusBtn.available {
+  background-color: green;
+  /* Available */
+}
+
+.statusBtn.unknown {
+  background-color: #94BBF6;
+  /* Unknown */
+}
+
+.statusBtn.unavailable {
+  background-color: #ED6B60;
+  /* Unavailable */
+}
+
+.statusBtn.preparing {
+  background-color: #87E7FC;
+  /* Preparing */
+}
+
+.statusBtn.finishing {
+  background-color: deepskyblue
+    /* Preparing */
+}

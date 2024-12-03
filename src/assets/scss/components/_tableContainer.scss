@@ -1,0 +1,441 @@
+@isAddButtonimport "../config/minimal/variables";
+
+.tableContainer {
+  width: 100%;
+
+  .tableTaskBar {
+    border-top: 1px dashed $borderBottom;
+    border-bottom: 1px dashed $borderBottom;
+    flex-wrap: nowrap;
+
+    .search-box {
+      width: 100%;
+      max-width: 600px;
+      font-family: $font-family-primary;
+      color: #9599ad;
+
+      .bx-search {
+        font-size: $FONT16;
+      }
+
+      .clearIconBtn {
+        position: absolute;
+        right: 8px;
+        top: 0px;
+        color: #6d7080;
+        padding: 10px;
+        cursor: pointer;
+      }
+
+      input {
+        padding-right: 38px;
+      }
+    }
+
+    .checkStatusBar {
+      width: 100%;
+      max-width: 600px;
+      height: 100%;
+      height: 39px;
+      border-radius: 0.25rem;
+      border: 1px solid $gray-400;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 8px 10.4px;
+
+      input {
+        margin-right: 16px;
+      }
+    }
+
+    .rfidFilter {
+      position: relative;
+
+      .filterBtn {
+        width: 39px;
+        height: 39px;
+        border-radius: 4px;
+        border: 1px solid $dropdownBorder;
+        background-color: $white;
+        color: $OldMillBlue;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0;
+        position: relative;
+
+        &.active {
+          border-color: $dropdownBorder;
+        }
+
+        .circleIcon {
+          position: absolute;
+          font-size: $FONT10;
+          top: 10px;
+          right: 5px;
+
+          &::before {
+            color: $red;
+          }
+        }
+      }
+
+      .menu {
+        position: absolute;
+        right: 0;
+        top: 50px;
+        z-index: 999;
+        width: 120px;
+        background: #ffffff;
+        box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+        border-radius: 8px;
+
+        ul {
+          padding: 0;
+          margin: 0;
+          list-style: none;
+
+          li {
+            cursor: pointer;
+            padding: 8px 14px;
+            font-size: $FONT14;
+            font-family: $font-family-primary;
+            color: $OldMillBlue;
+
+            &:hover {
+              background: #f9fbfc;
+              color: #040404;
+            }
+
+            &.selected {
+              background: #f9fbfc;
+              color: #040404;
+            }
+          }
+        }
+      }
+    }
+
+    .filterBtn {
+      width: 39px;
+      height: 39px;
+      border-radius: 4px;
+      border: 1px solid $dropdownBorder;
+      background-color: $white;
+      color: $OldMillBlue;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0;
+      position: relative;
+
+      &.active {
+        border-color: $dropdownBorder;
+      }
+
+      .circleIcon {
+        position: absolute;
+        font-size: $FONT10;
+        top: 10px;
+        right: 5px;
+
+        &::before {
+          color: $red;
+        }
+      }
+    }
+
+    .rightOptions {
+      width: auto;
+      margin: 0;
+      display: flex;
+      align-items: center;
+
+      .addButton {
+        background-color: var(--stellenevcolor);
+        border: none;
+        color: $white;
+        padding-left: 14px;
+        padding-right: 14px;
+        border-radius: 4px !important;
+        display: flex;
+        align-items: center;
+
+        .mdi::before {
+          margin-right: 7px;
+          font-size: 16px;
+        }
+      }
+
+      .dropdownMain {
+        display: flex;
+        align-items: center;
+        width: auto;
+
+        label {
+          margin: 0;
+          font-size: $FONT14;
+          color: $gray-900;
+          margin-right: 8px;
+        }
+
+        .customDropdown {
+          width: 205px;
+
+          .dropdown {
+            button {
+              height: 39px;
+              margin-right: 16px;
+            }
+          }
+        }
+      }
+
+      .btn {
+        height: 39px;
+        border-radius: 4px;
+      }
+    }
+  }
+
+  .paginationDiv {
+    .btn {
+      background-color: var(--stellenevcolor);
+      color: $white;
+    }
+
+    .input {
+      color: var(--stellenevcolor);
+    }
+  }
+
+  .CounterBox {
+    width: 243px;
+    padding: 10px 24px;
+    border: 1px dashed $borderBottom;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    margin-bottom: 16px;
+
+    .leftPart {
+      >div {
+        i {
+          color: var(--stellenevcolor);
+        }
+      }
+    }
+
+    .rightPart {
+      padding-left: 22px;
+
+      p {
+        margin-bottom: 0px;
+        font-family: $font-family-primary;
+        word-break: break-all;
+      }
+
+      .p1 {
+        color: $gray-600;
+        font-size: $FONT14;
+      }
+
+      .p2 {
+        color: $success;
+        font-size: $FONT18;
+      }
+    }
+  }
+
+  .tableMain {
+    scrollbar-color: #e4e4e4 !important;
+
+    &::-webkit-scrollbar {
+      width: 5px;
+      height: 5px !important;
+    }
+
+    // &::-webkit-scrollbar-thumb {
+    //   border-radius: 4px;
+    //   background-color: rgba(0, 0, 0, 0.1);
+    //   -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+    //   box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+    //   -moz-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+    //   -ms-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+    //   -o-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+    // }
+    .customTable {
+      thead {
+        position: sticky;
+        top: 0;
+        z-index: 9;
+
+        tr {
+          th {
+            color: $TableTh;
+            background-color: $gray-100;
+            z-index: 1;
+            font-weight: 400;
+
+            .headerDiv {
+              display: flex;
+              align-items: center;
+            }
+
+            .sortByIcon {
+              margin-left: 14px;
+              font-size: $FONT12;
+              opacity: 0.7;
+
+              &::before {
+                color: $TableTh;
+              }
+            }
+
+            // &::after {
+            //   position: relative;
+            //   top: 2px;
+            //   padding-left: 5px;
+            //   font-family: "boxicons" !important;
+            //   content: "\eeb1";
+            //   width: 12px;
+            //   height: 12px;
+            //   color: #bdbebf;
+            // }
+          }
+        }
+      }
+
+      tbody {
+        tr {
+          .noData {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+
+            .contentNoData {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              flex-direction: column;
+
+              img {
+                width: 160px;
+                margin: 0 auto;
+              }
+
+              p {
+                text-align: center;
+                font-family: $font-family-primary;
+                font-size: $FONT20;
+                font-weight: 400;
+                color: $OldMillBlue;
+                padding: 24px 0;
+                width: 100%;
+              }
+            }
+          }
+
+          &.disabled {
+            background-color: #fafafa;
+
+            td {
+              opacity: 0.35;
+
+              &:last-child {
+                opacity: 1;
+              }
+            }
+          }
+
+          td {
+            padding: 15px 9.6px;
+            cursor: pointer;
+
+            p {
+              margin: 0;
+            }
+          }
+        }
+
+        // .loction-min{
+        //   height: 250px !important;
+        // }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1600px) {
+  .tableContainer {
+    .tableMain {
+      .customTable {
+        tbody {
+          tr {
+            .noData {
+              .contentNoData {
+                img {
+                  width: 140px;
+                }
+
+                p {
+                  width: 100%;
+                  text-align: center;
+                  font-size: $FONT16;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1200px) {
+  .tableContainer {
+    .tableMain {
+      .customTable {
+        tbody {
+          tr {
+            .noData {
+              .contentNoData {
+                img {
+                  width: 100px;
+                }
+
+                p {
+                  width: 100%;
+                  text-align: center;
+                  font-size: $FONT14;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1024px) {
+  .tableContainer {
+    .tableMain {
+      .customTable {
+        tbody {
+          tr {
+            td {
+              font-size: $FONT13;
+
+              p {
+                font-size: $FONT13;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

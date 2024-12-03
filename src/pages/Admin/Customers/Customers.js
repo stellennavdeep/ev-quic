@@ -1,0 +1,659 @@
+import React, { useEffect, useMemo, useState } from "react";
+import { useHistory } from "react-router-dom";
+import { Button, Card, CardBody, CardHeader, Col, Container, Input, Modal, ModalBody, ModalHeader, Row, Label } from "reactstrap";
+import DeleteModal from "../../../Components/Common/DeleteModal";
+
+//import Components
+import DisableModal from "../../../Components/Common/DisableModal";
+import { useDispatch, useSelector } from "react-redux";
+import { allCustomersList, allCustomersListFailure, showToast, allBusinessList, getStatConnector, allLocation, listAllStation } from "../../../store/actions";
+
+import TableContainer from "../../../Components/Common/TableContainer";
+import useWindowDimension from "../../../Components/Hooks/useWindowDimension";
+import ContentLoader from "../../../Components/Common/ContentLoader";
+import ReactInputMask from 'react-input-mask';
+import CustomDropdown from '../../../Components/Common/CustomDropdown';
+import { getValueFromObject, getUserRole } from '../../../helpers/helper.service';
+
+const Customers = () => {
+  document.title = "Customers | StellenEV";
+  const history = useHistory();
+  const dispatch = useDispatch();
+  const { loading, list, error } = useSelector((state) => state?.customer);
+  let { result } = list;
+  result = result ? result : [];
+  const userRole = JSON.parse(localStorage.getItem("users"))?.userRole || ''
+
+
+
+  const dimensions = useWindowDimension();
+  const [filteredTable, setfilteredTable] = useState([]);
+  const [deleteModal, setDeleteModal] = useState(false);
+  const [disabledModal, setDisabledModal] = useState(false);
+  const [filterModal, setFilterModal] = useState(false);
+  const [headerHeight, setHeaderHeight] = useState(0);
+  const [footerHeight, setFooterHeight] = useState(0);
+  const [tableTaskBar, setTableTaskBar] = useState(0);
+  const [paginationDiv, setPaginationDiv] = useState(0);
+  const [cardHeader, setCardHeaderHeight] = useState(0);
+  const [customerFilterModel, setCustomerFilterModel] = useState(false);
+  const [emailFilter, setEmailFilter] = useState('');
+  const [phoneFilter, setPhoneFilter] = useState('');
+  const [activeInactiveFilter, setActiveInactiveFilter] = useState('');
+  const [nameFilter, setNameFilter] = useState('');
+  const [RFIDFilter, seRFIDFilter] = useState('');
+  const [totalRevenue, setTotalRevenue] = useState(0)
+  const statusData = [{ id: '1', value: 'Active' }, { id: '2', value: 'Inactive' }]
+
+
+
+  const [getBusId, setGetBusId] = useState('');
+
+  const [getLocId, setGetLocId] = useState('');
+  const [getStaId, setGetStaId] = useState('');
+  const [getConId, setGetConId] = useState('');
+
+  const [businessName, setBusinessName] = useState([]);
+  const [filterbusinessId, setFilterbusinessId] = useState('');
+
+  const [filterlocationId, setFilterlocationId] = useState('');
+  const [filterstationId, setFilterstationId] = useState('');
+  const [filterConnectorId, setFilterconnectorId] = useState('');
+
+  const [buttonFilter, setButtonFilter] = useState(false)
+  const [statusDataselect, setStatusDataselect] = useState('');
+  const [locationListDAta, setLocationListDAta] = useState([]);
+  const [stationListDAta, setStationListDAta] = useState([]);
+  const [connectorListDAta, setConnectorListDAta] = useState([]);
+  const [isFilterApplied, setisFilterApplied] = useState(false)
+
+
+  const { businessList, locationList, stationDetail, getStationConnector } = useSelector((state) => ({
+    businessList: state?.businessList?.allBusinessList,
+    stationDetail: state?.ManageStations?.listAllStation,
+    locationList: state?.locationsList?.allLocationList,
+    getStationConnector: state?.ManageStations?.getStationConn?.data,
+
+
+  }));
+
+  useEffect(() => {
+    // if (userRole === 'SuperAdmin') {
+    //   dispatch(allCustomersList('?id='));
+    // } else {
+    //   console.log('HEREEE')
+    //   dispatch(allCustomersListFailure())
+    // }
+    dispatch(allCustomersList('?id='));
+  }, [userRole]);
+
+  useEffect(() => {
+    dispatch(allBusinessList('?id='));
+    // 
+  }, []);
+
+
+  useEffect(() => {
+    if (businessList.length > 0) {
+      const numOfLoca = businessList?.map((e, i) => e.nLocations).reduce((Acc, e) => Acc + e, 0);
+
+      const numOfStat = businessList?.map((e, i) => e.nStations).reduce((Acc, e) => Acc + e, 0);
+    }
+  }, [businessList])
+  useEffect(() => {
+    const setLocationFilter = () => {
+      const TempList = locationList?.map((eve, ind) => {
+        return {
+          id: `${ind + 1}`,
+          value: eve.locationName,
+          LocationID: eve.locationId
+        }
+      })
+      return TempList;
+    }
+    const LocationT = setLocationFilter()
+    setLocationListDAta(LocationT);
+
+  }, [locationList]);
+
+
+  useEffect(() => {
+    const setStationFilter = () => {
+      const TempList = stationDetail?.map((eve, ind) => {
+
+        return {
+          id: `${ind + 1}`,
+          value: eve.stationName,
+          StationId: eve.stationId
+        }
+      })
+      return TempList;
+    }
+    const LocationT = setStationFilter()
+    setStationListDAta(LocationT);
+
+  }, [stationDetail]);
+
+  useEffect(() => {
+    const setConnectorFilter = () => {
+      const TempList = getStationConnector?.map((eve, ind) => {
+
+        return {
+          id: `${ind + 1}`,
+          value: '#' + eve.connectorNumber,
+          connectorId: eve.connectorId
+        }
+      })
+      return TempList;
+    }
+    const ConnectorT = setConnectorFilter()
+    setConnectorListDAta(ConnectorT);
+
+  }, [getStationConnector]);
+
+
+
+  useEffect(() => {
+    setHeaderHeight(
+      document.getElementsByClassName("navbar-header")[0]?.offsetHeight
+    );
+    setFooterHeight(document.getElementsByClassName("footer")[0]?.offsetHeight);
+    setTableTaskBar(
+      document.getElementsByClassName("tableTaskBar")[0]?.offsetHeight
+    );
+    setPaginationDiv(
+      document.getElementsByClassName("paginationDiv")[0]?.offsetHeight
+    );
+    setCardHeaderHeight(
+      document.getElementsByClassName("cardHeader")[0]?.offsetHeight
+    );
+  }, []);
+  const handleResize = () => {
+    setHeaderHeight(
+      document.getElementsByClassName("navbar-header")[0]?.offsetHeight
+    );
+    setFooterHeight(document.getElementsByClassName("footer")[0]?.offsetHeight);
+    setTableTaskBar(
+      document.getElementsByClassName("tableTaskBar")[0]?.offsetHeight
+    );
+    setPaginationDiv(
+      document.getElementsByClassName("paginationDiv")[0]?.offsetHeight
+    );
+    setCardHeaderHeight(
+      document.getElementsByClassName("cardHeader")[0]?.offsetHeight
+    );
+  };
+  useEffect(() => {
+    window.addEventListener("resize", handleResize);
+  }, []);
+  const handleDeleteContact = () => {
+    dispatch(
+      showToast({
+        message: "record has been deleted successfully.",
+        type: "success",
+      })
+    );
+    setDeleteModal(false);
+  };
+  const handleDisableContact = () => {
+    dispatch(
+      showToast({
+        message: "business has been disabled successfully.",
+        type: "success",
+      })
+    );
+    setDisabledModal(false);
+  };
+  const setBusiness = () => {
+    const businessName = businessList.map((eve, ind) => {
+      return {
+        id: `${ind + 1}`,
+        value: eve.businessName,
+        BusinessID: eve.businessId
+      }
+    })
+    // return tempArray.concat(businessName);
+    return businessName;
+  }
+
+  useEffect(() => {
+    if (businessList?.length > 0) {
+      const BusinessNameT = setBusiness();
+      setBusinessName([...BusinessNameT]);
+    }
+  }, [businessList]);
+
+
+  const bussinessSelectData = result
+    ?.filter((item, index, self) => {
+      // Return true if the item's index is the first occurrence of the id
+      return (
+        index === self.findIndex((obj) => obj.businessId === item.businessId)
+      );
+    })
+    ?.map((i) => {
+      return { id: i.businessId, value: i.businessName };
+    });
+  bussinessSelectData?.unshift({ id: 0, value: "All" });
+
+  const locationData = result
+    ?.filter((item, index, self) => {
+      return (
+        index === self.findIndex((obj) => obj.locationId === item.locationId)
+      );
+    })
+    ?.map((i) => {
+      return { id: i.locationId, value: i.locationName };
+    });
+
+  locationData?.unshift({ id: 0, value: "All" });
+
+  const stationData = result
+    ?.filter((item, index, self) => {
+      return (
+        index === self.findIndex((obj) => obj.stationId === item.stationId)
+      );
+    })
+    ?.map((i) => {
+      return { id: i.stationId, value: i.stationName };
+    });
+
+  stationData?.unshift({ id: 0, value: "All" });
+  const connectorData = result
+    ?.filter((item, index, self) => {
+      return (
+        index === self.findIndex((obj) => obj.connectorId === item.connectorId)
+      );
+    })
+    ?.map((i) => {
+      return {
+        id: i.connectorId,
+        value: `Connector${i.connectorNumber}(${i.connectorType})`,
+      };
+    });
+
+  connectorData?.unshift({ id: 0, value: "All" });
+
+
+  useEffect(() => {
+    if (list && list.totalRevenue !== undefined) {
+      setTotalRevenue(list.totalRevenue);
+    }
+  }, [list.totalRevenue]);
+  const columns1 = useMemo(
+    () => [
+      {
+        Header: "Customer",
+        accessor: d => `${d.fullName}`,
+        filterable: true,
+        show: true,
+        Cell: (customerData) => {
+          return <div className='managerBox'>
+            <p className='name wordBreakAll textOverflow'>{getValueFromObject('fullName', customerData.row.original, '')}</p>
+            <p className='number'>{customerData.row.original.contactNumber ? `+${customerData.row.original.countryCode} ${customerData.row.original.contactNumber}` : ''}</p>
+
+          </div>
+        },
+      },
+      {
+        Header: "Customer Details",
+        accessor: d => `${d.email} ${d.RFID}`,
+        filterable: true,
+        show: true,
+        Cell: (customerData) => {
+          return <div className='managerBox'>
+            <p className=' name wordBreakAll textOverflow'>{getValueFromObject('email', customerData.row.original, '')}</p>
+            <p className='email textOverflow wordBreakAll'>{getValueFromObject('RFID', customerData.row.original, '')}</p>
+          </div>
+        },
+      },
+      {
+        Header: "Business",
+        accessor: "businessName",
+        filterable: true,
+        show: true,
+        Cell: (cell) => {
+          return <p className="text textOverflow">{cell?.value}</p>;
+        },
+      },
+      {
+        Header: "Location",
+        accessor: "locationName",
+        filterable: true,
+        show: true,
+        Cell: (cell) => {
+          return <p className="text textOverflow">{cell?.value}</p>;
+        },
+      },
+      {
+        Header: "Station",
+        accessor: "stationName",
+        filterable: true,
+        show: true,
+        Cell: (cell) => {
+          return <p className="text textOverflow">{cell?.value}</p>;
+        },
+      },
+      {
+        Header: "Connector",
+        //   accessor: "connector",
+        filterable: true,
+        disableSortBy: true,
+        show: true,
+        Cell: ({ row }) => {
+          return (
+            <p className="text textOverflow">
+              {`Connector${row?.original?.connectorNumber}(${row?.original?.connectorType})`}
+            </p>
+          );
+        },
+      },
+      {
+        Header: (
+          <div className="customHeader">
+            <span className="txt1">Earning</span>
+            <p className="text2 textOverflow">
+              <span className="">AED </span>
+              {totalRevenue !== undefined ? totalRevenue : 0}
+            </p>
+          </div>
+        ),
+        accessor: "amount",
+        filterable: true,
+        disableSortBy: true,
+        show: true,
+        Cell: (cell) => {
+          return (
+            <p className="text textOverflow">
+              {/* &#8377; {cell?.value ? cell?.value : 0} */}
+              AED {cell?.value ? cell?.value : 0}
+            </p>
+          );
+        },
+      },
+      {
+        Header: "Charging Duration",
+        accessor: "timeDifference",
+        filterable: true,
+        disableSortBy: true,
+        show: true,
+        Cell: (cell) => {
+          return (
+            <p className="text textOverflow">
+              {cell?.value ? cell?.value : "00:00:00"}
+            </p>
+          );
+        },
+      },
+    ],
+    [history, totalRevenue]
+  );
+
+  return (
+    <React.Fragment>
+      <div className="page-content">
+        <Container fluid>
+          <div className="customerPage">
+            <Row>
+              <Col lg={12}>
+                <Card className="mb-0">
+                  <CardHeader className="cardHeader">
+                    <p className="headerTxt">Customer Management</p>
+                  </CardHeader>
+                  {loading ? (
+                    <ContentLoader />
+                  ) : (
+                    <CardBody>
+                      <div
+                        className={
+                          filteredTable?.length > 0 && result?.length > 0
+                            ? "table-content"
+                            : "table-content disablePointer"
+                        }
+                      >
+                        <TableContainer
+
+                          columns={columns1?.filter((a) => a.show)}
+                          data={result}
+                          isGlobalFilter={true}
+                          customFilterButton={buttonFilter}
+                          customPageSize={16}
+                          setfilteredTable={setfilteredTable}
+                          searchPlaceholder="Search by customer, station, business and location name"
+                          divClass="table-responsive mb-1 customerTable"
+                          tableClass="align-middle table-nowrap"
+                          theadClass="table-light text-muted"
+                          addButtonTitle="Add Business"
+                          maxHeight={
+                            dimensions.height -
+                            headerHeight -
+                            footerHeight -
+                            tableTaskBar -
+                            paginationDiv -
+                            cardHeader -
+                            96
+                          }
+                          customFilter={true}
+                          allFilter={true}
+                          onClickCustomFilter={() => {
+                            setCustomerFilterModel(true);
+                          }}
+                          handleViewDetailClick={() => { }}
+
+                          noData={result?.length > 0 ? false : true}
+                          noDataImage={
+                            "https://res.cloudinary.com/djyl1goby/image/upload/v1672224362/Lubi/WebApp/Static-images/noCustomerfound.svg"
+                          }
+                          noDataTitle={"No Customers Found!"}
+                        />
+                      </div>
+                    </CardBody>
+                  )}
+                </Card>
+              </Col>
+            </Row>
+          </div>
+        </Container>
+      </div>
+
+      <DeleteModal
+        show={deleteModal}
+        onDeleteClick={handleDeleteContact}
+        onCloseClick={() => setDeleteModal(false)}
+      />
+      <DisableModal
+        show={disabledModal}
+        title="Are you sure?"
+        subtitle="Are you sure you want to disable this business?"
+        btnActionText="Yes, Disable it!"
+        btncancelText="Cancel"
+        onActionClick={handleDisableContact}
+        onCloseClick={() => setDisabledModal(false)}
+      />
+
+
+
+
+      <Modal className='tariffModal' isOpen={customerFilterModel}
+        centered={true}>
+        <ModalHeader>
+          <p>Filter</p>
+          <i className='bx bx-x' onClick={() => {
+            setCustomerFilterModel(false)
+          }} />
+        </ModalHeader>
+        <ModalBody className="">
+          <div className='qrMain'>
+            <div className='fleet-filter-view'>
+
+              <Row style={{ marginTop: '15px' }}>
+                <Col lg={6}>
+                  <div className="lg-6" >
+                    <Label>Business</Label>
+                    <CustomDropdown
+                      className='allDropdowns'
+                      moreValue={true}
+                      dropDownItems={businessName}
+                      defaultValue={getBusId}
+                      placeholder={'Choose Business'}
+                      selectedValue={getBusId}
+                      showSecondVal={false}
+                      onSelect={evt => {
+                        setGetBusId(evt.value)
+                        setFilterbusinessId(evt.BusinessID)
+                        dispatch(allLocation(`?id=${evt?.BusinessID}`));
+                        setGetConId('')
+                        setGetLocId('')
+                        setGetStaId('')
+                      }}
+                    />
+                  </div>
+                </Col>
+
+                <Col lg={6}>
+                  <div className="lg-6" >
+                    <Label>Location</Label>
+                    <CustomDropdown
+                      className='allDropdowns'
+                      moreValue={true}
+                      dropDownItems={locationListDAta}
+                      defaultValue={getLocId}
+                      placeholder={'Choose Location'}
+                      selectedValue={getLocId}
+                      showSecondVal={false}
+                      onSelect={evt => {
+                        setGetLocId(evt.value);
+                        setFilterlocationId(evt.LocationID)
+
+                        dispatch(listAllStation(`?locationId=${evt.LocationID}`));
+                        setGetStaId('')
+
+                        // // getUserRole() !== 'LM' && setSelectedGroup1(evt);
+                        // setSelectedGroup1(evt);
+                        // addStationForm.handleChange('location')(evt.value)
+                        // setStaReadOnly(true);
+                      }}
+                    />
+                  </div>
+                </Col>
+              </Row>
+              <></>
+              <Row style={{ marginTop: '15px' }}>
+
+
+                <Col lg={6}>
+                  <div className="lg-6" >
+                    <Label>Station</Label>
+                    <CustomDropdown
+                      className='allDropdowns'
+                      moreValue={true}
+                      dropDownItems={stationListDAta}
+                      defaultValue={getStaId}
+                      placeholder={'Choose Station'}
+                      selectedValue={getStaId}
+                      showSecondVal={false}
+                      onSelect={evt => {
+                        setFilterstationId(evt.StationId)
+                        setGetStaId(evt.value);
+                        dispatch(getStatConnector(evt.StationId));
+
+
+                      }}
+                    />
+                  </div>
+                </Col>
+
+                <Col lg={6}>
+                  <div className="lg-6" >
+                    <Label>Connector</Label>
+                    <CustomDropdown
+                      className='allDropdowns'
+                      moreValue={true}
+                      dropDownItems={connectorListDAta}
+                      defaultValue={getConId}
+                      placeholder={'Choose Connector'}
+                      selectedValue={getConId}
+                      showSecondVal={false}
+                      onSelect={evt => {
+                        setGetConId(evt.value)
+                        setFilterconnectorId(evt.connectorId)
+
+                      }}
+                    />
+                  </div>
+                </Col>
+
+
+              </Row>
+
+              <></>
+
+            </div>
+          </div>
+          <div className="assignMain">
+            <div className="hstack gap-2  mt-2 justify-content-end">
+              <Button
+                onClick={() => {
+
+                  setButtonFilter(false)
+                  setGetLocId('')
+                  setLocationListDAta([])
+                  setStationListDAta([])
+                  setConnectorListDAta([])
+                  setGetBusId('')
+                  setGetStaId('')
+                  setGetConId('')
+                  setFilterbusinessId('')
+                  setFilterlocationId('')
+                  setFilterstationId('')
+                  setFilterconnectorId('')
+                  setStatusDataselect('')
+                  setCustomerFilterModel(false)
+                  setisFilterApplied(false);
+                  dispatch(allCustomersList('?id='));
+
+                }}
+              >
+                Clear
+              </Button>
+              <Button
+                color={(filterlocationId === '' && filterbusinessId == '' && filterstationId === '' && filterConnectorId === '' && statusDataselect === '') ? 'secondary' : 'success'}
+                type="submit"
+                disabled={filterlocationId === '' && filterbusinessId == '' && filterstationId === '' && filterConnectorId === '' && statusDataselect === ''}
+                onClick={() => {
+                  setButtonFilter(true)
+                  let queryParams = '?';
+                  const params = [];
+                  if (filterbusinessId) {
+                    params.push(`businessId=${filterbusinessId}`);
+                  }
+                  if (filterlocationId) {
+                    params.push(`locationId=${filterlocationId}`);
+                  }
+                  if (filterstationId) {
+                    params.push(`stationId=${filterstationId}`);
+                  }
+                  if (filterConnectorId) {
+                    params.push(`connectorId=${filterConnectorId}`);
+                  }
+                  setisFilterApplied(true);
+
+                  queryParams += params.join('&');
+                  dispatch(allCustomersList(queryParams));
+                  setCustomerFilterModel(false)
+                }}
+              >
+                Apply
+              </Button>
+            </div>
+          </div>
+        </ModalBody>
+      </Modal>
+
+
+
+    </React.Fragment>
+  );
+};
+
+export default Customers;

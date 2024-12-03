@@ -1,0 +1,25 @@
+.mainAuth {
+  width: 100%;
+
+  .text1 {
+    font-family: $font-family-sf-pro-bold;
+    font-size: $FONT30;
+    margin: 0;
+    color: $solidblack;
+    font-weight: 500;
+    line-height: 36px;
+
+    span {
+      color: var(--stellenevcolor);
+    }
+  }
+
+  .text2 {
+    font-family: $font-family-sf-pro-regular;
+    font-size: $FONT14;
+    color: $logoText2;
+    margin: 0;
+    font-weight: 600;
+    line-height: 17px;
+  }
+}

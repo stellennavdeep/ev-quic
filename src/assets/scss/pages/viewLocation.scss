@@ -1,0 +1,444 @@
+.viewLocationPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .card {
+    .card-header {
+      .main {
+        padding: 16px;
+        border-radius: 4px;
+        height: 100%;
+        border: 1px solid $gray-300;
+
+        .lnameText {
+          font-family: $font-family-primary;
+          font-size: $FONT20;
+          margin: 0;
+          color: $gray-700;
+        }
+
+        .rName {
+          font-family: $font-family-primary;
+          font-size: $FONT14;
+          margin: 0 0 0 16px;
+          color: $OldMillBlue;
+        }
+
+        .rateIcon {
+          font-size: $FONT20;
+          color: $yellow;
+          margin-left: 20px;
+        }
+
+        .count {
+          font-family: $font-family-primary;
+          font-size: $FONT14;
+          margin: 0 0 0 4px;
+          color: $OldMillBlue;
+        }
+
+        .mainContect {
+          width: 100%;
+          display: flex;
+          align-items: flex-start;
+
+          .content {
+            width: 100%;
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+
+            .box {
+              padding-top: 16px;
+              width: 24%;
+              padding-right: 10px;
+
+              &:nth-child(4) {
+                // min-width: 266px;
+                // width: 25%;
+              }
+
+              .mainTitle {
+                font-size: $FONT14;
+                margin-bottom: 8px;
+                color: $gray-700;
+                width: 100%;
+              }
+
+              .txt,
+              a {
+                margin-bottom: 2px;
+                width: 100%;
+                font-size: $FONT13;
+                color: $gray-600;
+              }
+
+              .customDropdown {
+                width: 100%;
+
+                .dropdown {
+                  button {
+                    color: $gray-600;
+                    border: none;
+                    height: 24px;
+                    padding: 0;
+
+                    &::after {
+                      right: -16px;
+                      top: 0px;
+                      position: relative;
+                    }
+                  }
+
+                  .dropdown-menu {
+                    background: $white;
+                    border: 1px solid $gray-300;
+                    width: 267.5px;
+                    max-height: 322px;
+                    box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+                    border-radius: 8px;
+
+                    .dropdownData {
+                      padding: 10px;
+
+                      .dropdown-item {
+                        display: flex;
+                        justify-content: flex-start;
+                        padding: 4px;
+                        margin-bottom: 16px;
+                        width: 100%;
+
+                        .firstSpan {
+                          width: 98px;
+                        }
+
+                        span {
+                          width: 60%;
+                        }
+
+                        &:last-child {
+                          margin-bottom: 0;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+
+              .aA {
+                position: relative;
+                cursor: pointer;
+
+                p {
+                  i {
+                    position: relative;
+                    top: 3px;
+                    left: 16px;
+                  }
+                }
+
+                .menu {
+                  position: absolute;
+                  top: 28px;
+                  left: 0;
+                  z-index: 999;
+                  padding: 10px;
+                  width: 267px;
+                  background: #ffffff;
+                  border: 1px solid #e9ebec;
+                  box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05);
+                  border-radius: 8px;
+
+                  .item {
+                    display: flex;
+                    justify-content: flex-start;
+                    padding: 4px;
+                    margin-bottom: 12px;
+
+                    span {
+                      font-size: $FONT13;
+                      color: #6d7080;
+                    }
+
+                    &.selected {
+                      background: #f9fbfc;
+
+                      span {
+                        color: #040404;
+                      }
+                    }
+
+                    .day {
+                      width: 98px;
+                    }
+
+                    span {
+                      width: 60%;
+
+                      &.closed {
+                        color: $red;
+                      }
+
+                      &.fullDay {
+                        color: $LvivianRain;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .option {
+            width: 100%;
+            margin-top: 16px;
+            width: 132px;
+            padding: 10px;
+            height: 40px;
+            border: 1px solid $UsubeniRed;
+            border-radius: 4px;
+            background: rgba(244, 106, 106, 0.0314);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            Button {
+              &:first-child {
+                margin-left: 0px;
+              }
+
+              background-color: transparent;
+              padding: 0;
+              border: none;
+              margin-left: 8px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              .form-check {
+                &:focus {
+                  border-color: var(--stellenevcolor);
+                }
+
+                .form-check-input {
+                  &:checked {
+                    background-color: var(--stellenevcolor);
+                    border-color: var(--stellenevcolor);
+                  }
+                }
+              }
+
+              .form-check {
+                padding-left: 0;
+
+                .form-check-input {
+                  margin-left: 0;
+                }
+              }
+
+              i {
+                font-size: $FONT20;
+
+                &.editBtn {
+                  color: $OldMillBlue;
+                }
+
+                &.deleteBtn {
+                  color: $red;
+                }
+              }
+
+              &.disabled {
+                background-color: transparent !important;
+              }
+            }
+          }
+        }
+      }
+
+      .headerTxt {
+        font-size: $FONT16;
+        font-family: $font-family-primary;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      border-bottom: none;
+    }
+
+    .card-body {
+      border-top: 1px dashed $gray-300;
+
+      .title {
+        p {
+          font-size: $FONT16;
+          font-family: $font-family-primary;
+          margin: 0;
+          color: $gray-900;
+        }
+      }
+    }
+
+    .table-content {
+      .tableContainer {
+        .tableTaskBar {
+          border-top: none;
+
+          .card-body {
+            border-top: none;
+          }
+        }
+      }
+
+      .viewLocationTable {
+        table {
+          thead {
+            th {
+              width: 14.28%;
+            }
+          }
+
+          tbody {
+            tr {
+              td {
+                width: 14.28%;
+                max-width: 142px;
+                color: $gray-900;
+                font-size: $FONT14;
+                margin-bottom: 2px;
+                padding: 12px 9.6px;
+
+                &:nth-child(1) {
+                  color: var(--stellenevcolor);
+                }
+
+                .text {
+                  &.blueTxt {
+                    color: $LvivianRain;
+                  }
+                }
+
+                span {
+                  padding: 6.5px 16px;
+                  font-size: 10px;
+                  font-family: $font-family-primary;
+                  border-radius: 4px;
+
+                  &.green {
+                    background: rgba(10, 179, 156, 0.0980392);
+                    color: $greenLiten;
+                  }
+
+                  &.red {
+                    background: rgba(240, 101, 72, 0.1);
+                    color: $red;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// @media screen and (max-width: 680px) {
+//   .viewLocationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .mainContect {
+//             .content {
+//               .box {
+//                 width: 100%;
+//                 &:last-child {
+//                   min-width: auto;
+//                   width: 100%;
+//                 }
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+// @media screen and (min-width: 681px) and (max-width: 767px) {
+//   .viewLocationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .mainContect {
+//             .content {
+//               .box {
+//                 width: 50%;
+//                 &:last-child {
+//                   min-width: auto;
+//                   width: 50%;
+//                 }
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+// @media screen and (min-width: 768px) and (max-width: 1024px) {
+//   .viewLocationPage {
+//     .card {
+//       .card-header {
+//         .main {
+//           .mainContect {
+//             .content {
+//               .box {
+//                 width: 33.3%;
+//                 &:last-child {
+//                   min-width: auto;
+//                   width: 33.3%;
+//                 }
+//               }
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }
+@media screen and (max-width: 768px) {
+  .viewLocationPage {
+    .card {
+      .main {
+        .mainContect {
+          .content {
+            .box {
+              max-width: 245px;
+              width: 100% !important;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// @media screen and (min-width: 769px) and (max-width: 1024px){
+//   .viewLocationPage {
+//     .card{
+//       .main{
+//         .mainContect{
+//           .content{
+//             .box{
+//               max-width: 173px;
+//               width: 100% !important;
+//             }
+//           }
+//         }
+//       }
+//     }
+//   }
+// }

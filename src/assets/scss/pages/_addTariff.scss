@@ -1,0 +1,467 @@
+.addTariffPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .form-check-outline {
+    &.form-check-secondary {
+      .form-check-input:checked[type="checkbox"] {
+        color: #3577f1;
+        background-color: transparent;
+        border-color: #3577f1;
+      }
+    }
+  }
+
+  .card {
+    .card-header {
+      border-bottom: none;
+      padding-bottom: 0;
+
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        color: $gray-700;
+        font-weight: 700;
+      }
+    }
+
+    hr {
+      border: 1px solid #e9ebec;
+      margin: 25px 0px;
+      opacity: 1;
+    }
+
+    .subMian {
+      label {
+        margin-bottom: 16px;
+      }
+
+      .small-form-label {
+        margin-bottom: 10px;
+        font-weight: 400;
+        display: block;
+        font-size: $FONT14;
+        color: $gray-900;
+      }
+    }
+
+    .Bottom-Table {
+      overflow-x: auto;
+      scrollbar-color: #e4e4e4 transparent;
+
+      &::-webkit-scrollbar {
+        width: 5px;
+        height: 5px !important;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        border-radius: 4px;
+        background-color: rgba(0, 0, 0, 0.1);
+        -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+        box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+        -moz-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+        -ms-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+        -o-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+      }
+
+      .form-label {
+        margin-bottom: 16px;
+      }
+
+      .Table-header {
+        // min-width: 812px;
+        min-height: 152px;
+
+        .Table-row {
+          list-style: none;
+          padding: 0px;
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+          grid-gap: 20px;
+          background: $gray-100;
+          border-bottom: 1px solid $borderBottom;
+          padding: 0px 15px;
+          margin: 0px;
+
+          .Table-name {
+            padding: 13px 0px;
+
+            .form-label {
+              margin: 0px !important;
+              font-weight: 400;
+              font-size: 14px;
+              line-height: 19px;
+              color: $gray-600;
+              font-family: $font-family-primary;
+            }
+
+            .Date-Table-name {
+              display: grid;
+              grid-template-columns: repeat(7, 1fr);
+              grid-gap: 17.8px;
+              list-style: none;
+              padding: 0px;
+              text-align: center;
+
+              .Table-name {
+                padding: 0px 0px;
+              }
+            }
+
+            &.last-table {
+              position: relative;
+              padding-left: 20px;
+
+              &:before {
+                content: "";
+                width: 1px;
+                height: 100%;
+                background: $borderBottom;
+                position: absolute;
+                left: 0;
+                top: 0;
+              }
+            }
+          }
+        }
+
+        .Table-Body {
+          list-style: none;
+          padding: 0px;
+          display: grid;
+          grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+          grid-gap: 20px;
+          padding: 0px 15px;
+          margin: 0px;
+          border-bottom: 1px solid $borderBottom;
+          position: relative;
+
+          .Table-name {
+            padding: 6px 0px;
+
+            .form-label {
+              margin: 0px !important;
+              font-weight: 100;
+              font-size: 14px;
+              line-height: 19px;
+              color: $gray-600;
+              font-family: $font-family-primary;
+            }
+
+            .Date-Table-name {
+              display: grid;
+              grid-template-columns: repeat(7, 1fr);
+              grid-gap: 20;
+              list-style: none;
+              height: 100%;
+              align-items: center;
+              text-align: center;
+              padding: 0px;
+              width: 276.61px;
+            }
+
+            .timerDiv {
+              position: relative;
+              width: 100%;
+
+              i {
+                position: absolute;
+                right: 15px;
+                top: 10px;
+                color: $gray-900;
+
+                &.disabled {
+                  color: rgba(177, 179, 189, 0.66);
+                }
+              }
+
+              .react-datepicker-wrapper {
+                .react-datepicker__input-container {
+                  .simpleTimePicker {
+                    border: 1px solid #ced4da;
+                    border-radius: 4px;
+                    padding: 8px 15px;
+                    width: 100%;
+                    position: relative;
+                    color: $gray-900;
+
+                    &.disabled {
+                      background: rgba(243, 246, 249, 0.74902);
+                      opacity: 0.63;
+                      color: $GlisteningGrey;
+                      cursor: no-drop;
+                    }
+
+                    &.error {
+                      border: 1px solid $red;
+                    }
+
+                  }
+
+                  .react-datepicker__aria-live {
+                    display: none;
+                  }
+                }
+              }
+
+              .react-datepicker__tab-loop {
+                .react-datepicker-popper {
+                  z-index: 99;
+
+                  .react-datepicker--time-only {
+                    .react-datepicker__time-container {
+                      .react-datepicker__header {
+                        .react-datepicker-time__header {
+                          display: none;
+                        }
+                      }
+
+                      .react-datepicker__time {
+                        .react-datepicker__time-box {
+                          border-radius: 8px;
+                          padding: 8px 0;
+                          width: 100%;
+                          background: $white;
+                          box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px;
+
+                          ul {
+                            margin: 0;
+                            width: 100%;
+                            padding: 0;
+                            background: $white;
+                            height: 260px;
+                            overflow-y: auto;
+                            list-style: none;
+                            scrollbar-color: #e4e4e4 transparent;
+
+                            &::-webkit-scrollbar {
+                              width: 5px;
+                              height: 5px !important;
+                            }
+
+                            &::-webkit-scrollbar-thumb {
+                              border-radius: 4px;
+                              background-color: rgba(0, 0, 0, 0.1);
+                              -webkit-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+                              box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+                              -moz-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+                              -ms-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+                              -o-box-shadow: 0 0 1px rgba(255, 255, 255, 0.5);
+                            }
+
+                            li {
+                              display: flex;
+                              justify-content: center;
+                              border-radius: 2px;
+                              color: $gray-900;
+                              cursor: pointer;
+                              padding: 8px 12px;
+
+                              &:hover {
+                                background-color: var(--stellenevcolor);
+                                color: $white;
+                              }
+
+                              &.react-datepicker__time-list-item--disabled {
+                                color: rgba(177, 179, 189, 0.66);
+                                cursor: no-drop;
+
+                                &:hover {
+                                  background-color: initial;
+                                  color: rgba(177, 179, 189, 0.66);
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            &.last-table {
+              position: relative;
+              padding-left: 20px;
+
+              &:before {
+                content: "";
+                width: 1px;
+                height: 100%;
+                background: $borderBottom;
+                position: absolute;
+                left: 0;
+                top: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .BottomFormBtn {
+      margin-top: 16px;
+      text-align: right;
+
+      button {
+        height: 40px;
+        border-radius: 8px;
+        font-style: normal;
+        font-weight: 400 !important;
+        font-size: 13px;
+        line-height: 18px;
+      }
+    }
+  }
+
+  .Form-Bottom-button {
+    margin: 24px 0px 0 0;
+    display: flex;
+    align-items: center;
+
+    .btn-form {
+      height: 40px;
+      border-radius: 8px;
+      font-style: normal;
+      font-weight: 400 !important;
+      font-size: 13px;
+      line-height: 18px;
+      margin-right: 20px;
+    }
+
+    .btn-left {
+      padding: 6px 14px 6px 10px;
+
+      .align-middle {
+        margin-right: 6px !important;
+      }
+    }
+  }
+
+  .removeAddTriff {
+    position: absolute;
+    left: -1px;
+    top: 50%;
+    margin-top: -10.5px;
+    cursor: pointer;
+    z-index: 1;
+  }
+}
+
+@media only screen and (min-width: 700px) and (max-width: 1180px) {
+  .addTariffPage {
+    .Date-Table-name {
+      grid-gap: 15px !important;
+    }
+
+    .Table-header {
+      .Table-Body {
+        grid-template-columns: 101px 101px 101px 101px 1fr !important;
+        grid-gap: 15px;
+      }
+    }
+
+    .Table-header {
+      .Table-row {
+        grid-template-columns: 101px 101px 101px 101px 1fr !important;
+        grid-gap: 15px;
+      }
+    }
+  }
+
+  .tariffModal {
+    .modal-body {
+      .model-field-wrapper {
+        ul {
+          grid-gap: 30px;
+          align-items: flex-start;
+
+          li {
+            .model-data-title {
+              min-height: 38px;
+              display: flex;
+              align-items: center;
+            }
+
+            .model-data-small-title {
+              word-break: break-word;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media only screen and (max-width: 699px) {
+  .addTariffPage {
+    .Date-Table-name {
+      grid-gap: 17px !important;
+    }
+
+    .Table-header {
+      .Table-Body {
+        grid-template-columns: 101px 101px 101px 101px 1fr !important;
+        grid-gap: 15px;
+      }
+    }
+
+    .Table-header {
+      .Table-row {
+        grid-template-columns: 101px 101px 101px 101px 1fr !important;
+        grid-gap: 15px;
+      }
+    }
+  }
+}
+
+@media only screen and (min-width: 1181px) and (max-width: 1300px) {
+  .addTariffPage {
+    .Table-header {
+      .Table-Body {
+        grid-template-columns: 110px 110px 110px 110px 1fr !important;
+      }
+    }
+
+    .Table-header {
+      .Table-row {
+        grid-template-columns: 110px 110px 110px 110px 1fr !important;
+      }
+    }
+  }
+
+
+}
+
+@media only screen and (min-width: 320px) and (max-width: 700px) {
+  .addTariffPage {
+    .card {
+      .Bottom-Table {
+        .Table-header {
+          .Table-row {
+            .Table-name {
+              .Date-Table-name {
+                .Date-Table-name {
+                  grid-gap: 27px;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .tariffModal {
+    .modal-body {
+      .model-field-wrapper {
+        ul {
+          grid-gap: 15px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,353 @@
+.onBoardingPage {
+  width: 100%;
+  height: 100%;
+  display: block;
+  float: left;
+
+  .row {
+    .main-container {
+      max-width: 1300px;
+      margin: auto;
+      padding: 0px;
+
+      .card {
+        width: 100%;
+        padding: 16px;
+        margin: 0 auto;
+        border: 0px;
+
+        .card-header {
+          border: 0px;
+          padding: 0px 0px 16px;
+        }
+
+        .headerText {
+          font-size: $FONT16;
+          color: $gray-700;
+          font-weight: 700;
+          margin: 0;
+        }
+
+        .leftPart {
+          width: 100%;
+          padding: 8px;
+          border: 1px solid #e9ebec;
+          border-radius: 4px;
+          height: 100%;
+          max-width: 216px;
+
+          .outLine {
+            width: 72px;
+            height: 72px;
+            border-radius: 50px;
+            border: 1px solid #e9ebec;
+            background-color: #f3f3f9;
+            overflow: hidden;
+            margin-bottom: 24px;
+
+            img {
+              width: 66px;
+              height: 66px;
+              object-fit: cover;
+            }
+          }
+
+          p {
+            margin: 0;
+            color: #495057;
+            font-size: $FONT16;
+            font-family: $font-family-primary;
+          }
+        }
+
+        .rightPart {
+          padding: 16px;
+          border: 1px solid #e9ebec;
+          border-radius: 4px;
+          height: 100%;
+
+          .row {
+            margin: 0px;
+          }
+
+          .lside {
+            padding: 0px;
+
+            .box {
+              width: 100%;
+              height: 100%;
+
+              .header {
+                word-break: break-all;
+                width: 100%;
+                padding: 8px 24px;
+                gap: 10px;
+                flex-wrap: wrap;
+                border: 1px dashed #e9ebec;
+                border-radius: 4px;
+
+                i {
+                  font-size: $FONT24;
+                  color: var(--stellenevcolor);
+                }
+
+                .txt {
+                  font-size: $FONT14;
+                  color: #878a99;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+
+                .value {
+                  font-size: $FONT16;
+                  color: var(--stellenevcolor);
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+              }
+
+              .content {
+                width: 100%;
+
+                .title {
+                  font-size: $FONT14;
+                  color: #495057;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+
+                .txt1 {
+                  font-size: $FONT13;
+                  color: #878a99;
+                  font-weight: 400;
+                  font-family: $font-family-primary;
+                }
+              }
+
+              .themeTxt {
+                margin-top: 40px;
+                color: #495057;
+                font-size: $FONT14;
+                font-family: $font-family-primary;
+              }
+
+              .themeBox {
+                display: flex;
+
+                .round {
+                  margin-right: 16px;
+                  width: 32px;
+                  height: 32px;
+                  border-radius: 50px;
+                  border: 1px solid #e9ebec;
+                  background-color: $white;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+
+                  &:nth-child(2) {
+                    margin-right: 0;
+                  }
+
+                  span {
+                    width: 16px;
+                    height: 16px;
+                    border-radius: 50px;
+                  }
+                }
+              }
+            }
+          }
+
+          .grid-Onboard {
+            display: grid;
+            list-style: none;
+            padding: 0px;
+            grid-template-columns: repeat(4, 1fr);
+            grid-gap: 20px 24px;
+            margin: 0px;
+
+            .title {
+              font-size: $FONT14;
+              color: #495057;
+              font-weight: 400;
+              font-family: $font-family-primary;
+              margin-bottom: 9px;
+            }
+
+            .txt1 {
+              font-size: $FONT13;
+              color: $TableTh;
+              font-weight: 400;
+              margin-bottom: 0px;
+              font-family: $font-family-primary;
+            }
+
+            .round {
+              width: 32px;
+              height: 32px;
+              opacity: 0.6;
+              border: 1px solid #e9ebec;
+              border-radius: 16px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+
+              span {
+                width: 16px;
+                height: 16px;
+                display: block;
+                border-radius: 100%;
+              }
+            }
+          }
+
+          .editBtn {
+            background: transparent;
+            border: none;
+            padding: 0;
+
+            i {
+              font-size: $FONT20;
+              padding: 4px;
+              color: #6d7080;
+            }
+          }
+
+          // .rside {
+          //   .box {
+          //     width: 100%;
+          //     height: 100%;
+          //     .actionBox {
+          //       display: flex;
+          //       align-items: center;
+          //       .form-check {
+          //         margin: 0;
+          //         margin-right: 12px;
+          //         &:focus {
+          //           border-color: var(--stellenevcolor);
+          //         }
+          //         .form-check-input {
+          //           &:checked {
+          //             background-color: var(--stellenevcolor);
+          //             border-color: var(--stellenevcolor);
+          //           }
+          //         }
+          //       }
+          //       .form-switch {
+          //         .form-check-input {
+          //           width: 28px;
+          //           height: 16px;
+          //         }
+          //       }
+
+          //     }
+          //   }
+          // }
+        }
+      }
+
+      .row {
+        &:last-child {
+          margin: 16px 0px 0px 0px;
+
+          .col-lg-12 {
+            padding: 0px;
+          }
+        }
+      }
+    }
+
+    .EditonBording {
+      .row {
+        margin: 0px !important;
+
+        .col-xl-8.col-xxl-8 {
+          padding-left: 0px;
+
+          .card-header {
+            padding-bottom: 25px !important;
+            border-bottom: 1px solid #e9ebec !important;
+          }
+
+          .card-body {
+            padding: 25px 0px 0px;
+
+            .mb-3 {
+              margin-bottom: 16px !important;
+            }
+
+            input {
+              padding: 10px 16px !important;
+              border: 1px solid #ced4da;
+              border-radius: 8px !important;
+              font-weight: 400;
+              font-size: 13px;
+              line-height: 18px;
+              color: $gray-900;
+
+              &.is-invalid {
+                border: 1px solid #f06548;
+              }
+
+              &:disabled {
+                background-color: #efefef;
+                color: rgba(33, 37, 41, 0.3);
+              }
+            }
+          }
+        }
+
+        .businesslogo-page {
+          margin-bottom: 25px;
+
+          .card-header {
+            padding-bottom: 15px !important;
+            border-bottom: 1px solid #e9ebec !important;
+
+            .headerText {
+              font-weight: 400;
+              font-size: 17px;
+              line-height: 23px;
+              color: #495057;
+            }
+          }
+
+          .card-body {
+            padding: 15px 0px 0px;
+          }
+        }
+
+        label {
+          margin-bottom: 9px;
+          font-weight: 400;
+          font-size: 14px;
+          line-height: 19px;
+          color: $gray-900;
+          font-family: $font-family-primary;
+        }
+      }
+    }
+
+    .BottomFormBtn {
+      text-align: left;
+
+      width: 100%;
+      padding: 0px;
+      margin: 24px auto auto;
+
+      button {
+        height: 40px;
+        border-radius: 8px;
+        font-style: normal;
+        font-weight: 100 !important;
+        font-size: 13px;
+        line-height: 18px;
+
+        &.btn-success {
+          margin-right: 16px;
+        }
+      }
+    }
+  }
+}

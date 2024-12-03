@@ -1,0 +1,395 @@
+//
+// _authentication.scss
+//
+.login-class{
+  background: white;
+}
+.loginLogoHeader {
+  background-color: var(--stellenevcolor);
+  padding: 9px;
+  width: 100%;
+  margin: 0;
+  min-width: 452px;
+}
+.windowHeight{
+  .footer{
+    position: fixed;
+  }
+}
+.auth-page-wrapper {
+  // padding-top: 4rem;
+  background: $white;
+
+  .auth-page-content {
+    padding-top: $footer-height;
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    // height: 100vh;
+    .authWrapper{
+      margin-bottom: 80px;
+    }
+    .tostGreen {
+      border-left: 3px solid $AlertSuccessText;
+      background-color: $AlertSuccessBg;
+      span,
+      i,
+      button {
+        color: $AlertSuccessText;
+      }
+    }
+
+    .tostRed {
+      border-left: 3px solid $AlertErrorText;
+      background-color: $AlertErrorBg;
+
+      span,
+      i,
+      button {
+        color: $AlertErrorText;
+      }
+    }
+
+    .btn-submit {
+      font-weight: 600 !important;
+      border-radius: 8px !important;
+
+      &.disabled {
+        background: $DisableBG;
+        color: $OldMillBlue;
+        border-color: transparent;
+        opacity: initial;
+      }
+    }
+
+    .card {
+      border: 1px solid $gray-300;
+    }
+
+    input {
+      border-radius: 8px !important;
+    }
+
+    .form-check-input {
+      border-radius: 4px !important;
+    }
+
+    .requierdLabel {
+      &:after {
+        content: "*";
+        position: relative;
+        font-size: 12px;
+        color: $red;
+        top: -2px;
+      }
+    }
+
+    &.reset-password {
+      .container {
+        .card {
+          .card-body {
+            form {
+              input {
+                &.is-invalid {
+                  background-position: right calc(2.475em + 0.25rem) center;
+                  padding-right: calc(3.475em + 1rem);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.set-password {
+      .container {
+        .card {
+          .card-body {
+            form {
+              input {
+                &.is-invalid {
+                  background-position: right calc(2.475em + 0.25rem) center;
+                  padding-right: calc(3.475em + 1rem);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.login {
+      .container {
+        .card {
+          .card-body {
+            form {
+              .auth-pass-inputgroup {
+                input {
+                  &.is-invalid {
+                    background-position: right calc(2.475em + 0.25rem) center;
+                    padding-right: calc(3.475em + 1rem);
+                  }
+                }
+
+                .invalid-feedback {
+                  font-size: $FONT12;
+                  line-height: 14px;
+                }
+              }
+
+              .form-check {
+                .form-check-input:checked {
+                  background-color: var(--stellenevcolor);
+                  border-color: var(--stellenevcolor);
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    &.verify {
+      .container {
+        .card {
+          .card-body {
+            .ri-mail-line {
+              color: $idnigo_Dark;
+            }
+
+            form {
+              input {
+                text-align: center;
+                height: 56px;
+              }
+
+              ::-webkit-input-placeholder {
+                text-align: center;
+              }
+
+              :-moz-placeholder {
+                text-align: center;
+              }
+
+              .form-control.is-invalid,
+              .form-control:invalid {
+                border-color: $red !important;
+                background-image: none !important;
+                padding-right: 19.2px !important;
+              }
+
+              .errorText {
+                color: $red;
+              }
+            }
+          }
+        }
+
+        .timerDiv {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+
+          .resendBtnText {
+            padding: 0;
+            border: none;
+            background-color: transparent;
+
+            &.disabled {
+              background-color: transparent;
+              color: $OldMillBlue;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .footer {
+    left: 0;
+    color: var(--#{$prefix}body-color);
+  }
+}
+
+.auth-one-bg-position {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 380px;
+
+  @media (max-width: 575.98px) {
+    height: 280px;
+  }
+}
+
+.auth-one-bg {
+  background-image: url("../../images/auth-one-bg.png");
+  background-position: center;
+  background-size: cover;
+
+  .bg-overlay {
+    background: linear-gradient(to right,
+        darken($blizzard-orange, 6%),
+        var(--stellenevcolor));
+    opacity: 0.9;
+  }
+
+  .shape {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    left: 0;
+    z-index: 1;
+    pointer-events: none;
+
+    >svg {
+      width: 100%;
+      height: auto;
+      // fill: var(--#{$prefix}body-bg);
+      fill: $white;
+    }
+  }
+}
+
+// auth-pass-inputgroup
+
+// .auth-pass-inputgroup {
+//   input[type="text"] + .btn .ri-eye-fill {
+//     &:before {
+//       content: "\ecb7";
+//     }
+//   }
+// }
+
+.particles-js-canvas-el {
+  position: relative;
+}
+
+// signin card title
+
+.signin-other-title {
+  position: relative;
+
+  &:after {
+    content: "";
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed var(--#{$prefix}border-color);
+    top: 10px;
+  }
+
+  .title {
+    display: inline-block;
+    position: relative;
+    z-index: 9;
+    background-color: var(--#{$prefix}card-bg-custom);
+    padding: 2px 16px;
+  }
+}
+
+// Auth cover
+
+.auth-bg-cover {
+  background: $auth-bg-cover;
+
+  >.bg-overlay {
+    background-image: url("../../images/cover-pattern.png");
+    background-position: center;
+    background-size: cover;
+    opacity: 1;
+    background-color: transparent;
+  }
+
+  .footer {
+    color: rgba($white, 0.5);
+  }
+}
+
+//passowrd validations
+#password-contain {
+  display: none;
+
+  p {
+    padding-left: 13px;
+
+    &.valid {
+      color: $success;
+
+      &::before {
+        position: relative;
+        left: -8px;
+        content: "✔";
+      }
+    }
+
+    &.invalid {
+      color: $danger;
+
+      &::before {
+        position: relative;
+        left: -8px;
+        content: "✖";
+      }
+    }
+  }
+}
+
+
+
+.verify_pagecss {
+  .card {
+    .card-body {
+      form {
+        input {
+          &::placeholder {
+            text-align: center;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1280px) {
+  .auth-page-wrapper {
+    padding-top: 6rem;
+  }
+}
+
+@media screen and (min-width: 768px) and (max-width: 1180px) and (orientation: landscape) {
+  .auth-page-wrapper {
+    padding-top: 0px;
+
+    .auth-page-content {
+      padding-bottom: 0px;
+    }
+  }
+}
+
+@media screen and (min-width: 320px) and (max-width: 480px) {
+  .auth-page-wrapper {
+    .verify {
+      .container {
+        .card {
+          .card-body {
+            padding: 10px !important;
+
+            .otpCol-3 {
+              padding-left: 0px;
+              padding-right: 6px;
+
+              &:last-child {
+                padding-right: 0px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

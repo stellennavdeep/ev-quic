@@ -1,0 +1,142 @@
+//
+// Google font - Poppins
+//
+
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+//
+// Premium Font : HKGrotesk
+//
+
+@font-face {
+  font-family: "hkgrotesk";
+  src: url("../../fonts/hkgrotesk-light.eot");
+  src: local("hkgrotesk light"),
+    url("../../fonts/hkgrotesk-light.woff") format("woff");
+  font-weight: 300;
+}
+
+@font-face {
+  font-family: "hkgrotesk";
+  src: url("../../fonts/hkgrotesk-regular.eot");
+  src: local("hkgrotesk regular"),
+    url("../../fonts/hkgrotesk-regular.woff") format("woff");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "hkgrotesk";
+  src: url("../../fonts/hkgrotesk-medium.eot");
+  src: local("hkgrotesk medium"),
+    url("../../fonts/hkgrotesk-medium.woff") format("woff");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "hkgrotesk";
+  src: url("../../fonts/hkgrotesk-semibold.eot");
+  src: local("hkgrotesk semibold"),
+    url("../../fonts/hkgrotesk-semibold.woff") format("woff");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "hkgrotesk";
+  // src: url("../../fonts/hkgrotesk-bold.eot");
+  src: local("hkgrotesk bold"),
+    url("../../fonts/hkgrotesk-bold.woff") format("woff");
+  font-weight: 700;
+}
+
+//SF PRO DISPLAY
+
+@font-face {
+  font-family: "sf_pro_displaybold";
+  src: url("../../fonts/sf_pro_display_bold-webfont.woff2") format("woff2"),
+    url("../../fonts/sf_pro_display_bold-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "sf_pro_displaymedium";
+  src: url("../../fonts/sf_pro_display_medium-webfont.woff2") format("woff2"),
+    url("../../fonts/sf_pro_display_medium-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "sf_pro_displayregular";
+  src: url("../../fonts/sf_pro_display_regular-webfont.woff2") format("woff2"),
+    url("../../fonts/sf_pro_display_regular-webfont.woff") format("woff");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "lubi";
+  src: url("../../fonts/lubi.eot?p63j31");
+  src: url("../../fonts/lubi.eot?p63j31#iefix") format("embedded-opentype"),
+    url("../../fonts/lubi.ttf?p63j31") format("truetype"),
+    url("../../fonts/lubi.woff?p63j31") format("woff"),
+    url("../../fonts/lubi.svg?p63j31#lubi") format("svg");
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"],
+[class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: "lubi" !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+@font-face {
+  font-family: 'menuicon';
+  src:  url('../../fonts/menuicon.eot?84g652');
+  src:  url('../../fonts/menuicon.eot?84g652#iefix') format('embedded-opentype'),
+    url('../../fonts/menuicon.ttf?84g652') format('truetype'),
+    url('../../fonts/menuicon.woff?84g652') format('woff'),
+    url('../../fonts/menuicon.svg?84g652#menuicon') format('svg');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+[class^="icon-"], [class*=" icon-"] {
+  /* use !important to prevent issues with browser extensions that change fonts */
+  font-family: 'menuicon' !important;
+  speak: never;
+  font-style: normal;
+  font-weight: normal;
+  font-variant: normal;
+  text-transform: none;
+  line-height: 1;
+
+  /* Better Font Rendering =========== */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.icon-fleet:before {
+  content: "\e903";
+}
+.icon-pump:before {
+  content: "\e902";
+}
+.icon-group:before {
+  content: "\e904";
+}
+.icon-network:before {
+  content: "\e901";
+}
+.icon-pin:before {
+  content: "\e900";
+}

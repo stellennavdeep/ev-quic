@@ -1,0 +1,146 @@
+.customerPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .card {
+    .card-header {
+      .headerTxt {
+        font-size: $FONT16;
+        font-family: $font-family-primary;
+        color: $gray-700;
+        font-weight: 700;
+        margin: 0;
+        padding-bottom: 0;
+      }
+
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .card-body {
+      padding: 0rem 1rem 1rem 1rem;
+
+      .title {
+        p {
+          font-size: $FONT16;
+          font-family: $font-family-primary;
+          margin: 0;
+          color: $gray-700;
+          font-weight: 700;
+        }
+      }
+
+      .table-content {
+        position: relative;
+
+        .tableContainer {
+          .tableTaskBar {
+            border-top: none;
+
+            .card-body {
+              border-top: none;
+            }
+          }
+        }
+
+        .customerTable {
+          table {
+            thead {
+              th {
+                width: 14.2%;
+                vertical-align: middle;
+
+                &:nth-child(6) {
+                  padding: 2px 12px;
+                }
+
+                .customHeader {
+                  display: flex;
+                  align-content: center;
+                  flex-direction: column;
+
+                  .text2 {
+                    margin: 0;
+                    color: var(--stellenevcolor);
+                    max-width: 132px;
+                  }
+                }
+              }
+            }
+
+            tbody {
+              tr {
+                cursor: default;
+
+                td {
+                  cursor: default;
+                  color: $gray-900;
+                  font-size: $FONT14;
+                  width: 14.2%;
+                  max-width: 192px;
+
+                  &:first-child {
+                    color: var(--stellenevcolor);
+                  }
+
+                  ul {
+                    li {
+                      margin: 0;
+
+                      .form-check {
+                        margin: 0;
+
+                        &:focus {
+                          border-color: var(--stellenevcolor);
+                        }
+
+                        .form-check-input {
+                          &:checked {
+                            background-color: var(--stellenevcolor);
+                            border-color: var(--stellenevcolor);
+                          }
+                        }
+                      }
+
+                      .form-switch {
+                        .form-check-input {
+                          width: 28px;
+                          height: 16px;
+
+                          &:focus {
+                            // border-color: $gray-400;
+                            // background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27rgba%280, 0, 0, 0.25%29%27/%3e%3c/svg%3e");
+                          }
+                        }
+                      }
+
+                      i {
+                        cursor: pointer;
+                        font-size: $FONT20;
+                        padding: 4px;
+
+                        &.editBtn {
+                          color: $OldMillBlue;
+                        }
+
+                        &.deleteBtn {
+                          color: $red;
+                        }
+
+                        &.ri-eye-fill {
+                          color: $gray-600;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

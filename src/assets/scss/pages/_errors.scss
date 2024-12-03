@@ -1,0 +1,161 @@
+//
+// _errors.scss
+//
+
+.error-basic-img {
+  max-width: 450px;
+}
+
+.Page-not-found-custome-page {
+  .auth-page-wrapper {
+    padding: 0;
+    .auth-one-bg-position{
+      display: none;
+    }
+    .auth-page-content {
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    footer{
+      background-color: white;
+    }
+  }
+ 
+}
+
+.Page-not-found-img {
+  padding-top: 48px;
+  // display: none;
+}
+
+.error404-img {
+  padding-top: 64px;
+  .error-text{
+    font-family: 'Poppins', sans-serif;
+    font-size: 88px;
+    font-weight: 500;
+    color: #495057 !important;
+    margin-bottom: 0;
+    img{
+      margin-bottom: 8px;
+    }
+  }
+  h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 20px;
+    padding-top: 10px;
+  }
+
+  .btn {
+    margin-top: 48px;
+
+  }
+}
+
+.logo-img {
+  .main {
+    img {
+      height: 90px;
+      width: 90px;
+    }
+
+    hr {
+      display: none;
+      margin: 0px;
+    }
+  }
+
+}
+
+.error-500 {
+  .title {
+    font-size: 250px;
+  }
+
+  .error-500-img {
+    position: absolute;
+    top: 57px;
+    left: 0;
+    right: 0;
+    margin: 0 auto;
+  }
+
+  @media (min-width: 768px) and (max-width: 991.98px) {
+    .title {
+      font-size: 150px;
+    }
+
+    .error-500-img {
+      width: 20% !important;
+      top: 43px;
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .title {
+      font-size: 68px;
+      margin-top: 35px;
+    }
+
+    .error-500-img {
+      position: relative;
+      top: 0px;
+    }
+  }
+}
+
+.Page-not-found-custome-page {
+  .fw-medium {
+    font-weight: 400 !important;
+    font-size: 80px;
+    color: #495057 !important;
+  }
+
+  h3 {
+    font-weight: 400;
+    color: #495057 !important;
+  }
+
+  p {
+    font-size: 14px;
+    line-height: 19px;
+    letter-spacing: -0.1px;
+    color: #878a99 !important;
+  }
+}
+
+@keyframes errorAnimation {
+  0% {
+    transform: translateX(0%);
+  }
+
+  15% {
+    transform: translateX(-25%) rotate(-5deg);
+  }
+
+  30% {
+    transform: translateX(20%) rotate(3deg);
+  }
+
+  45% {
+    transform: translateX(-15%) rotate(-3deg);
+  }
+
+  60% {
+    transform: translateX(10%) rotate(2deg);
+  }
+
+  75% {
+    transform: translateX(-5%) rotate(-1deg);
+  }
+
+  100% {
+    transform: translateX(0%);
+  }
+}
+
+.error-img {
+  animation: errorAnimation 20s infinite;
+}

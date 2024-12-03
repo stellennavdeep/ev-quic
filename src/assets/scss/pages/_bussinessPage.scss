@@ -1,0 +1,301 @@
+.businessPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .card {
+    .card-header {
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .table-content {
+      position: relative;
+
+      .bussinessTable {
+        table {
+          thead {
+            th {
+              width: 295px;
+              max-width: 295px;
+
+              &:nth-child(6) {
+                min-width: 115px;
+                width: 115px;
+              }
+            }
+          }
+
+          tbody {
+            tr {
+              td {
+                max-width: 295px;
+                width: 295px;
+
+                p {
+                  width: 90%;
+                }
+
+                color: $gray-900;
+                font-size: $FONT14;
+
+                &:nth-child(2) {
+                  color: var(--stellenevcolor);
+                }
+
+                &:nth-child(3) {
+                  .managerBox {
+                    .email {
+                      width: auto;
+                      word-break: break-all;
+                    }
+                  }
+
+                  p {
+                    margin-bottom: 2px;
+                  }
+                }
+
+                &:nth-child(4) {
+                  p {
+                    margin-bottom: 2px;
+                  }
+                }
+
+                &.disabled {
+                  opacity: 0.5;
+                  background: #fafafa;
+                }
+
+                ul {
+                  li {
+                    margin: 0;
+
+                    .resendBtn {
+                      background-color: var(--stellenevcolor);
+                      border-color: transparent;
+                      font-size: $FONT12;
+                      font-family: $font-family-primary;
+                      color: $white;
+                      padding: 4px 8px;
+                      min-height: auto;
+                      border-radius: 4px;
+                      width: 99px;
+                    }
+
+                    .form-check {
+                      margin: 0;
+
+                      &:focus {
+                        border-color: var(--stellenevcolor);
+                      }
+
+                      .form-check-input {
+                        &:checked {
+                          background-color: var(--stellenevcolor);
+                          border-color: var(--stellenevcolor);
+
+                          &:focus {
+                            background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27%23fff%27/%3e%3c/svg%3e") !important;
+                          }
+                        }
+                      }
+                    }
+
+                    .form-switch {
+                      .form-check-input {
+                        width: 28px;
+                        height: 16px;
+
+                        &:focus {
+                          border-color: $gray-400;
+                        }
+                      }
+
+                      &.disabled {
+                        cursor: no-drop;
+                      }
+
+                      &.form-check-left {
+                        .form-check-input {
+                          &:focus {
+                            background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27rgba%280, 0, 0, 0.25%29%27/%3e%3c/svg%3e");
+                          }
+                        }
+                      }
+                    }
+
+                    .edit-item-btn,
+                    .remove-item-btn {
+                      padding: 0;
+                      border: none;
+                      background-color: transparent;
+
+                      i {
+                        font-size: $FONT20;
+                        padding: 4px;
+
+                        &.editBtn {
+                          color: $OldMillBlue;
+                        }
+
+                        &.deleteBtn {
+                          color: $red;
+                        }
+
+                        &.ri-eye-fill {
+                          color: $gray-600;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      &.npdataFound {
+        .bussinessTable {
+          table {
+            tbody {
+              tr {
+                td {
+                  cursor: inherit;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    .card-body {
+      .newTable-Content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 700px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .businessPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .bussinessTable {
+              .customTable {
+                tbody {
+                  tr {
+                    td {
+                      width: 116px;
+                      max-width: 116px;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .businessPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .bussinessTable {
+              .customTable {
+                tbody {
+                  tr {
+                    td {
+                      width: 167px;
+                      max-width: 167px;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .businessPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .bussinessTable {
+              .customTable {
+                tbody {
+                  tr {
+                    td {
+                      width: 176px;
+                      max-width: 176px;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 588px) and (max-width: 988px) and (orientation: portrait) {
+  .businessPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              // flex-direction: row;
+              border-top: none;
+
+              .card-body {
+                padding-bottom: 0px !important;
+                padding-top: 0px !important;
+
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                padding: 0px 0px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+export const LOGS_LISTING = 'LOGS_LISTING'
+export const LOGS_LISTING_SUCCESS = 'LOGS_LISTING_SUCCESS'
+
+
+

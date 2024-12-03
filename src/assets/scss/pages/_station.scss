@@ -1,0 +1,302 @@
+.stationListingPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .mapButtons {
+    position: absolute;
+    z-index: 99;
+    bottom: 68px;
+    right: 0;
+
+    .btn {
+      width: 46px;
+      height: 46px;
+      border-radius: 50px;
+      background-color: $white;
+      box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      -webkit-box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      -moz-box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      -ms-box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      -o-box-shadow: 0px 23.5619px 47.1238px rgba(0, 0, 0, 0.3);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      i {
+        color: $solidblack;
+
+        &.ri-road-map-line {
+          color: var(--stellenevcolor);
+        }
+      }
+    }
+  }
+
+  .card {
+    .card-header {
+      .headerTxt {
+        font-size: $FONT16;
+        margin: 0;
+        color: $gray-700;
+        font-weight: 700;
+      }
+
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .card-body {
+      .mapContainer {
+        width: 100%;
+        height: 100%;
+
+        .infoBox {
+          width: 53px;
+          height: 64px;
+          margin-left: -26px;
+          margin-top: -63px;
+          overflow: initial;
+
+          >img {
+            display: none;
+          }
+
+          .customMarker {
+            position: relative;
+
+            .sPin {
+              position: absolute;
+              left: 0;
+              top: 0;
+              width: 100%;
+            }
+
+            .graph {
+              z-index: 9;
+              position: relative;
+              padding: 5px;
+
+              .CircularProgressbar {
+                width: 100% !important;
+                height: 100% !important;
+                position: relative !important;
+
+                .CircularProgressbar-text {
+                  dominant-baseline: middle;
+                  text-anchor: middle;
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .newTable-Content {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 700px;
+      }
+    }
+
+    .table-content {
+      position: relative;
+
+      .tableContainer {
+
+        .tableTaskBar {
+          border-top: none;
+
+          .card-body {
+            border-top: none;
+          }
+        }
+
+        .tableMain {
+          .customTable {
+            thead {
+              tr {
+                th {
+                  .sortByIcon {
+                    margin-left: 4px;
+                    font-size: $FONT12;
+                    opacity: 0.7;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      .viewLocationTable {
+        table {
+          thead {
+            th {
+              min-width: 60px;
+              width: 12.5%;
+              position: relative;
+            }
+          }
+
+          tbody {
+            tr {
+              td {
+                color: $OldMillBlue;
+                font-size: $FONT14;
+                font-weight: 400;
+                margin-bottom: 2px;
+                padding: 12px 9.6px;
+                width: 177.5px;
+                max-width: 177.5px;
+
+                &:nth-child(1) {
+                  color: var(--stellenevcolor);
+                }
+
+                &:nth-child(2) {
+                  .text {
+                    font-weight: 600;
+
+                    &.blueTxt {
+                      color: $LvivianRain;
+                    }
+                  }
+                }
+
+                span {
+                  padding: 6.5px 16px;
+                  font-size: 10px;
+                  font-family: $font-family-primary;
+                  border-radius: 4px;
+
+                  &.green {
+                    background: rgba(10, 179, 156, 0.0980392);
+                    color: $greenLiten;
+                  }
+
+                  &.red {
+                    background: rgba(240, 101, 72, 0.1);
+                    color: $red;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .stationListingPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              flex-direction: column;
+              border-top: none;
+
+              .card-body {
+                padding-bottom: 0px !important;
+                padding-top: 0px !important;
+
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                justify-content: space-between;
+                padding: 0px 0px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .stationListingPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              .card-body {
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                padding: 0px 0px;
+
+                .dropdownMain {
+                  .customDropdown {
+                    width: 153px;
+                    margin-right: 0px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (min-width: 1025px) and (max-width: 1280px) {
+  .stationListingPage {
+    .card {
+      .card-body {
+        .table-content {
+          .tableContainer {
+            .tableTaskBar {
+              .card-body {
+                .search-box {
+                  max-width: 500px;
+                  width: 100%;
+
+                  .search {
+                    padding-right: 25px;
+                  }
+                }
+              }
+
+              .rightOptions {
+                padding: 0px 0px;
+
+                .dropdownMain {
+                  .customDropdown {
+                    width: 153px;
+                    margin-right: 0px;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

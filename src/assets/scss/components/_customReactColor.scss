@@ -1,0 +1,24 @@
+.mainColorBox {
+  width: 100%;
+  border: 1px solid $dropdownBorder;
+  .innerBox {
+    width: 100%;
+  }
+}
+.menuColorPicker {
+  .github-picker {
+    margin-right: 16px;
+    width: auto !important;
+    box-shadow: 0px 24px 48px rgba(0, 0, 0, 0.05) !important;
+    padding: 8px 14px 0px 14px !important;
+    span {
+      > div {
+        width: 30px !important;
+        height: 30px !important;
+        border-radius: 50px !important;
+        margin-right: 8px;
+        margin-bottom: 8px;
+      }
+    }
+  }
+}

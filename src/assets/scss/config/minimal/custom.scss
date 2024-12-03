@@ -1,0 +1,411 @@
+/*
+Template Name: Velzon - Admin & Dashboard Template
+Author: Themesbrand
+Website: https://themesbrand.com/
+Contact: support@themesbrand.com
+File: Custom Css File
+*/
+.css-b62m3t-container {
+  .css-1s2u09g-control {
+    background-color: var(--#{$prefix}gray-200);
+    border-color: var(--#{$prefix}border-color);
+
+    &:hover {
+      border-color: var(--#{$prefix}border-color);
+    }
+  }
+
+  .css-1pahdxg-control {
+    background-color: var(--#{$prefix}gray-200);
+    border-color: var(--#{$prefix}border-color);
+    box-shadow: none;
+
+    &:hover {
+      border-color: var(--#{$prefix}border-color) !important;
+    }
+  }
+
+  .css-26l3qy-menu {
+    background-color: $dropdown-bg;
+
+    .css-1n7v3ny-option {
+      cursor: pointer;
+      background-color: $dropdown-link-hover-bg;
+
+      &:active {
+        background-color: $dropdown-link-hover-bg;
+      }
+    }
+  }
+
+  .css-1rhbuit-multiValue {
+    background-color: var(--#{$variable-prefix}light);
+  }
+
+  .css-12jo7m5 {
+    color: $heading-color;
+  }
+
+  .css-6j8wv5-Input,
+  .css-qc6sy-singleValue {
+    color: $heading-color;
+  }
+}
+
+.marketplace-swiper .swiper-button-next,
+.marketplace-swiper .swiper-button-prev {
+  top: 24px;
+}
+
+.marquee {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  height: 22px;
+  line-height: 2;
+}
+
+.marquee div {
+  display: block;
+  width: 200%;
+  height: 30px;
+  position: absolute;
+  overflow: hidden;
+  animation: marquee 35s linear infinite;
+}
+
+.marquee span {
+  float: left;
+  width: 50%;
+}
+
+@keyframes marquee {
+  0% {
+    left: 0;
+  }
+
+  100% {
+    left: -100%;
+  }
+}
+
+.btn {
+  font-weight: normal !important;
+}
+
+body {
+  overflow-y: auto;
+  scrollbar-width: 0;
+
+  &::-webkit-scrollbar {
+    scrollbar-width: 0;
+    width: 0px;
+    height: 0px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    scrollbar-width: 0;
+    border-radius: 4px;
+  }
+}
+
+.requierdLabel {
+  &:after {
+    content: "*";
+    position: relative;
+    font-size: 12px;
+    color: $red;
+    top: -2px;
+  }
+}
+
+.form-control {
+  &.passwordError {
+    &.is-invalid {
+      background-image: none;
+    }
+  }
+}
+
+// .form-switch {
+//   .form-check-input {
+//     &:checked {
+//       background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27%23fff%27/%3e%3c/svg%3e");
+//     }
+//   }
+// }
+.opactityDisabled {
+  opacity: 0.6;
+  cursor: no-drop !important;
+}
+
+.form-switch {
+  .form-check-input {
+    &:checked {
+      &:focus {
+        background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27%23fff%27/%3e%3c/svg%3e") !important;
+      }
+    }
+
+    &:focus {
+      border-color: $gray-400;
+      background-image: url("data:image/svg+xml,%3csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%27-4 -4 8 8%27%3e%3ccircle r=%273%27 fill=%27rgba%280, 0, 0, 0.25%29%27/%3e%3c/svg%3e");
+    }
+  }
+}
+
+.form-control {
+  color: $OldMillBlue;
+
+  &:focus {
+    border-color: $gray-400;
+  }
+}
+
+.form-check-input {
+  &.setSuccess {
+    &:checked {
+      background-color: var(--stellenevcolor);
+      border-color: var(--stellenevcolor);
+    }
+  }
+}
+
+.btn {
+  &.disabled {
+    cursor: no-drop;
+  }
+}
+
+.textOverflow {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.disablePointer {
+  .tableContainer {
+    .tableMain {
+      height: auto !important;
+
+      .customTable {
+        thead {
+          tr {
+            th {
+              pointer-events: none;
+              cursor: inherit;
+            }
+          }
+        }
+
+        tbody {
+          tr {
+
+            // height: 250px !important;
+            .contentNoData {
+              img {
+                width: 100px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+#textOverflow {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wordBreak {
+  word-wrap: break-word;
+  white-space: normal;
+}
+
+.wordBreakAll {
+  word-break: break-all;
+}
+
+/* Firefox */
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+//react-multiselect
+.multiSelectContainer {
+  &.customSingleSelect {
+    .searchWrapper {
+      border: 1px solid $gray-400;
+      border-radius: 8px;
+
+      .chip {
+        margin: 0;
+        font-family: $font-family-primary;
+        font-size: $FONT13;
+        font-weight: 600;
+        color: $OldMillBlue;
+      }
+
+      .searchBox {
+        width: 100%;
+      }
+    }
+
+    .optionListContainer {
+      max-width: 205px;
+
+      .optionContainer {
+        .option {
+          padding: 8px 14px;
+
+          &:hover {
+            background-color: var(--stellenevcolor);
+            color: $white;
+          }
+
+          color: $OldMillBlue;
+          font-size: $FONT13;
+          font-weight: 600;
+        }
+      }
+    }
+  }
+}
+
+.btn {
+  &.disabled {
+    cursor: no-drop !important;
+    background: rgba(135, 138, 153, 0.18) !important;
+    color: $OldMillBlue !important;
+    border: none !important;
+  }
+
+  &.addButtonWithLoader {
+    border-radius: 4px;
+    font-size: $FONT14;
+    font-family: $font-family-primary;
+    font-weight: 400;
+    // width: auto;
+    width: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: row-reverse;
+    // min-width: 136px;
+  }
+
+  &.add_FormBtn {
+    width: auto;
+    min-width: 61px !important;
+  }
+}
+
+.text-success {
+  color: var(--stellenevcolor) !important;
+}
+
+.data-canter {
+  width: 100% !important;
+  min-width: 42px;
+  text-align: center;
+  padding: 0.5rem 0.5rem;
+
+  ::-webkit-input-placeholder {
+    text-align: center;
+  }
+
+  :-moz-placeholder {
+    text-align: center;
+  }
+}
+
+.text-muted {
+  color: $gray-600 !important;
+}
+
+.read_Only {
+  background-color: $CrystalBell;
+  border: 1px solid $SatinWhite;
+  color: rgba(33, 37, 41, 0.3);
+
+  &:focus {
+    background-color: $CrystalBell;
+    border: 1px solid $SatinWhite;
+    color: rgba(33, 37, 41, 0.3);
+  }
+}
+
+.read_OnlyDropdown {
+  cursor: not-allowed;
+
+  button {
+    background: $CrystalBell !important;
+    border: 1px solid $SatinWhite !important;
+    color: rgba(33, 37, 41, 0.3) !important;
+  }
+}
+
+.disablePointer {
+  .tableContainer {
+    .tableMain {
+      .customTable {
+        tbody {
+          tr {
+            cursor: default;
+
+            td {
+              cursor: default;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1280px) {
+  .disablePointer {
+    .tableContainer {
+      .tableMain {
+        .customTable {
+          tbody {
+            tr {
+              height: 220px !important;
+
+              .contentNoData {
+                img {
+                  width: 100px !important;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 992px) {
+  .disablePointer {
+    .tableContainer {
+      .tableMain {
+        .customTable {
+          tbody {
+            tr {
+              height: 200px !important;
+
+              .contentNoData {
+                img {
+                  width: 80px !important;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

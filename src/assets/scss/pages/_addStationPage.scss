@@ -1,0 +1,316 @@
+.addStationPage {
+  width: 100%;
+  display: block;
+  position: relative;
+  padding: 24px 0;
+
+  .readEmail {
+    background-color: $CrystalBell;
+    border: 1px solid $SatinWhite;
+    color: rgba(33, 37, 41, 0.3);
+  }
+
+  .btn {
+    border-radius: 8px;
+  }
+
+  .custombtn {
+    border-radius: 8px !important;
+  }
+
+  .previestab {
+    background: rgba(135, 138, 153, 0.18);
+    color: $OldMillBlue;
+    border: none;
+
+    &:hover {
+      background: rgba(135, 138, 153, 0.18);
+      color: $OldMillBlue;
+    }
+  }
+
+  .cancelBtn {
+    background-color: $OldMillBlue;
+    color: $white;
+  }
+
+  .headerTxt {
+    font-family: $font-family-primary;
+    font-size: $FONT16;
+    color: $gray-700;
+    font-weight: 700;
+  }
+
+  .row {
+    .card {
+      .card-body {
+        .step-arrow-nav {
+          .nav {
+            border-radius: 4px;
+
+            .nav-item {
+              .nav-link {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: $black;
+                height: 58px;
+                cursor: pointer;
+
+                &.active {
+                  color: $white !important;
+                  background: var(--stellenevcolor);
+                  cursor: pointer;
+
+                  >div {
+                    span {
+                      background: rgba(255, 255, 255, 0.5);
+                    }
+
+                    i {
+                      color: $white;
+                    }
+                  }
+                }
+
+                &.done {
+                  background-color: none !important;
+                  color: $black;
+                  cursor: pointer;
+                }
+
+                >div {
+                  width: 32px;
+                  height: 32px;
+                  position: relative;
+                  display: inline-block;
+                  border-radius: 50px;
+                  margin-right: 14px;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+
+                  // background: rgba(102, 169, 48, 0.2);
+                  i {
+                    color: var(--stellenevcolor);
+                    line-height: 0;
+                    font-size: $FONT14;
+                    position: relative;
+                    z-index: 2;
+                  }
+
+                  span {
+                    z-index: 1;
+                    width: 32px;
+                    height: 32px;
+                    position: absolute;
+                    border-radius: 50px;
+                    background-color: var(--stellenevcolor);
+                    opacity: 0.2;
+                  }
+                }
+              }
+            }
+
+            .navOne {
+              border-radius: 4px 0px 0px 4px;
+
+              .nav-link {
+                border-radius: 4px 0px 0px 4px;
+              }
+            }
+
+            .navTwo {
+              border-radius: 0px 4px 4px 0px;
+
+              .nav-link {
+                border-radius: 0px 4px 4px 0px;
+              }
+            }
+          }
+        }
+
+        .tabBar {
+          max-width: 800px;
+          margin: 0 auto;
+        }
+
+        .tab-content {
+          .tab-pane {
+            .headerTitle {
+              padding: 16px 0 16px 0;
+              margin-bottom: 16px;
+              border-bottom: 1px solid $borderBottom;
+              font-size: $FONT16;
+              color: $gray-700;
+            }
+
+            .css-b62m3t-container {
+              .css-1s2u09g-control {
+                border-radius: 8px;
+                background-color: $white;
+                border-color: $dropdownBorder;
+
+                .css-1okebmr-indicatorSeparator {
+                  display: none;
+                }
+              }
+
+              .css-1pahdxg-control {
+                border-radius: 8px;
+                background-color: $white;
+                border-color: $dropdownBorder;
+
+                .css-1okebmr-indicatorSeparator {
+                  display: none;
+                }
+              }
+
+              .css-26l3qy-menu {
+                width: 50%;
+                background-color: $white !important;
+                border-color: $white !important;
+
+                .css-4ljt47-MenuList {
+                  padding: 0;
+
+                  .css-yt9ioa-option {
+                    padding: 8px 14px;
+                    font-weight: 600;
+                    font-size: $FONT14;
+                    color: $OldMillBlue;
+                  }
+
+                  .css-1n7v3ny-option {
+                    padding: 8px 14px;
+                    font-weight: 600;
+                    color: $OldMillBlue;
+                    font-size: $FONT14;
+                  }
+                }
+              }
+            }
+
+            .bottomBtn {
+              width: 70px;
+              height: 40px;
+              padding: 0;
+              color: $white;
+              border-radius: 8px;
+
+              &.successBtn {
+                background: var(--stellenevcolor);
+              }
+
+              &.cancelBtn {
+                background: $OldMillBlue;
+              }
+            }
+
+            .row {
+              .rowOne {
+                .customDropdown {
+                  .dropdown {
+                    .dropdown-toggle {}
+
+                    .dropdown-menu {
+                      .dropdownData {
+                        .dropdown-item {
+                          display: flex;
+                          flex-direction: column;
+
+                          span {
+                            color: $OldMillBlue;
+                            font-size: $FONT13;
+                            font-weight: 400;
+
+                            &:first-child {
+                              font-size: $FONT13;
+                              font-weight: 600;
+                              word-break: break-all;
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+
+              .customDropdown {
+                .dropdown {
+                  .dropdown-toggle {
+                    height: 40px;
+                    border-radius: 8px;
+                  }
+                }
+              }
+
+              input {
+                border-radius: 8px;
+              }
+            }
+
+            .tableContainer {
+              max-width: 800px;
+              margin: 0 auto;
+
+              table {
+                min-width: 100%;
+
+                thead {
+                  tr {
+                    th {
+                      font-size: $FONT14;
+                      font-family: $font-family-primary;
+                      font-weight: 400;
+                      color: $gray-900;
+                      text-align: center;
+
+                      &:first-child {
+                        text-align: left;
+                      }
+                    }
+                  }
+                }
+
+                tbody {
+                  border: none;
+
+                  tr {
+                    td {
+                      padding: 0px 8px 8px 8px;
+
+                      input {
+                        border-radius: 0.25rem;
+                      }
+
+                      label {
+                        padding-left: 8px;
+                      }
+
+                      &:last-child {
+                        display: flex;
+                        justify-content: center;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            .aContainer {
+              margin-bottom: 12px;
+
+              &:first-child {
+                .headerTitle {
+                  padding: 0px 0 16px 0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

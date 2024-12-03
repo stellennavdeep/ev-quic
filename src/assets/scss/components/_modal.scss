@@ -1,0 +1,1295 @@
+//
+// _modal.scss
+//
+
+.modal-title {
+  font-weight: $font-weight-semibold;
+}
+
+.modal-dialog:not(.modal-dialog-scrollable) {
+  .modal-header {
+    padding-bottom: 0;
+
+    .btn-close {
+      margin-top: -$modal-header-padding;
+    }
+  }
+
+  .modal-footer {
+    padding-top: 0;
+  }
+}
+
+.modal {
+  .disableModal {
+    .modal-content {
+      .modal-body {
+        padding: 26px !important;
+
+        button {
+          border-radius: 8px;
+          height: 40px;
+
+          &:first-child {
+            margin-right: 26px;
+            background: rgba(135, 138, 153, 0.18);
+            color: #6d7080;
+            border: none;
+          }
+        }
+
+        .outline {
+          width: 80px;
+          height: 42px;
+          border-radius: 25px;
+          border-color: #121331;
+          border: 3px solid;
+          margin: 28px auto;
+          position: relative;
+          padding: 3px;
+          display: flex;
+          align-items: center;
+          justify-content: flex-start;
+
+          .inner {
+            width: 32px;
+            height: 32px;
+            border-radius: 50px;
+            border: 3px solid #f06548;
+          }
+        }
+      }
+    }
+  }
+
+  .deleteModal {
+    .modal-content {
+      .modal-body {
+        padding: 26px !important;
+
+        button {
+          border-radius: 8px;
+          height: 40px;
+
+          &:first-child {
+            margin-right: 26px;
+            background: rgba(135, 138, 153, 0.18);
+            color: #6d7080;
+            border: none;
+          }
+        }
+      }
+    }
+  }
+
+  .assignModal {
+    width: 96%;
+    max-width: 520px;
+
+    .modal-content {
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+          }
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+
+      .modal-body {
+        .assignMain {
+          .subMian {
+            &.subMainEdit {
+              .multiSelectContainer {
+                &.customSelect {
+                  .searchWrapper {
+                    border: 1px solid $gray-400;
+                    border-radius: 8px;
+
+                    .chip {
+                      border-radius: 7px;
+                      border: 1px solid $OldMillBlue;
+                      background: $white;
+                      color: $solidblack;
+                      position: relative;
+
+                      img {
+                        background-color: $OldMillBlue;
+                        padding: 3px;
+                        border-radius: 4px;
+                        margin-left: 10px;
+                      }
+                    }
+                  }
+
+                  .optionListContainer {
+                    .optionContainer {
+                      .option {
+                        padding: 8px 14px;
+
+                        &:hover {
+                          background-color: var(--stellenevcolor);
+                          color: $white;
+                        }
+
+                        color: $OldMillBlue;
+                        font-size: $FONT13;
+                        font-weight: 600;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+
+            .multiSelectContainer {
+              &.customSingleSelect {
+                .searchWrapper {
+                  border: 1px solid $gray-400;
+                  border-radius: 8px;
+
+                  .chip {
+                    margin: 0;
+                    font-family: $font-family-primary;
+                    font-size: $FONT13;
+                    font-weight: 600;
+                    color: $OldMillBlue;
+                  }
+                }
+
+                .optionListContainer {
+                  max-width: 205px;
+
+                  .optionContainer {
+                    .option {
+                      padding: 8px 14px;
+
+                      &:hover {
+                        background-color: var(--stellenevcolor);
+                        color: $white;
+                      }
+
+                      color: $OldMillBlue;
+                      font-size: $FONT13;
+                      font-weight: 600;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .bottom {
+            width: 100%;
+
+            Button {
+              padding: 8px 14px;
+              width: auto;
+              border-radius: 8px;
+              background-color: var(--stellenevcolor);
+              border-color: transparent;
+
+              &:first-child {
+                margin-right: 8px;
+              }
+
+              &:last-child {
+                background: rgba(135, 138, 153, 0.18);
+                color: #6d7080;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .viewModal {
+    width: 96%;
+    max-width: 742px;
+
+    .modal-content {
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+          }
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+
+      .modal-body {
+        .assignMain {
+          .subMian {
+            .tableContainer {
+              .tableMain {
+                table {
+                  thead {
+                    tr {
+                      th {
+                      }
+                    }
+                  }
+
+                  tbody {
+                    tr {
+                      td {
+                        width: 50%;
+                        max-width: 192px;
+
+                        p {
+                          text-decoration: underline;
+                          color: var(--stellenevcolor);
+                          width: 90%;
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .viewRfidModal {
+    width: 96%;
+    max-width: 1100px;
+
+    .modal-content {
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+          }
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+
+      .modal-body {
+        .header_h {
+          padding: 15px;
+          color: $OldMillBlue;
+          margin: 0;
+          font-size: $FONT14;
+          font-family: $font-family-primary;
+          background-color: #f3f6f9;
+        }
+
+        .main {
+          // overflow-x: auto;
+          display: flex;
+          flex-direction: row;
+          flex-wrap: wrap;
+          width: 100%;
+          position: relative;
+          &::before{
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 100%;
+            height: 1px;
+            background-color: #ced4da;
+
+          }
+          .rRow {
+            width: 100%;
+            padding: 0 15px;
+            display: flex;
+            flex-wrap: wrap;
+            // min-width: 800px;
+            border-bottom: 1px solid #ced4da;
+            width: 16.66%;
+
+            .rCell {
+              padding: 15px 0;
+              text-align: left;
+
+              p {
+                margin: 0;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .rfidAssifnednumberModal {
+    width: 96%;
+    max-width: 742px;
+
+    .modal-content {
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+          }
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+
+      .modal-body {
+        .assignMain {
+          .subMian {
+            .unAssigneeTable {
+              table {
+                thead {
+                  th {
+                    p {
+                      color: $gray-900;
+                    }
+
+                    input {
+                      margin-right: 14px;
+                    }
+                  }
+                }
+
+                tbody {
+                  tr {
+                    td {
+                      color: $gray-900;
+                      font-size: $FONT14;
+                      width: 33.3%;
+                      max-width: 192px;
+
+                      input {
+                        margin-right: 14px;
+                      }
+
+                      p {
+                        width: 90%;
+                      }
+
+                      .viewBtn {
+                        color: var(--stellenevcolor);
+                        text-decoration: underline;
+                      }
+
+                      .statusTxt {
+                        color: $gray-400;
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .bottom {
+            width: 100%;
+
+            Button {
+              padding: 8px 14px;
+              width: auto;
+              border-radius: 8px;
+              background-color: var(--stellenevcolor);
+              border-color: transparent;
+
+              &:first-child {
+                margin-right: 8px;
+              }
+
+              &:last-child {
+                background: rgba(135, 138, 153, 0.18);
+                color: #6d7080;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .addTypeModal {
+    width: 500px;
+
+    .modal-content {
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+            color: $gray-700;
+          }
+        }
+
+        p {
+          margin: 0;
+          font-size: $FONT16;
+          color: $gray-700;
+          font-weight: 700;
+        }
+      }
+
+      .modal-body {
+        .main {
+          .subMian {
+            position: relative;
+
+            .textArea {
+              resize: none;
+              height: 97px;
+            }
+
+            .customDropdown {
+              .dropdown {
+                button {
+                  &.btn-primary {
+                    color: $gray-600;
+                  }
+                }
+              }
+            }
+
+            .count {
+              width: 100%;
+              margin: 0;
+              margin-top: 8px;
+              font-size: $FONT12;
+              font-family: $font-family-primary;
+              font-weight: 400;
+              text-align: right;
+              color: $gray-600 !important;
+            }
+
+            .form-label {
+              font-size: $FONT14;
+              font-weight: 400;
+              font-family: $font-family-primary;
+              color: $gray-900;
+            }
+          }
+
+          .bottom {
+            width: 100%;
+
+            Button {
+              width: 77px;
+              padding: 8px 14px;
+              border-radius: 4px;
+              background-color: var(--stellenevcolor);
+              border-color: transparent;
+
+              &:first-child {
+                margin-right: 8px;
+                background: $OldMillBlue;
+                color: $white;
+              }
+
+              &:last-child {
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .updateVersionModal {
+    width: 500px;
+
+    .modal-content {
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+            color: $gray-700;
+          }
+        }
+
+        p {
+          margin: 0;
+          font-size: $FONT16;
+          color: $gray-700;
+          font-weight: 700;
+        }
+      }
+
+      .modal-body {
+        .main {
+          .subMian {
+            position: relative;
+
+            .textArea {
+              resize: none;
+              height: 97px;
+            }
+          }
+
+          .bottom {
+            width: 100%;
+
+            Button {
+              width: 77px;
+              padding: 8px 14px;
+              border-radius: 4px;
+              background-color: var(--stellenevcolor);
+              border-color: transparent;
+
+              &:first-child {
+                margin-right: 8px;
+              }
+
+              &:last-child {
+                background: $OldMillBlue;
+                color: $white;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .filterModal {
+    width: 96%;
+    max-width: 982px;
+
+    &.LMfilterModal {
+      max-width: 467px;
+    }
+
+    .modal-content {
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+          }
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+
+      .modal-body {
+        .assignMain {
+          .customDropdown {
+            .dropdown {
+              .dropdown-toggle {
+                height: 40px;
+                border-radius: 8px;
+              }
+            }
+          }
+
+          .subMian {
+            .css-b62m3t-container {
+              .css-1s2u09g-control {
+                border-radius: 4px;
+                background-color: $white;
+                border-color: $dropdownBorder;
+
+                .css-1okebmr-indicatorSeparator {
+                  display: none;
+                }
+              }
+
+              .css-1pahdxg-control {
+                border-radius: 8px;
+                background-color: $white;
+                border-color: $dropdownBorder;
+
+                .css-1okebmr-indicatorSeparator {
+                  display: none;
+                }
+              }
+
+              .css-26l3qy-menu {
+                width: 50%;
+                overflow-y: a;
+                background-color: $white !important;
+                border-color: $white !important;
+
+                .css-4ljt47-MenuList {
+                  height: 170px;
+                  padding: 0;
+
+                  .css-yt9ioa-option {
+                    padding: 8px 14px;
+                    font-weight: 600;
+                    font-size: $FONT14;
+                    color: $OldMillBlue;
+                  }
+
+                  .css-1n7v3ny-option {
+                    padding: 8px 14px;
+                    font-weight: 600;
+                    color: $OldMillBlue;
+                    font-size: $FONT14;
+                  }
+                }
+              }
+
+              .css-g1d714-ValueContainer,
+              .ValueContainer {
+                .css-1rhbuit-multiValue,
+                .multiValue {
+                  border-radius: 6px;
+                  background-color: var(--stellenevcolor);
+                  color: $white;
+
+                  > div {
+                    color: $white;
+                  }
+
+                  .css-xb97g8 {
+                    opacity: 0.5;
+
+                    &::before {
+                      opacity: 0.7;
+                      position: relative;
+                      content: " ";
+                      height: 10px;
+                      width: 1px;
+                      background-color: $white;
+                      z-index: 9;
+                    }
+
+                    // border-left: 1px solid $white;
+                    margin: 5px 0px 5px 5px;
+
+                    &:hover {
+                      background-color: transparent;
+                    }
+                  }
+                }
+              }
+            }
+
+            &.subMainEdit {
+              .css-b62m3t-container {
+                .css-1s2u09g-control {
+                  border-radius: 4px;
+                  background-color: $white;
+                  border-color: $dropdownBorder;
+
+                  .css-1okebmr-indicatorSeparator {
+                    display: none;
+                  }
+
+                  .css-1hb7zxy-IndicatorsContainer {
+                    display: none;
+                  }
+                }
+
+                .css-g1d714-ValueContainer,
+                .ValueContainer {
+                  .css-1rhbuit-multiValue,
+                  .multiValue {
+                    border-radius: 6px;
+                    background-color: var(--stellenevcolor);
+                    color: $white;
+
+                    > div {
+                      color: $white;
+                    }
+
+                    .css-xb97g8 {
+                      opacity: 0.5;
+
+                      &::before {
+                        opacity: 0.7;
+                        position: relative;
+                        content: " ";
+                        height: 10px;
+                        width: 1px;
+                        background-color: $white;
+                        z-index: 9;
+                      }
+
+                      // border-left: 1px solid $white;
+                      margin: 5px 0px 5px 5px;
+
+                      &:hover {
+                        background-color: transparent;
+                      }
+                    }
+                  }
+                }
+
+                .mb-0__control--menu-is-open {
+                  .css-1hb7zxy-IndicatorsContainer {
+                    display: none;
+                  }
+                }
+
+                .css-1hb7zxy-IndicatorsContainer {
+                  display: none;
+                }
+              }
+            }
+          }
+
+          .bottom {
+            width: 100%;
+
+            Button {
+              padding: 8px 14px;
+              width: auto;
+              border-radius: 8px;
+              background-color: var(--stellenevcolor);
+              border-color: transparent;
+
+              &:first-child {
+                margin-right: 8px;
+                background: rgba(135, 138, 153, 0.18);
+                color: $OldMillBlue;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .importRfidNumberModel {
+    width: 500px;
+
+    .modal-content {
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+          }
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+
+      .modal-body {
+        .assignMain {
+          .subMian {
+            > div {
+              .form-label {
+                &:last-child {
+                  color: $gray-600;
+                }
+
+                a {
+                  color: var(--stellenevcolor);
+                }
+              }
+            }
+          }
+
+          .bottom {
+            width: 100%;
+
+            Button {
+              padding: 8px 14px;
+              width: auto;
+              border-radius: 8px;
+              background-color: var(--stellenevcolor);
+              border-color: transparent;
+
+              &:first-child {
+                margin-right: 8px;
+              }
+
+              &:last-child {
+                background: rgba(135, 138, 153, 0.18);
+                color: $OldMillBlue;
+                opacity: 0.61;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .qrModel {
+    width: 300px;
+
+    .modal-header {
+      padding: 16px 16px 0 16px;
+
+      .modal-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+
+        i {
+          margin: 0;
+          font-size: $FONT22;
+        }
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .modal-body {
+      padding: 0px !important;
+
+      .qrMain {
+        width: 270px;
+        margin: 0 auto;
+
+        .bottom {
+          width: 100%;
+
+          .btn {
+            padding: 8px 14px;
+            width: auto;
+            border-radius: 8px;
+            border: none;
+            background-color: var(--stellenevcolor);
+          }
+        }
+      }
+    }
+  }
+
+  .tariffModal {
+    width: 96%;
+    max-width: 1050px;
+
+    .modal-header {
+      padding: 16px 16px 0 16px;
+
+      .modal-title {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+
+        i {
+          margin: 0;
+          font-size: $FONT22;
+        }
+      }
+
+      p {
+        margin: 0;
+      }
+    }
+
+    .modal-body {
+      // padding: 0px !important;
+      .main {
+        .table-content {
+          .tableContainer {
+            .tariffTable {
+              table {
+                tbody {
+                  tr {
+                    td {
+                      color: var(--stellenevcolor);
+                      text-decoration: underline;
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .opsDelete {
+    .modal-content {
+      .modal-body {
+        .main {
+          position: relative;
+          width: 100%;
+
+          .iMain {
+            width: 100%;
+            margin: 0 auto;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 24px;
+
+            img {
+              height: 100%;
+              width: 100%;
+            }
+          }
+
+          .cContainer {
+            max-width: 409px;
+            width: 100%;
+            margin: 0 auto;
+
+            h1 {
+              color: $gray-700;
+              font-size: $FONT24;
+              font-weight: 500;
+              font-family: $font-family-primary;
+              text-align: center;
+              padding: 0 50px;
+              margin-bottom: 8px;
+            }
+
+            p {
+              color: $gray-600;
+              font-size: $FONT14;
+              font-family: $font-family-primary;
+              font-weight: 400;
+              margin: 0;
+            }
+
+            ul {
+              li {
+                color: $gray-600;
+                font-size: $FONT14;
+                font-family: $font-family-primary;
+                font-weight: 400;
+                margin: 0;
+              }
+            }
+
+            .bottom {
+              width: 100%;
+
+              Button {
+                padding: 8px 14px;
+                width: auto;
+                border-radius: 8px;
+                background-color: var(--stellenevcolor);
+                border: none;
+                width: 100px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .statusModal {
+    max-width: 520px;
+    width: 100%;
+
+    .modal-content {
+      width: 100%;
+      background-color: #f9fbfc;
+
+      .modal-header {
+        padding: 16px 16px 0 16px;
+
+        .modal-title {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+
+          i {
+            margin: 0;
+            font-size: $FONT22;
+          }
+        }
+
+        p {
+          margin: 0;
+        }
+      }
+
+      .modal-body {
+        .main {
+          width: 100%;
+
+          .dayRow {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            margin-bottom: 24px;
+
+            .dayBox {
+              width: 14.24%;
+              height: 70px;
+              background-color: $white;
+              display: flex;
+              align-items: center;
+              justify-content: space-between;
+              flex-direction: column;
+              border-radius: 4px;
+              padding: 8px;
+
+              p {
+                margin: 0;
+                font-size: $FONT12;
+                color: $OldMillBlue;
+                font-family: $font-family-primary;
+                text-transform: uppercase;
+              }
+
+              &.active {
+                background-color: var(--stellenevcolor);
+
+                p {
+                  color: $white;
+                }
+              }
+            }
+          }
+
+          .durationTime {
+            display: flex;
+            align-items: flex-start;
+            justify-content: flex-start;
+            flex-wrap: wrap;
+            width: 100%;
+
+            .timeBox {
+              width: 23%;
+              margin-right: 2%;
+              height: 48px;
+              background-color: $white;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              border-radius: 8px;
+              padding: 14px 16px;
+              margin-bottom: 8px;
+
+              p {
+                margin: 0;
+                font-size: $FONT12;
+                color: var(--stellenevcolor);
+                font-family: $font-family-primary;
+                text-transform: uppercase;
+              }
+
+              &.booked {
+                background-color: #eeeeee;
+                opacity: 0.5;
+
+                p {
+                  color: $OldMillBlue;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  &.fadeInRight {
+    .modal-dialog {
+      opacity: 0;
+      transform: translateX(20%);
+      transition: all 0.3s ease-in-out;
+    }
+
+    &.show {
+      .modal-dialog {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+  }
+
+  &.fadeInLeft {
+    .modal-dialog {
+      animation: fadeInLeft 0.3s ease-in-out;
+      transform: translate(-50%, 0);
+    }
+
+    &.show {
+      .modal-dialog {
+        transform: none;
+      }
+    }
+  }
+
+  &.fadeInUp {
+    .modal-dialog {
+      animation: fadeInUp 0.3s ease-in-out;
+      transform: translate(0, 30%);
+    }
+
+    &.show {
+      .modal-dialog {
+        transform: none;
+      }
+    }
+  }
+
+  &.flip {
+    perspective: 1300px;
+
+    .modal-dialog {
+      opacity: 0;
+      transform: rotateY(-70deg);
+      transition: all 0.3s;
+    }
+
+    &.show {
+      .modal-dialog {
+        opacity: 1;
+        transform: rotateY(0deg);
+      }
+    }
+  }
+
+  &.zoomIn {
+    .modal-dialog {
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 0.3s ease;
+    }
+
+    &.show {
+      .modal-dialog {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+}
+
+.modal-dialog-right {
+  margin-right: $modal-dialog-margin-y-sm-up;
+}
+
+// modal-dialog-bottom
+.modal-dialog-bottom {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100% - #{$modal-dialog-margin-y-sm-up});
+
+  @media (min-width: 576px) {
+    min-height: calc(100% - #{$modal-dialog-margin-y-sm-up * 2});
+  }
+}
+
+.modal-dialog-bottom-right {
+  display: flex;
+  align-items: flex-end;
+  min-height: calc(100% - #{$modal-dialog-margin-y-sm-up});
+  margin-right: $modal-dialog-margin-y-sm-up;
+
+  @media (min-width: 576px) {
+    min-height: calc(100% - #{$modal-dialog-margin-y-sm-up * 2});
+  }
+}
+
+@keyframes fadeInLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-30%, 0, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 30%, 0);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateZ(0);
+  }
+}
+
+@keyframes zoomIn {
+  0% {
+    opacity: 0;
+    transform: scale3d(0.3, 0.3, 0.3);
+  }
+
+  50% {
+    opacity: 1;
+  }
+}
+
+.login-modal {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' version='1.1' xmlns:xlink='http://www.w3.org/1999/xlink' xmlns:svgjs='http://svgjs.com/svgjs' width='1440' height='560' preserveAspectRatio='none' viewBox='0 0 1440 560'%3e%3cg mask='url(%26quot%3b%23SvgjsMask1016%26quot%3b)' fill='none'%3e%3crect width='1440' height='560' x='0' y='0' fill='rgba(64%2c 81%2c 137%2c 1)'%3e%3c/rect%3e%3cpath d='M0%2c650.704C122.328%2c648.746%2c159.175%2c473.043%2c255.674%2c397.837C339.724%2c332.333%2c461.529%2c324.924%2c526.449%2c240.421C598.428%2c146.73%2c655.546%2c24.847%2c631.015%2c-90.726C606.666%2c-205.444%2c482.926%2c-263.497%2c401.565%2c-347.958C325.215%2c-427.217%2c275.543%2c-549.012%2c167.826%2c-571.563C60.344%2c-594.065%2c-27.703%2c-482.932%2c-135.163%2c-460.325C-256.336%2c-434.833%2c-401.929%2c-509.651%2c-497.972%2c-431.495C-592.807%2c-354.321%2c-579.865%2c-206.886%2c-595.603%2c-85.635C-611.133%2c34.016%2c-656.761%2c169.183%2c-588.884%2c268.934C-520.854%2c368.909%2c-362.458%2c340.324%2c-260.989%2c406.106C-158.875%2c472.306%2c-121.679%2c652.651%2c0%2c650.704' fill='%2333416e'%3e%3c/path%3e%3cpath d='M1440 995.672C1519.728 984.741 1563.12 899.779 1626.466 850.1469999999999 1682.6390000000001 806.135 1756.261 782.602 1791.2939999999999 720.431 1827.571 656.052 1835.537 577.6610000000001 1820.814 505.247 1806.518 434.933 1753.2640000000001 383.16999999999996 1710.941 325.228 1664.475 261.614 1634.992 175.16000000000003 1560.657 149.07999999999998 1485.96 122.87299999999999 1402.146 155.543 1332.03 192.289 1269.541 225.038 1232.754 287.251 1189.969 343.347 1149.925 395.849 1115.781 448.9 1089.96 509.672 1056 589.599 988.9680000000001 671.1659999999999 1015.557 753.837 1041.91 835.774 1142.714 863.61 1217.498 906.22 1288.388 946.611 1359.167 1006.755 1440 995.672' fill='%234d61a4'%3e%3c/path%3e%3c/g%3e%3cdefs%3e%3cmask id='SvgjsMask1016'%3e%3crect width='1440' height='560' fill='white'%3e%3c/rect%3e%3c/mask%3e%3c/defs%3e%3c/svg%3e");
+  background-size: cover;
+  background-position: center;
+}
