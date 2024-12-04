@@ -393,7 +393,7 @@ const Businesses = (props) => {
                                                     addButtonTitle='Add Business'
                                                     noData={businessList.length > 0 ? false : true}
                                                     // noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1670402495/Lubi/WebApp/Static-images/no_data_found.svg"}
-                                                    noDataImage={"https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013508/Lubi/WebApp/Static-images/no_data_found.svg"}
+                                                    noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733288107/no_data_found_2_c5c7ls.svg"}
                                                     noDataTitle={'No Data Found!'}
                                                 />
                                                 : <ContentLoader />}

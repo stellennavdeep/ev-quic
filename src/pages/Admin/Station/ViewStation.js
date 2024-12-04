@@ -2530,7 +2530,7 @@ const ViewStation = () => {
                             <div className="contentNoData">
                               <img
                                 alt=""
-                                src="https://res.cloudinary.com/djyl1goby/image/upload/v1671183689/Lubi/WebApp/Static-images/No_Connectors_found.svg"
+                                src="https://res.cloudinary.com/ucharge/image/upload/v1733287872/No_Connectors_found_dfxghj.svg"
                               />
                               <p>No Connectors Found!</p>
                             </div>

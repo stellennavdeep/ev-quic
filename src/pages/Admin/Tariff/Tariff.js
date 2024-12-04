@@ -486,7 +486,7 @@ const Tariff = () => {
                                                     addButtonTitle='Add Tariff'
                                                     noData={allTariffList?.length > 0 ? false : true}
                                                     // noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672821304/Lubi/WebApp/Static-images/no_tariff.svg"}
-                                                    noDataImage={"https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013510/Lubi/WebApp/Static-images/no_tariff.svg"}
+                                                    noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733288107/no_data_found_2_c5c7ls.svg"}
                                                     noDataTitle={'No Tariff Found!'}
                                                 />
                                             </div>

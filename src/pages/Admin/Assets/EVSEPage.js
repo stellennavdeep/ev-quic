@@ -404,7 +404,7 @@ const EVSEPage = () => {
                                                 handleAddButtonClicks={handleAddButtonClicks}
                                                 addButtonTitle='Add Model'
                                                 noData={listAllEvse.length > 0 ? false : true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1671183458/Lubi/WebApp/Static-images/no_evse.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733290803/no_evse_hg029w.svg"}
                                                 noDataTitle={'No EVSE Model Found!'}
                                             />
                                                 : <ContentLoader />}

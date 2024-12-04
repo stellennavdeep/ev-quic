@@ -1734,7 +1734,7 @@ const Dashboard = () => {
       {
         Header: (
           <div className="blockTextHeader">
-            <span>Energy <br/>Consumption</span>
+            <span>Energy <br />Consumption</span>
           </div>
         ),
         accessor: "totalUnit",
@@ -2360,26 +2360,26 @@ const Dashboard = () => {
                 JSON.parse(window.localStorage.getItem("users")).userRole ===
                 "LocationManager" ? (
                 <div className="dashboardLubiheader">
-                  <div style= {window.localStorage.getItem("users") !== undefined &&
-                window.localStorage.getItem("users") !== null &&
-                JSON.parse(window.localStorage.getItem("users")).userRole ===
-                "LocationManager" ? dimensions.width > 1280 ? {display:"flex",gap:"20px"}:{display:"flex",flexDirection:"column"}:""}>
-                    <div className=  {window.localStorage.getItem("users") !== undefined &&
-                window.localStorage.getItem("users") !== null &&
-                JSON.parse(window.localStorage.getItem("users")).userRole ===
-                "LocationManager" ? "dashboardLubiTopCard topCard" : "dashboardLubiTopCard row"}>
+                  <div style={window.localStorage.getItem("users") !== undefined &&
+                    window.localStorage.getItem("users") !== null &&
+                    JSON.parse(window.localStorage.getItem("users")).userRole ===
+                    "LocationManager" ? dimensions.width > 1280 ? { display: "flex", gap: "20px" } : { display: "flex", flexDirection: "column" } : ""}>
+                    <div className={window.localStorage.getItem("users") !== undefined &&
+                      window.localStorage.getItem("users") !== null &&
+                      JSON.parse(window.localStorage.getItem("users")).userRole ===
+                      "LocationManager" ? "dashboardLubiTopCard topCard" : "dashboardLubiTopCard row"}>
                       <Col
                         lg={4}
                         md={6}
                         sm={12}
                         className="dashboardLubiTopCardCol"
-                        style= {window.localStorage.getItem("users") !== undefined &&
+                        style={window.localStorage.getItem("users") !== undefined &&
                           window.localStorage.getItem("users") !== null &&
                           JSON.parse(window.localStorage.getItem("users")).userRole ===
-                          "LocationManager" ? {width:"100%",maxWidth:"100%"}:""}
+                          "LocationManager" ? { width: "100%", maxWidth: "100%" } : ""}
                       >
                         <Card>
-                          <CardBody>  
+                          <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Stations
                             </div>
@@ -2422,10 +2422,10 @@ const Dashboard = () => {
                         md={6}
                         sm={12}
                         className="dashboardLubiTopCardCol"
-                        style= {window.localStorage.getItem("users") !== undefined &&
+                        style={window.localStorage.getItem("users") !== undefined &&
                           window.localStorage.getItem("users") !== null &&
                           JSON.parse(window.localStorage.getItem("users")).userRole ===
-                          "LocationManager" ? {width:"100%",maxWidth:"100%"}:""}
+                          "LocationManager" ? { width: "100%", maxWidth: "100%" } : ""}
                       >
                         <Card>
                           <CardBody>
@@ -2472,7 +2472,7 @@ const Dashboard = () => {
 
                       {userRole !== undefined && userRole === "LocationManager" ? (
                         <div className="chart-div" style={{
-                           background: "white",
+                          background: "white",
                           width: "548px", alignItems: "center", textWrap: "nowrap"
                         }}>
 
@@ -2484,8 +2484,8 @@ const Dashboard = () => {
                           <div
                             className="chart-details"
                             style={{
-                            display:"flex",justifyContent:"space-around"
-                           }}
+                              display: "flex", justifyContent: "space-around"
+                            }}
                           >
                             <div
                               className="marginLeft"
@@ -3200,18 +3200,18 @@ const Dashboard = () => {
             </div>
             <div></div>
             {userRole !== undefined && userRole === "LocationManager" ? (
-             <div className="lubiDashboardTbleView">
+              <div className="lubiDashboardTbleView">
                 <Card>
-                    <div
-              className="dashboardLubiTitleSection"
-              style={{ marginBottom: "10px", marginTop: "10px" }}
-            >
-              <h2 className="mainTitle">
-                {userRole === "LocationManager"
-                  ? "Current State"
-                  : "Statistics"}
-              </h2>
-            </div>
+                  <div
+                    className="dashboardLubiTitleSection"
+                    style={{ marginBottom: "10px", marginTop: "10px" }}
+                  >
+                    <h2 className="mainTitle">
+                      {userRole === "LocationManager"
+                        ? "Current State"
+                        : "Statistics"}
+                    </h2>
+                  </div>
                   <CardBody>
                     <>
                       <div className="lubiDashboardTbleViewTopHeader">
@@ -3402,7 +3402,7 @@ const Dashboard = () => {
                             searchPlaceholder="Search Location name, Region, Business Name, Location Manager"
                             noData={customers.length > 0 ? false : true}
                             noDataImage={
-                              "https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013508/Lubi/WebApp/Static-images/no_data_found.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733288107/no_data_found_2_c5c7ls.svg"
                             }
                             noDataTitle={"No Business Found!"}
                           />
@@ -3438,7 +3438,7 @@ const Dashboard = () => {
                             searchPlaceholder="Search Location name, Region, Business Name, Location Manager"
                             noData={stationDetails.length > 0 ? false : true}
                             noDataImage={
-                              "https://res.cloudinary.com/djyl1goby/image/upload/v1670411148/Lubi/WebApp/Static-images/No_Location_found.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733293459/No_Location_found_hhqmxq.svg"
                             }
                             noDataTitle={"No Locations Found!"}
                           />
@@ -3452,18 +3452,18 @@ const Dashboard = () => {
               </div>
             ) : (
               <div className="lubiDashboardTbleView">
-           
+
                 <Card>
-                <div
-              className="dashboardLubiTitleSection"
-              style={{ marginBottom: "15px", marginTop: "15px" }}
-            >
-              <h2 className="mainTitle"  style={{ marginBottom: "0px"}}>
-                {userRole === "LocationManager"
-                  ? "Current State"
-                  : "Statistics"}
-              </h2>
-            </div>
+                  <div
+                    className="dashboardLubiTitleSection"
+                    style={{ marginBottom: "15px", marginTop: "15px" }}
+                  >
+                    <h2 className="mainTitle" style={{ marginBottom: "0px" }}>
+                      {userRole === "LocationManager"
+                        ? "Current State"
+                        : "Statistics"}
+                    </h2>
+                  </div>
                   <CardBody>
                     <>
                       <div className="lubiDashboardTbleViewTopHeader">
@@ -3655,7 +3655,7 @@ const Dashboard = () => {
                             searchPlaceholder="Search Location name, Region, Business Name, Location Manager"
                             noData={customers.length > 0 ? false : true}
                             noDataImage={
-                              "https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013508/Lubi/WebApp/Static-images/no_data_found.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733288107/no_data_found_2_c5c7ls.svg"
                             }
                             noDataTitle={"No Business Found!"}
                           />
@@ -3691,7 +3691,7 @@ const Dashboard = () => {
                             searchPlaceholder="Search Location name, Region, Business Name, Location Manager"
                             noData={businessLocations.length > 0 ? false : true}
                             noDataImage={
-                              "https://res.cloudinary.com/djyl1goby/image/upload/v1670411148/Lubi/WebApp/Static-images/No_Location_found.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733293459/No_Location_found_hhqmxq.svg"
                             }
                             noDataTitle={"No Locations Found!"}
                           />

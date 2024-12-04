@@ -633,7 +633,7 @@ const RFID = () => {
                                                             handleDeleteClicks={handleDeleteClicks}
                                                             checkValue={selectedRowsU.length}
                                                             noData={false}
-                                                            noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1671678720/Lubi/WebApp/Static-images/no_rfid.svg"}
+                                                            noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733287866/no_rfid_xjbclm.svg"}
                                                             noDataTitle={'No RFID Found!'}
                                                             handleViewDetailClick={handleViewDetailClick}
                                                             handleSelectedRowsU={handleSelectedRowsU}
@@ -668,7 +668,7 @@ const RFID = () => {
                                                             dropdownTitle='Business'
                                                             onSelect={(evt) => { setSelectedFilterValue(evt); dispatch(getAllAssignedRFID(evt.id)) }}
                                                             noData={false}
-                                                            noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1671678720/Lubi/WebApp/Static-images/no_rfid.svg"}
+                                                            noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733287866/no_rfid_xjbclm.svg"}
                                                             noDataTitle={'No RFID Found!'}
                                                             handleViewDetailClick={handleViewDetailClick}
                                                             handleSelectedRowsA={handleSelectedRowsA}

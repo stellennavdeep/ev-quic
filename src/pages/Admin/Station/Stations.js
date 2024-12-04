@@ -754,7 +754,7 @@ const Stations = () => {
                                                 searchPlaceholder={getUserRole() ? 'Search Station Name, Business Name, Location Name' : 'Search Station Name, Business Name'}
                                                 handleViewDetailClick={(row) => handleViewDetailClick(row)}
                                                 noData={listAllStationsNewData.length > 0 ? false : true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1670566470/Lubi/WebApp/Static-images/No_Station_found.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733287858/No_Station_found_jy9wuj.svg"}
                                                 noDataTitle={'No Stations Found!'}
                                                 businessFilter={JSON.parse(window.localStorage.getItem('users')).userRole === 'BusinessOwner' ? true : false}
                                                 // bussinessDropdown

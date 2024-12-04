@@ -486,8 +486,8 @@ const Location = (props) => {
                                 }}>
                                     {
                                         IsShowMap
-                                            ? <img src='https://res.cloudinary.com/djyl1goby/image/upload/v1670217891/Lubi/WebApp/Static-images/Filter.svg' alt='' />
-                                            : <img src='https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013507/Lubi/WebApp/Static-images/map_switch.svg' alt='' />
+                                            ? <img src='https://res.cloudinary.com/ucharge/image/upload/v1733290520/Filter_2_op1c1h.svg' alt='' />
+                                            : <img src='https://res.cloudinary.com/ucharge/image/upload/v1733287858/map_switch_mg1qg2.svg' alt='' />
                                     }
                                 </Button>
                             </div>

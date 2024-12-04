@@ -18,7 +18,7 @@ const LogoComponent = ({ image }) => {
                 : <>
                     {/* <p className='text1'>StelsdfdfdslenEV</p> */}
                     <img style={{ 'height': '68px' }}
-                        src="https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1724319798/Stellen/Stellen-web/stellenIcon.png" />
+                        src="https://res.cloudinary.com/ucharge/image/upload/v1733215393/stellenIcon_ck3sm5.png" />
                     {/* <p className='text2'>Electric Vehicle Chargers</p> */}
                 </>
             }

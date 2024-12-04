@@ -2790,7 +2790,7 @@ const Logs = () => {
                                                 tableClass="align-middle table-nowrap"
                                                 theadClass="table-light text-muted"
                                                 maxHeight={dimensions.height - headerHeight - footerHeight - tableTaskBar - paginationDiv - cardHeader - 165}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672224362/Lubi/WebApp/Static-images/noCustomerfound.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733293863/noCustomerfound_vasa3m.svg"}
                                                 noDataTitle={'No Logging Found!'} /> : <ContentLoader />}
                                         </div>
                                     </Tab>
@@ -2855,7 +2855,7 @@ const Logs = () => {
                                                 handleViewDetailClick={(row) => { handleViewDetailClick(row); }}
                                                 maxHeight={dimensions.height - headerHeight - footerHeight - tableTaskBar - paginationDiv - cardHeader - 165}
                                                 customFilter={true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672224362/Lubi/WebApp/Static-images/noCustomerfound.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733293863/noCustomerfound_vasa3m.svg"}
                                                 noDataTitle={'No Heartbeat Found!'} /> : <ContentLoader />}
                                         </div>
                                     </Tab>
@@ -2921,7 +2921,7 @@ const Logs = () => {
                                                     theadClass="table-light text-muted"
                                                     maxHeight={dimensions.height - headerHeight - footerHeight - tableTaskBar - paginationDiv - cardHeader - 165}
                                                     customFilter={true}
-                                                    noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672224362/Lubi/WebApp/Static-images/noCustomerfound.svg"}
+                                                    noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733293863/noCustomerfound_vasa3m.svg"}
                                                     noDataTitle={'No Boot Notification Found!'} /> : <ContentLoader />}
                                         </div>
                                     </Tab>
@@ -2996,7 +2996,7 @@ const Logs = () => {
 
                                                 maxHeight={dimensions.height - headerHeight - footerHeight - tableTaskBar - paginationDiv - cardHeader - 165}
                                                 customFilter={true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672224362/Lubi/WebApp/Static-images/noCustomerfound.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733293863/noCustomerfound_vasa3m.svg"}
                                                 noDataTitle={'No Status Notification Found!'} /> : <ContentLoader />}
                                         </div>
                                     </Tab>
@@ -3096,7 +3096,7 @@ const Logs = () => {
                                                 theadClass="table-light text-muted"
                                                 maxHeight={dimensions.height - headerHeight - footerHeight - tableTaskBar - paginationDiv - cardHeader - 165}
                                                 customFilter={true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672224362/Lubi/WebApp/Static-images/noCustomerfound.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733293863/noCustomerfound_vasa3m.svg"}
                                                 noDataTitle={'No Remote Start Found!'} /> : <ContentLoader />}
                                         </div>
                                     </Tab>
@@ -3185,7 +3185,7 @@ const Logs = () => {
                                                 theadClass="table-light text-muted"
                                                 maxHeight={dimensions.height - headerHeight - footerHeight - tableTaskBar - paginationDiv - cardHeader - 165}
                                                 customFilter={true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672224362/Lubi/WebApp/Static-images/noCustomerfound.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733293863/noCustomerfound_vasa3m.svg"}
                                                 noDataTitle={'No Meter Value Found!'} /> : <ContentLoader />}
                                         </div>
                                     </Tab>
@@ -3287,7 +3287,7 @@ const Logs = () => {
                                                 theadClass="table-light text-muted"
                                                 maxHeight={dimensions.height - headerHeight - footerHeight - tableTaskBar - paginationDiv - cardHeader - 165}
                                                 customFilter={true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672224362/Lubi/WebApp/Static-images/noCustomerfound.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733293863/noCustomerfound_vasa3m.svg"}
                                                 noDataTitle={'No Remote Stop Found!'} /> : <ContentLoader />}
                                         </div>
                                     </Tab>

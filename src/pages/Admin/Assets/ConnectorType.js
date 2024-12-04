@@ -472,7 +472,7 @@ const ConnectorType = () => {
 
                                                 addButtonTitle='Add Type'
                                                 noData={connectorList.length > 0 ? false : true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1671183689/Lubi/WebApp/Static-images/No_Connectors_found.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733287872/No_Connectors_found_dfxghj.svg"}
                                                 noDataTitle={'No Connector Type Found!'}
                                             />
                                                 : <ContentLoader />}
