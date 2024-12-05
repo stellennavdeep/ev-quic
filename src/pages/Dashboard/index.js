@@ -411,11 +411,15 @@ const Dashboard = () => {
   );
 
   const timeDurations = businessTransactionSA.map((data) => {
-    const timeParts = data?.duration?.split(":");
+    const timeParts = data?.duration?.split(":") || ['00', '00', '00'];
     // Convert hours and minutes to a decimal format
+    console.log(timeParts, 'timeParts')
+
     const hours = parseInt(timeParts[0], 10);
     const minutes = parseInt(timeParts[1], 10);
     return hours + minutes / 60;
+
+
   });
 
   // Get today's date
@@ -2241,7 +2245,7 @@ const Dashboard = () => {
   }, [buttonSelectedValue]);
 
   useEffect(() => {
-    if (userRole == "LocationManager") {
+    if (userRole == "LocationManager" && ListAllStations.length > 0) {
       setStationHeatmap(ListAllStations[0]?.stationName)
       dispatch(allConnectorStationId(`?stationId=${ListAllStations[0]?.stationId}`));
 
