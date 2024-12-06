@@ -1,6 +1,8 @@
 import axios from "axios";
 import { api } from "../config";
 import { get } from "lodash";
+import { encryptedPayload } from './encryptDecrypt'
+import { decryptResponseData } from './encryptDecrypt'
 
 const instance = axios.create({
   baseURL: api.API_URL,
@@ -30,6 +32,10 @@ instance.interceptors.request.use((config) => {
 
   if (token)
     config.headers["Authorization"] = token;
+  if (config.data != undefined) {
+    config.data = { data: encryptedPayload(encodeURI(JSON.stringify(config.data))) }
+
+  }
   return config;
 });
 

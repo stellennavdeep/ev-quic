@@ -16,6 +16,7 @@
 		"@testing-library/jest-dom": "^5.16.2",
 		"@testing-library/user-event": "^13.5.0",
 		"@vtaits/react-color-picker": "^0.1.2",
+		"aes-js": "^3.1.2",
 		"aos": "^2.3.4",
 		"apexcharts": "^3.33.1",
 		"axios": "^0.26.0",

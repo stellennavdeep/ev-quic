@@ -24,9 +24,10 @@ import socket from "../../../socketConfig";
 import { isValidPhoneNumber } from 'libphonenumber-js';
 
 import 'react-phone-input-2/lib/style.css'
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const EditProfile = () => {
-    document.title = "Edit Profile | Velzon - React Admin & Dashboard Template";
+    document.title = "Edit Profile | Vidhyutam";
     const [activeTab, setActiveTab] = useState("1");
     const tabChange = (tab) => {
         if (activeTab !== tab) setActiveTab(tab);
@@ -38,12 +39,23 @@ const EditProfile = () => {
     const [confrimPasswordShow, setConfrimPasswordShow] = useState(false);
     const [userData, setUserData] = useState([]);
 
-    const { profileData } = useSelector((state) => ({
-        profileData: state?.Profile?.alUserList[0]
-        // businessList: state?.businessList?.allBusinessList.filter(
-        //     (i) => i?.status !== "Deleted"
-        // ),
-    }));
+    const { profileData } = useSelector((state) => {
+        const alUserList = state?.Profile?.alUserList || [];
+
+        // Check if alUserList is an array and map over it
+        const decryptedUserList = Array.isArray(alUserList)
+            ? alUserList.map(row => ({
+                ...row,
+                email: decryptResponseData(row.email),
+                firstName: decryptResponseData(row.firstName),
+                lastName: decryptResponseData(row.lastName),
+            }))
+            : [];
+
+        return {
+            profileData: decryptedUserList[0] || null, // Return the first decrypted user if available
+        };
+    });
 
     const { successToast, errorToast } = useSelector(state => ({
         errorToast: state?.Profile.changeDataErr,

@@ -11,6 +11,7 @@ import { detailEvse, DetailEvseConnector, toggelEvse, DeletEvse } from '../../..
 import { showToast } from '../../../store/actions';
 import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 import { getValueFromObject } from '../../../helpers/helper.service';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const ViewEVSE = (props) => {
     document.title = "View EVSE | StellenEV";
@@ -316,7 +317,7 @@ const ViewEVSE = (props) => {
                         isButton={true}
                         pageTitle="EVSE Model"
                         OnClickpageTitle={(e) => { e.preventDefault(); history.goBack(); }}
-                        title={getDetailEvse?.modelName}
+                        title={decryptResponseData(getDetailEvse?.modelName)}
 
                     />
                     <div className='viewEvsePage'>
@@ -394,7 +395,7 @@ const ViewEVSE = (props) => {
                                                 </div> */}
                                                 <div className='mainEvse'>
                                                     <div className='leftColumn'>
-                                                        <h6>{getDetailEvse?.modelName}</h6>
+                                                        <h6>{decryptResponseData(getDetailEvse?.modelName)}</h6>
                                                     </div>
                                                     <div className='centerColumn'>
                                                         <div className='centerColumnRow'>
@@ -488,7 +489,7 @@ const ViewEVSE = (props) => {
                                                                                             <tr>
                                                                                                 <td className="fw-medium"><p className='txt'>TYPE:</p></td>
                                                                                                 <td>
-                                                                                                    <p className='txt textOverflow'>{item?.connectorType ? item?.connectorType : '-'}</p>
+                                                                                                    <p className='txt textOverflow'>{item?.connectorType ? decryptResponseData(item?.connectorType) : '-'}</p>
                                                                                                 </td>
                                                                                             </tr>
                                                                                             <tr>

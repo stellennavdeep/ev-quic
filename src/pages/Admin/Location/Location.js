@@ -20,6 +20,7 @@ import CustomButton from '../../../Components/Common/CustomButton';
 import BreadCrumb from '../../../Components/Common/BreadCrumb';
 import ContentLoader from '../../../Components/Common/ContentLoader';
 import { ClickTrigger } from 'lord-icon-element';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Location = (props) => {
     document.title = "Location | StellenEV";
@@ -89,11 +90,22 @@ const Location = (props) => {
 
     const { locationList, businessList, BusinessDetail, loading } = useSelector((state) => ({
         locationList: state?.locationsList?.allLocationList.filter(
-            (i) => i.status != "Deleted"
-        ),
+            (i) => i.status != "Deleted")
+            .map(row => ({
+                ...row,
+
+                locationName: decryptResponseData(row.locationName),
+                lFirstName: decryptResponseData(row.lFirstName),
+                lLastName: decryptResponseData(row.lLastName),
+                lEmail: decryptResponseData(row.lEmail),
+            })),
         businessList: state?.businessList?.allBusinessList.filter(
             (i) => i.status != "Deleted"
-        ),
+        ).map(row => ({
+            ...row,
+
+            businessName: decryptResponseData(row.businessName),
+        })),
         BusinessDetail: state?.locationsList?.LocManBussDetail[0],
         loading: state.Toast.loader
     }));
@@ -122,7 +134,13 @@ const Location = (props) => {
 
     useEffect(() => {
         if (locationList.length > 0) {
-            setLocationListData(locationList);
+
+            let a = locationList.map(row => ({
+                ...row,
+                businessName: decryptResponseData(row.businessName),
+            }))
+
+            setLocationListData(a);
             const numOfConn = locationList?.map((e, i) => e.nConnectors).reduce((Acc, e) => Acc + e, 0);
 
             setNoOfConnectors(numOfConn);
@@ -564,7 +582,7 @@ const Location = (props) => {
                                                 JSON?.parse(window.localStorage.getItem('users'))?.userRole == 'LocationManager' &&
 
                                                 <Row className='locationManager locationManagerHeight'>
-                                                    <p className='headerTxt'>{BusinessDetail?.businessName}</p>
+                                                    <p className='headerTxt'>{decryptResponseData(BusinessDetail?.businessName)}</p>
                                                     <Row className='dStrucutre'>
                                                         <div className='dLeft'>
                                                             <div className='dBox imageBox'>
@@ -576,7 +594,7 @@ const Location = (props) => {
                                                                                 alt=''
 
                                                                             />
-                                                                            : <span style={{ color: '#fff', fontSize: '20px' }}>{BusinessDetail?.businessName?.toUpperCase().match(/\b\w/g).join('')}</span>}
+                                                                            : <span style={{ color: '#fff', fontSize: '20px' }}>{decryptResponseData(BusinessDetail?.businessName?.toUpperCase().match(/\b\w/g).join(''))}</span>}
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -590,13 +608,13 @@ const Location = (props) => {
                                                                 <div className='dBox'>
                                                                     <div className='content'>
                                                                         <p className='title mb-2'>Business owner name</p>
-                                                                        <p className='txt1 textOverflow mb-1'>{getValueFromObject('firstName', BusinessDetail, '')} {getValueFromObject('lastName', BusinessDetail, '')}</p>
+                                                                        <p className='txt1 textOverflow mb-1'>{decryptResponseData(getValueFromObject('firstName', BusinessDetail, ''))} {decryptResponseData(getValueFromObject('lastName', BusinessDetail, ''))}</p>
                                                                     </div>
                                                                 </div>
                                                                 <div className='dBox'>
                                                                     <div className='content'>
                                                                         <p className='title  mb-2'>Email address</p>
-                                                                        <p className='txt1  mb-1'>{getValueFromObject('email', BusinessDetail, '')}</p>
+                                                                        <p className='txt1  mb-1'>{decryptResponseData(getValueFromObject('email', BusinessDetail, ''))}</p>
                                                                     </div>
                                                                 </div>
                                                                 <div className='dBox'>
@@ -639,7 +657,7 @@ const Location = (props) => {
                                                             customPageSize={15}
                                                             setfilteredTable={setfilteredTable}
                                                             isDropdown={window.localStorage.getItem('users') !== null && window.localStorage.getItem('users') !== undefined && JSON.parse(window.localStorage.getItem('users')).userRole !== ('LocationManager' || 'BusinessOwner') ? false : true}
-                                                            dropDownItems={businessName.sort((a, b) => { return a.value.toLowerCase() > b.value.toLowerCase() ? 1 : -1 })}
+                                                            dropDownItems={businessName.sort((a, b) => { return a.value?.toLowerCase() > b.value?.toLowerCase() ? 1 : -1 })}
                                                             onSelect={(evt) => {
                                                                 setSelectValue(evt);
 
@@ -651,7 +669,12 @@ const Location = (props) => {
                                                                     dispatch(allLocation(`?id=${evt?.BusinessID}`));
                                                                     if (locationList?.length > 0) {
                                                                         setShowNoData(false);
-                                                                        setLocationListData(locationList)
+                                                                        let a = locationList.map(row => ({
+                                                                            ...row,
+                                                                            businessName: decryptResponseData(row.businessName),
+                                                                        }))
+
+                                                                        setLocationListData(a)
                                                                     } else {
                                                                         setShowNoData(true);
                                                                     }

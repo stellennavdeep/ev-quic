@@ -13,6 +13,7 @@ import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 import ContentLoader from '../../../Components/Common/ContentLoader';
 import CustomDropdown from '../../../Components/Common/CustomDropdown';
 import ReactInputMask from 'react-input-mask';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 
 const Businesses = (props) => {
@@ -130,9 +131,15 @@ const Businesses = (props) => {
     }, []);
 
     const { businessList, locationList, stationDetail, getStationConnector } = useSelector((state) => ({
-        businessList: state?.businessList?.allBusinessList.filter(
-            (i) => i?.status !== "Deleted"
-        ),
+        businessList: state?.businessList?.allBusinessList
+            .filter(i => i?.status !== "Deleted") // Filter out deleted businesses
+            .map(row => ({
+                ...row,
+                businessName: decryptResponseData(row.businessName),
+                firstName: decryptResponseData(row.firstName),
+                lastName: decryptResponseData(row.lastName),
+                email: decryptResponseData(row.email),
+            })),
         locationList: state?.locationsList?.allLocationList,
         stationDetail: state?.ManageStations?.listAllStation,
         getStationConnector: state?.ManageStations?.getStationConn?.data,
@@ -486,7 +493,10 @@ const Businesses = (props) => {
                                         <CustomDropdown
                                             className='allDropdowns'
                                             moreValue={true}
-                                            dropDownItems={locationListDAta}
+                                            dropDownItems={locationListDAta.map(row => ({
+                                                ...row,
+                                                value: decryptResponseData(row.value),
+                                            }))}
                                             defaultValue={getLocId}
                                             placeholder={'Choose Location'}
                                             selectedValue={getLocId}
