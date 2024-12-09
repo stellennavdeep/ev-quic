@@ -495,9 +495,11 @@ const ViewStation = () => {
         //     ] !== undefined
         // );
 
-        let result = socketData?.some(item => item.chargerId === stationDetails.stationName && item.updateResp === 'Accepted');
+        let result = socketData?.some(item => item.chargerId === stationDetails.stationName);
         // setOrderTab(getConnectors[0].connectorId)
         setstationOnline(result ? "Online" : "Offline");
+        setMachineNotconfig(result ? true : false)
+
       } else {
         setstationOnline("Offline");
       }
@@ -2563,6 +2565,7 @@ const ViewStation = () => {
                                 Reservation Slot
                               </NavLink>
                             </NavItem>
+                            {console.log(!machineNotconfig, '------machineNotconfig-----')}
                             <NavItem style={{ display: !machineNotconfig ? "none" : '' }}>
                               <NavLink
                                 href="#"

@@ -195,16 +195,30 @@ const ViewLocation = () => {
             }));
             if (socketData && Array.isArray(socketData)) {
                 setAllListLocation(a.map(location => {
-                    const connectors = Object.keys(socketData);
-
-                    const status = connectors.some(conn => socketData[conn] !== undefined && socketData[conn] !== 'Unavailable' && conn.includes(location.stationName));
-
+                    const status = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName);
+                    // location['connectorStatus'] = matchingHeartbeat ? 'Available' : 'Unavailable';
+                    // return { ...location };
                     location['connectorStatus'] = status ? 'Available' : 'Unavailable'
                     return {
                         ...location
                     }
-                }))
+                }));
             }
+
+            // if (socketData && Array.isArray(socketData)) {
+            //     setAllListLocation(a.map(location => {
+            //         const connectors = Object.keys(socketData);
+            //         console.log(connectors, 'connectors')
+            //         console.log(socketData, 'socketData')
+
+            //         const status = connectors.some(conn => socketData[conn] !== undefined && socketData[conn] !== 'Unavailable' && conn.includes(location.stationName));
+            //         console.log(status, 'status')
+            //         location['connectorStatus'] = status ? 'Available' : 'Unavailable'
+            //         return {
+            //             ...location
+            //         }
+            //     }))
+            // }
 
             // setAllListLocation(stationDetail.map(location => {
             //     const connectors = Object.keys(socketData);

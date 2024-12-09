@@ -131,8 +131,7 @@ const Businesses = (props) => {
     }, []);
 
     const { businessList, locationList, stationDetail, getStationConnector } = useSelector((state) => ({
-        businessList: state?.businessList?.allBusinessList
-            .filter(i => i?.status !== "Deleted") // Filter out deleted businesses
+        businessList: state?.businessList?.allBusinessList?.filter(i => i?.status !== "Deleted") // Filter out deleted businesses
             .map(row => ({
                 ...row,
                 businessName: decryptResponseData(row.businessName),

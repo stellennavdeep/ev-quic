@@ -19,6 +19,8 @@ import ContentLoader from "../../../Components/Common/ContentLoader";
 import {
     RFIDAllData,
 } from "../../../store/rfid/actions";
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
+
 const Fleet = () => {
 
     document.title = "Fleet | StellenEV";
@@ -35,8 +37,14 @@ const Fleet = () => {
         //     (i) => i?.status !== "Deleted"
         // ),
 
-        locationList: state?.locationsList?.allLocationList,
-        businessList: state?.businessList?.allBusinessList,
+        locationList: state?.locationsList?.allLocationList.map(row => ({
+            ...row,
+            locationName: decryptResponseData(row.locationName),
+        })),
+        businessList: state?.businessList?.allBusinessList.map(row => ({
+            ...row,
+            businessName: decryptResponseData(row.businessName),
+        })),
         stationDetail: state?.ManageStations?.listAllStation,
         getStationConnector: state?.ManageStations?.getStationConn?.data,
 

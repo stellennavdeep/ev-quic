@@ -17,6 +17,7 @@ import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 import { assignBusinessToRFID, bulkImportRFID, deleteRFID, editRFID, getAllAssignedRFID, getAllUnAssignedRFID, RFIDCount, unAssignRFIDFromBusiness } from '../../../store/rfid/actions';
 import { Checkbox } from '../../../Components/Common/Checkbox';
 import ContentLoader from '../../../Components/Common/ContentLoader';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const customPageSize = 7
 
@@ -81,6 +82,16 @@ const RFID = () => {
             document.getElementsByClassName('tabsButton')[0]?.offsetHeight
         );
     }, []);
+    let decryptedBusiness;
+    useEffect(() => {
+        if (Array.isArray(business)) {
+            decryptedBusiness = business.map(row => ({
+                ...row,
+                businessName: decryptResponseData(row.businessName)
+            }));
+            // Now use `decryptedBusiness` as needed (e.g., set in state if necessary)
+        }
+    }, [business]);
 
     const handleResize = () => {
         setHeaderHeight(
@@ -662,7 +673,7 @@ const RFID = () => {
                                                             deleteBtnTitle={'Delete'}
                                                             dropDownItems={[
                                                                 { id: 'All', value: 'All' },
-                                                                ...business?.allBusinessList.map((item => { return { id: item.businessId.toString(), value: item.businessName } })) || []
+                                                                ...business?.allBusinessList.map((item => { return { id: item.businessId.toString(), value: decryptResponseData(item.businessName) } })) || []
                                                             ]}
                                                             selectedValue={selectedFilterValue}
                                                             dropdownTitle='Business'

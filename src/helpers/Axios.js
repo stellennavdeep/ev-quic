@@ -40,7 +40,21 @@ instance.interceptors.request.use((config) => {
 });
 
 instance.interceptors.response.use(
-  (response) => response.data,
+  (response) => {
+    // Check if there's encrypted data to decrypt
+    if (response?.data?.payload) {
+      try {
+        // Decrypt the encrypted data
+        const decryptedData = decryptResponseData(response?.data?.payload);
+        response.data.payload = JSON.parse(decodeURI(decryptedData));
+      } catch (error) {
+        console.error('Decryption failed:', error);
+        // Optionally reject the response or handle it according to your needs
+        return Promise.reject(new Error('Failed to decrypt response data.'));
+      }
+    }
+    return response.data;
+  },
   (error) => {
     const originalRequest = error.config;
     const responseStatus = get(error, "response.status", "");

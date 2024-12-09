@@ -110,7 +110,6 @@ const Location = (props) => {
         loading: state.Toast.loader
     }));
 
-    console.log('loading', loading);
 
     useEffect(() => {
         if (businessList?.length > 0) {

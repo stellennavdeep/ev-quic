@@ -14,7 +14,6 @@ const Navdata = () => {
     const [isAddBusinesses, setIsAddBusinesses] = useState(false);
     const [isLocation, setIsLocation] = useState(false);
     const [isAssets, setIsAssets] = useState(false);
-    console.log("ïsAssets",isAssets)
     const [isStation, setStation] = useState(false);
     const [isApps, setIsApps] = useState(false);
     const [isAuth, setIsAuth] = useState(false);

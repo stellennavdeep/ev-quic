@@ -168,8 +168,9 @@ const Stations = () => {
     useEffect(() => {
         let soketHeartData = JSON.parse(window.localStorage.getItem('socketHeart'));
         if (soketHeartData?.length > 0) {
+            console.log(soketHeartData, 'soketHeartData')
             const updatedListAllStations = ListAllStations.map(location => {
-                const matchingHeartbeat = soketHeartData?.find(hb => hb.chargerId === location.stationName && hb.updateResp === 'Accepted');
+                const matchingHeartbeat = soketHeartData?.find(hb => hb.chargerId === location.stationName);
                 // location['connectorStatus'] = matchingHeartbeat ? 'Available' : 'Unavailable';
                 // return { ...location };
                 return { ...location, connectorStatus: matchingHeartbeat ? 'Available' : 'Unavailable' };
@@ -297,7 +298,7 @@ const Stations = () => {
 
 
             const updatedListAllStations = ListAllStations.map(location => {
-                const matchingHeartbeat = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName && hb.updateResp === 'Accepted');
+                const matchingHeartbeat = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName);
                 // location['connectorStatus'] = matchingHeartbeat ? 'Available' : 'Unavailable';
                 // return { ...location };
                 return { ...location, connectorStatus: matchingHeartbeat ? 'Available' : 'Unavailable' };
@@ -317,7 +318,7 @@ const Stations = () => {
         } else {
 
             const updatedListAllStations = ListAllStations.map(location => {
-                const matchingHeartbeat = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName && hb.updateResp === 'Accepted');
+                const matchingHeartbeat = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName);
                 // location['connectorStatus'] = matchingHeartbeat ? 'Available' : 'Unavailable';
                 // return { ...location };
                 return { ...location, connectorStatus: matchingHeartbeat ? 'Available' : 'Unavailable' };

@@ -14,6 +14,7 @@ import ContentLoader from "../../../Components/Common/ContentLoader";
 import ReactInputMask from 'react-input-mask';
 import CustomDropdown from '../../../Components/Common/CustomDropdown';
 import { getValueFromObject, getUserRole } from '../../../helpers/helper.service';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Customers = () => {
   document.title = "Customers | StellenEV";
@@ -69,9 +70,15 @@ const Customers = () => {
 
 
   const { businessList, locationList, stationDetail, getStationConnector } = useSelector((state) => ({
-    businessList: state?.businessList?.allBusinessList,
+    businessList: state?.businessList?.allBusinessList.map(row => ({
+      ...row,
+      businessName: decryptResponseData(row.businessName),
+    })),
     stationDetail: state?.ManageStations?.listAllStation,
-    locationList: state?.locationsList?.allLocationList,
+    locationList: state?.locationsList?.allLocationList.map(row => ({
+      ...row,
+      locationName: decryptResponseData(row.locationName),
+    })),
     getStationConnector: state?.ManageStations?.getStationConn?.data,
 
 

@@ -11,7 +11,6 @@ const VerticalLayout = (props) => {
     const navData = navdata().props.children;
     const webpath = useLocation();
     const [toggleIcon, setToggleIcon] = useState(false)
-    console.log("toggleIcon",toggleIcon)
     useEffect(() => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         const initMenu = () => {
@@ -59,10 +58,10 @@ const VerticalLayout = (props) => {
                 parentCollapseDiv.parentElement.closest(".collapse").classList.add("show");
                 if (parentCollapseDiv.parentElement.closest(".collapse").previousElementSibling)
                     // parentCollapseDiv.parentElement.closest(".collapse").previousElementSibling.classList.add("active");
-                if (parentCollapseDiv.parentElement.closest(".collapse").previousElementSibling.closest(".collapse")) {
-                    parentCollapseDiv.parentElement.closest(".collapse").previousElementSibling.closest(".collapse").classList.add("show");
-                    parentCollapseDiv.parentElement.closest(".collapse").previousElementSibling.closest(".collapse").previousElementSibling.classList.add("active");
-                }
+                    if (parentCollapseDiv.parentElement.closest(".collapse").previousElementSibling.closest(".collapse")) {
+                        parentCollapseDiv.parentElement.closest(".collapse").previousElementSibling.closest(".collapse").classList.add("show");
+                        parentCollapseDiv.parentElement.closest(".collapse").previousElementSibling.closest(".collapse").previousElementSibling.classList.add("active");
+                    }
             }
             return false;
         }
@@ -103,14 +102,14 @@ const VerticalLayout = (props) => {
                             <li className="menu-title"><span data-key="t-menu">{props.t(item.label)}</span></li>
                             : (
                                 (item.subItems ? (
-                                    <li className="nav-item" onClick={()=>{setToggleIcon(!toggleIcon)}}> 
+                                    <li className="nav-item" onClick={() => { setToggleIcon(!toggleIcon) }}>
                                         <Link
                                             onClick={item.click}
                                             className={toggleIcon ? "nav-link menu-link beforeIcon" : "nav-link menu-link afterIcon"}
                                             to={item.link ? item.link : "/#"}
                                             data-bs-toggle="collapse"
                                         >
-                                         {item.icon} <span data-key="t-apps">{props.t(item.label)}</span>
+                                            {item.icon} <span data-key="t-apps">{props.t(item.label)}</span>
                                         </Link>
                                         <Collapse
                                             className="menu-dropdown"
@@ -147,7 +146,7 @@ const VerticalLayout = (props) => {
                                                                         {subItem.childItems && (
                                                                             (subItem.childItems || []).map((childItem, key) => (
                                                                                 <React.Fragment key={key}>
-                                                                                   {!childItem.childItems ?
+                                                                                    {!childItem.childItems ?
                                                                                         <li className="nav-item">
                                                                                             <Link
                                                                                                 to={childItem.link ? childItem.link : "/#"}
