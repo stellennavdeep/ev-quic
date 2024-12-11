@@ -68,6 +68,8 @@ import {
   ACTIVATE_DEACTIVATE_BUSINESS_URL,
   DELETE_STATION_URL,
   GET_ALL_CUSTOMER_URL,
+  GET_ALL_DOWNLOAD_INVOICE,
+  GET_ALL_DOWNLOAD_EMAIL_INVOICE,
   ADD_NEW_RFID,
   UPDATE_RFID,
   DELETE_RFID,
@@ -266,7 +268,8 @@ export const deleteLocation = (data) =>
 export const deleteStation = (data) =>
   instance.put(DELETE_STATION_URL + data.payload);
 export const getAllCustomers = (data) => instance.get(GET_ALL_CUSTOMER_URL + data);
-
+export const getAllDownloadInvoice = (data) => instance.get(GET_ALL_DOWNLOAD_INVOICE + data);
+export const getAllDownloadEmailInvoice = (data) => instance.get(GET_ALL_DOWNLOAD_EMAIL_INVOICE + data);
 // RFID
 export const addRFID = (data) => instance.post(ADD_NEW_RFID, data);
 export const bulkImportRFID = (data) => instance.post(BULK_IMPORT_RFID, data);

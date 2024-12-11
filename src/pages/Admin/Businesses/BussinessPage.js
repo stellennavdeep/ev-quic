@@ -337,21 +337,42 @@ const Businesses = (props) => {
                             <li className="list-inline-item">
                                 {
                                     (item.row.original.isVerified === 0 &&
+                                        <>
+                                            <div style={{ display: 'flex', alignItems: 'center', color: 'red' }}>
+                                                <i className="bx bx-x bx-sm" aria-hidden="true" style={{ marginRight: '4px' }}></i>
+                                                <p style={{ margin: 0, marginRight: '4px' }}>Not Verified</p>
+                                            </div>
+                                            <p
+                                                style={{ margin: 0, cursor: 'pointer', color: '#5C8ADC', textDecoration: 'underline', fontSize: '12px' }}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    dispatch(businessResendInvite({ businessId: item.row.original.businessId }));
+                                                }}
+                                            >
+                                                Resend-Invitation
+                                            </p>
+                                        </>
 
-                                        <CustomButton
-                                            // disabled={item.row.original.checked === false ? true : false}
-                                            title='Resend invite'
-                                            type='button'
-                                            // loading={item.row.id === buttonIndex && loading}
-                                            loading={false}
-                                            className='resendBtn'
-                                            onClick={(e) => {
-                                                setButtonIndex(item.row.id)
-                                                e.stopPropagation();
-                                                dispatch(businessResendInvite({ businessId: item.row.original.businessId }));
-                                            }}
-                                        />
-                                    ) || '-'
+                                    ) || <><div style={{ display: 'flex', alignItems: 'center', color: 'green' }}>
+                                        <i className="bx bx-check bx-sm" aria-hidden="true" style={{ marginRight: '4px' }}></i>
+                                        <p style={{ margin: 0, marginRight: '4px' }}>Verified</p>
+                                    </div></>
+                                    // (item.row.original.isVerified === 0 &&
+
+                                    //     <CustomButton
+                                    //         // disabled={item.row.original.checked === false ? true : false}
+                                    //         title='Resend invite'
+                                    //         type='button'
+                                    //         // loading={item.row.id === buttonIndex && loading}
+                                    //         loading={false}
+                                    //         className='resendBtn'
+                                    //         onClick={(e) => {
+                                    //             setButtonIndex(item.row.id)
+                                    //             e.stopPropagation();
+                                    //             dispatch(businessResendInvite({ businessId: item.row.original.businessId }));
+                                    //         }}
+                                    //     />
+                                    // ) || '-'
 
                                 }
                             </li>
