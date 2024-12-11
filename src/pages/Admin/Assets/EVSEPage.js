@@ -8,6 +8,7 @@ import { listAllEVSE } from '../../../store/actions';
 import { getValueFromObject } from '../../../helpers/helper.service';
 import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 import ContentLoader from '../../../Components/Common/ContentLoader';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const EVSEPage = () => {
     document.title = "EVSE Model | StellenEV";
@@ -52,6 +53,10 @@ const EVSEPage = () => {
     const { listAllEvse } = useSelector(state => (
         {
             listAllEvse: state?.AssetManagment?.listAllEvse
+                .map(row => ({
+                    ...row,
+                    modelName: decryptResponseData(row.modelName),
+                })),
         }));
 
 

@@ -15,6 +15,8 @@ export const SET = "/auth/setPassword/";
 //customers
 
 export const GET_ALL_CUSTOMER_URL = "/customer/getAllCustomersList";
+export const GET_ALL_DOWNLOAD_INVOICE = "/customer/getDownloadInvoice";
+export const GET_ALL_DOWNLOAD_EMAIL_INVOICE = "/customer/getDownloadEmailInvoice";
 export const ACTIVATE_DEACTIVATE_CUSTOMER_URL = "/customer/getAllCustomers";
 export const DELETE_CUSTOMER_URL = "/customer/getAllCustomers";
 

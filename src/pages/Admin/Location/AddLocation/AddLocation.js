@@ -27,6 +27,7 @@ import { isDateSelectionValid } from '@fullcalendar/react';
 import PhoneInput from 'react-phone-input-2'
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import 'react-phone-input-2/lib/style.css'
+import { decryptResponseData } from '../../../../helpers/encryptDecrypt';
 
 const AddLocation = (props) => {
     document.title = window.location.href.includes('edit') ? "Edit Location | StellenEV" : "Add Location | StellenEV";
@@ -163,7 +164,10 @@ const AddLocation = (props) => {
         locationDetails: typeCheck === 'LocEdit' && state?.locationsList?.LocationDetail[0],
         getMatchingEmail: state?.businessList?.getMatchedEmail?.data?.userDetails,
         locationList: state?.locationsList?.allLocationList,
-        businessList: state?.businessList?.allBusinessList,
+        businessList: state?.businessList?.allBusinessList.map(row => ({
+            ...row,
+            businessName: decryptResponseData(row.businessName),
+        })),
         loading: state.Toast.loader
     }));
 
@@ -301,11 +305,11 @@ const AddLocation = (props) => {
         enableReinitialize: true,
 
         initialValues: {
-            locationName: (locationDetails && locationDetails?.locationName) || '',
+            locationName: (locationDetails && decryptResponseData(locationDetails?.locationName)) || '',
             address: (locationDetails && locationDetails?.address) || '',
             // maximumpower: (locationDetails && locationDetails?.maxPowerSupply) || '',
-            managerName: (locationDetails && `${locationDetails?.lFirstName} ${locationDetails?.lLastName}`) || '',
-            email: (locationDetails && locationDetails?.lEmail) || '',
+            managerName: (locationDetails && `${decryptResponseData(locationDetails?.lFirstName)} ${decryptResponseData(locationDetails?.lLastName)}`) || '',
+            email: (locationDetails && decryptResponseData(locationDetails?.lEmail)) || '',
             contactNumber: (locationDetails && locationDetails?.lContactNumber) || '',
             businessName: locationDetails?.businessName,
             days: [...SearviceTimingData]

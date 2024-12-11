@@ -13,6 +13,7 @@ import { formatValues, getUserRole } from '../../../helpers/helper.service';
 import moment from "moment";
 import ContentLoader from '../../../Components/Common/ContentLoader';
 import Loader from '../../../Components/Common/Loader';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Tariff = () => {
     document.title = "Tariff | StellenEV";
@@ -97,7 +98,11 @@ const Tariff = () => {
 
     const { allTariffList, tariffDetails, tariffVariableDetails, BusinessDetail } = useSelector(state => {
         return ({
-            allTariffList: state?.ManageTariffs?.listAllTariff,
+            allTariffList: state?.ManageTariffs?.listAllTariff
+                .map(row => ({
+                    ...row,
+                    tariffName: decryptResponseData(row.tariffName),
+                })),
             tariffVariableDetails: state?.ManageTariffs?.DetailTariff[0]?.variableTariff || [],
             tariffDetails: state?.ManageTariffs?.DetailTariff[0] || {},
             BusinessDetail: state?.locationsList?.LocManBussDetail[0],
@@ -519,7 +524,7 @@ const Tariff = () => {
                                                 Tariff Name
                                             </p>
                                             <span className='model-data-small-title'>
-                                                {tariffDetails && tariffDetails?.tariffName}
+                                                {decryptResponseData(tariffDetails && tariffDetails?.tariffName)}
                                             </span>
                                         </li>
                                         <li>

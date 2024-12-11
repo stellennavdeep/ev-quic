@@ -20,6 +20,7 @@ import CustomButton from '../../../Components/Common/CustomButton';
 import BreadCrumb from '../../../Components/Common/BreadCrumb';
 import ContentLoader from '../../../Components/Common/ContentLoader';
 import { ClickTrigger } from 'lord-icon-element';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Location = (props) => {
     document.title = "Location | StellenEV";
@@ -89,16 +90,26 @@ const Location = (props) => {
 
     const { locationList, businessList, BusinessDetail, loading } = useSelector((state) => ({
         locationList: state?.locationsList?.allLocationList.filter(
-            (i) => i.status != "Deleted"
-        ),
+            (i) => i.status != "Deleted")
+            .map(row => ({
+                ...row,
+
+                locationName: decryptResponseData(row.locationName),
+                lFirstName: decryptResponseData(row.lFirstName),
+                lLastName: decryptResponseData(row.lLastName),
+                lEmail: decryptResponseData(row.lEmail),
+            })),
         businessList: state?.businessList?.allBusinessList.filter(
             (i) => i.status != "Deleted"
-        ),
+        ).map(row => ({
+            ...row,
+
+            businessName: decryptResponseData(row.businessName),
+        })),
         BusinessDetail: state?.locationsList?.LocManBussDetail[0],
         loading: state.Toast.loader
     }));
 
-    console.log('loading', loading);
 
     useEffect(() => {
         if (businessList?.length > 0) {
@@ -122,7 +133,13 @@ const Location = (props) => {
 
     useEffect(() => {
         if (locationList.length > 0) {
-            setLocationListData(locationList);
+
+            let a = locationList.map(row => ({
+                ...row,
+                businessName: decryptResponseData(row.businessName),
+            }))
+
+            setLocationListData(a);
             const numOfConn = locationList?.map((e, i) => e.nConnectors).reduce((Acc, e) => Acc + e, 0);
 
             setNoOfConnectors(numOfConn);
@@ -407,21 +424,43 @@ const Location = (props) => {
                             {/* {getUserRole() !== 'LM' && <li className="list-inline-item"> */}
                             {window.localStorage.getItem('users') !== null && window.localStorage.getItem('users') !== undefined && JSON.parse(window.localStorage.getItem('users')).userRole !== 'LocationManager' && <li className="list-inline-item">
                                 {
+                                    (item.row.original.isVerified === 0 &&
+                                        <>
+                                            <div style={{ display: 'flex', alignItems: 'center', color: 'red' }}>
+                                                <i className="bx bx-x bx-sm" aria-hidden="true" style={{ marginRight: '4px' }}></i>
+                                                <p style={{ margin: 0, marginRight: '4px' }}>Not Verified</p>
+                                            </div>
+                                            <p
+                                                style={{ margin: 0, cursor: 'pointer', color: '#5C8ADC', textDecoration: 'underline', fontSize: '12px' }}
+                                                onClick={(e) => {
+                                                    setButtonIndex(item.row.id)
+                                                    e.stopPropagation();
+                                                    dispatch(resendLocationInvite({ locationId: item.row.original.locationId }));
+                                                }}
+                                            >
+                                                Resend-Invitation
+                                            </p>
+                                        </>
 
-                                    (item.row.original.isVerified === 0) ?
-                                        <CustomButton
-                                            disabled={item.row.original.checked === false ? true : false}
-                                            title='Resend invite'
-                                            type='button'
-                                            loading={item.row.id === buttonIndex && loading}
-                                            className='resendBtn'
-                                            onClick={(e) => {
-                                                setButtonIndex(item.row.id)
-                                                e.stopPropagation();
-                                                dispatch(resendLocationInvite({ locationId: item.row.original.locationId }));
-                                            }}
-                                        />
-                                        : '-'
+                                    ) || <><div style={{ display: 'flex', alignItems: 'center', color: 'green' }}>
+                                        <i className="bx bx-check bx-sm" aria-hidden="true" style={{ marginRight: '4px' }}></i>
+                                        <p style={{ margin: 0, marginRight: '4px' }}>Verified</p>
+                                    </div></>
+
+                                    // (item.row.original.isVerified === 0) ?
+                                    //     <CustomButton
+                                    //         disabled={item.row.original.checked === false ? true : false}
+                                    //         title='Resend invite'
+                                    //         type='button'
+                                    //         loading={item.row.id === buttonIndex && loading}
+                                    //         className='resendBtn'
+                                    //         onClick={(e) => {
+                                    //             setButtonIndex(item.row.id)
+                                    //             e.stopPropagation();
+                                    //             dispatch(resendLocationInvite({ locationId: item.row.original.locationId }));
+                                    //         }}
+                                    //     />
+                                    //     : '-'
                                 }
                             </li>}
                             {item.row.original.MANAGER && <li className="list-inline-item edit">
@@ -564,7 +603,7 @@ const Location = (props) => {
                                                 JSON?.parse(window.localStorage.getItem('users'))?.userRole == 'LocationManager' &&
 
                                                 <Row className='locationManager locationManagerHeight'>
-                                                    <p className='headerTxt'>{BusinessDetail?.businessName}</p>
+                                                    <p className='headerTxt'>{decryptResponseData(BusinessDetail?.businessName)}</p>
                                                     <Row className='dStrucutre'>
                                                         <div className='dLeft'>
                                                             <div className='dBox imageBox'>
@@ -576,7 +615,7 @@ const Location = (props) => {
                                                                                 alt=''
 
                                                                             />
-                                                                            : <span style={{ color: '#fff', fontSize: '20px' }}>{BusinessDetail?.businessName?.toUpperCase().match(/\b\w/g).join('')}</span>}
+                                                                            : <span style={{ color: '#fff', fontSize: '20px' }}>{decryptResponseData(BusinessDetail?.businessName?.toUpperCase().match(/\b\w/g).join(''))}</span>}
                                                                     </div>
                                                                 </div>
                                                             </div>
@@ -590,13 +629,13 @@ const Location = (props) => {
                                                                 <div className='dBox'>
                                                                     <div className='content'>
                                                                         <p className='title mb-2'>Business owner name</p>
-                                                                        <p className='txt1 textOverflow mb-1'>{getValueFromObject('firstName', BusinessDetail, '')} {getValueFromObject('lastName', BusinessDetail, '')}</p>
+                                                                        <p className='txt1 textOverflow mb-1'>{decryptResponseData(getValueFromObject('firstName', BusinessDetail, ''))} {decryptResponseData(getValueFromObject('lastName', BusinessDetail, ''))}</p>
                                                                     </div>
                                                                 </div>
                                                                 <div className='dBox'>
                                                                     <div className='content'>
                                                                         <p className='title  mb-2'>Email address</p>
-                                                                        <p className='txt1  mb-1'>{getValueFromObject('email', BusinessDetail, '')}</p>
+                                                                        <p className='txt1  mb-1'>{decryptResponseData(getValueFromObject('email', BusinessDetail, ''))}</p>
                                                                     </div>
                                                                 </div>
                                                                 <div className='dBox'>
@@ -639,7 +678,7 @@ const Location = (props) => {
                                                             customPageSize={15}
                                                             setfilteredTable={setfilteredTable}
                                                             isDropdown={window.localStorage.getItem('users') !== null && window.localStorage.getItem('users') !== undefined && JSON.parse(window.localStorage.getItem('users')).userRole !== ('LocationManager' || 'BusinessOwner') ? false : true}
-                                                            dropDownItems={businessName.sort((a, b) => { return a.value.toLowerCase() > b.value.toLowerCase() ? 1 : -1 })}
+                                                            dropDownItems={businessName.sort((a, b) => { return a.value?.toLowerCase() > b.value?.toLowerCase() ? 1 : -1 })}
                                                             onSelect={(evt) => {
                                                                 setSelectValue(evt);
 
@@ -651,7 +690,12 @@ const Location = (props) => {
                                                                     dispatch(allLocation(`?id=${evt?.BusinessID}`));
                                                                     if (locationList?.length > 0) {
                                                                         setShowNoData(false);
-                                                                        setLocationListData(locationList)
+                                                                        let a = locationList.map(row => ({
+                                                                            ...row,
+                                                                            businessName: decryptResponseData(row.businessName),
+                                                                        }))
+
+                                                                        setLocationListData(a)
                                                                     } else {
                                                                         setShowNoData(true);
                                                                     }

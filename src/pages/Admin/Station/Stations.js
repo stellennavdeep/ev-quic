@@ -24,6 +24,7 @@ import { getUserRole } from '../../../helpers/helper.service';
 import useWebSocket from 'react-use-websocket';
 // const WS_URL = 'ws:/192.168.1.100:8000';
 import ReactInputMask from 'react-input-mask';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Stations = () => {
     document.title = "Station | StellenEV";
@@ -98,8 +99,16 @@ const Stations = () => {
 
     const { ListAllStations, businessList, locationList, socketData, allConnectorStationList } = useSelector(state => ({
         ListAllStations: state?.ManageStations?.listAllStation,
-        businessList: state?.businessList?.allBusinessList,
-        locationList: state?.locationsList?.allLocationList,
+        businessList: state?.businessList?.allBusinessList
+            .map(row => ({
+                ...row,
+                businessName: decryptResponseData(row.businessName),
+            })),
+        locationList: state?.locationsList?.allLocationList
+            .map(row => ({
+                ...row,
+                locationName: decryptResponseData(row.locationName),
+            })),
         // socketData: state?.ManageStations?.getSocketStatus?.data != undefined ? state?.ManageStations?.getSocketStatus?.data : JSON.parse(window.localStorage.getItem('socketHeart')),
         socketData: JSON.parse(window.localStorage.getItem('socketHeart')),
         allConnectorStationList: state?.locationsList?.allConnectorStationList,
@@ -159,13 +168,20 @@ const Stations = () => {
     useEffect(() => {
         let soketHeartData = JSON.parse(window.localStorage.getItem('socketHeart'));
         if (soketHeartData?.length > 0) {
+            console.log(soketHeartData, 'soketHeartData')
             const updatedListAllStations = ListAllStations.map(location => {
-                const matchingHeartbeat = soketHeartData?.find(hb => hb.chargerId === location.stationName && hb.updateResp === 'Accepted');
+                const matchingHeartbeat = soketHeartData?.find(hb => hb.chargerId === location.stationName);
                 // location['connectorStatus'] = matchingHeartbeat ? 'Available' : 'Unavailable';
                 // return { ...location };
                 return { ...location, connectorStatus: matchingHeartbeat ? 'Available' : 'Unavailable' };
             });
-            setListAllStationsNewData(updatedListAllStations)
+            let a = updatedListAllStations.map(row => ({
+                ...row,
+                locationName: decryptResponseData(row.locationName),
+                modelName: decryptResponseData(row.modelName),
+                businessName: decryptResponseData(row.businessName),
+            }))
+            setListAllStationsNewData(a)
         }
 
     }, [window.localStorage.getItem('socketHeart'), ListAllStations]);
@@ -264,7 +280,14 @@ const Stations = () => {
             }
 
             )
-            setListAllStationsNewData(ListAllStationsNew)
+            let a = ListAllStationsNew.map(row => ({
+                ...row,
+                locationName: decryptResponseData(row.locationName),
+                modelName: decryptResponseData(row.modelName),
+                businessName: decryptResponseData(row.businessName),
+
+            }))
+            setListAllStationsNewData(a)
         }
 
 
@@ -275,7 +298,7 @@ const Stations = () => {
 
 
             const updatedListAllStations = ListAllStations.map(location => {
-                const matchingHeartbeat = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName && hb.updateResp === 'Accepted');
+                const matchingHeartbeat = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName);
                 // location['connectorStatus'] = matchingHeartbeat ? 'Available' : 'Unavailable';
                 // return { ...location };
                 return { ...location, connectorStatus: matchingHeartbeat ? 'Available' : 'Unavailable' };
@@ -284,18 +307,33 @@ const Stations = () => {
 
             console.log(filteredStations, 'filteredStations')
 
-            setListAllStationsNewData(filteredStations);
+            let a = filteredStations.map(row => ({
+                ...row,
+                locationName: decryptResponseData(row.locationName),
+                modelName: decryptResponseData(row.modelName),
+                businessName: decryptResponseData(row.businessName),
+
+            }))
+            setListAllStationsNewData(a);
         } else {
 
             const updatedListAllStations = ListAllStations.map(location => {
-                const matchingHeartbeat = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName && hb.updateResp === 'Accepted');
+                const matchingHeartbeat = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName);
                 // location['connectorStatus'] = matchingHeartbeat ? 'Available' : 'Unavailable';
                 // return { ...location };
                 return { ...location, connectorStatus: matchingHeartbeat ? 'Available' : 'Unavailable' };
             });
             // If no status filter is applied, retain the original list
             // temp causing issue with offline
-            setListAllStationsNewData(updatedListAllStations);
+            let a = updatedListAllStations.map(row => ({
+                ...row,
+                locationName: decryptResponseData(row.locationName),
+                modelName: decryptResponseData(row.modelName),
+                businessName: decryptResponseData(row.businessName),
+
+            }))
+
+            setListAllStationsNewData(a);
         }
 
 
@@ -562,13 +600,13 @@ const Stations = () => {
     // custom sort fn
     const handleBusinesNameSort = React.useMemo(() => {
         return (rowA, rowB, columnId, desc) => {
-            return rowA.values.businessName.toLowerCase() > rowB.values.businessName.toLowerCase() ? 1 : -1;
+            return rowA.values.businessName?.toLowerCase() > rowB.values.businessName?.toLowerCase() ? 1 : -1;
         }
     }, [])
 
     const handleStationNameSort = React.useMemo(() => {
         return (rowA, rowB, columnId, desc) => {
-            return rowA.values.stationName.toLowerCase() > rowB.values.stationName.toLowerCase() ? 1 : -1;
+            return rowA.values.stationName?.toLowerCase() > rowB.values.stationName?.toLowerCase() ? 1 : -1;
         }
     }, [])
 
@@ -768,7 +806,7 @@ const Stations = () => {
                                                 customFilter={true}
                                                 allFilter={false}
                                                 // BUSINESS FILTER
-                                                bussinessSelectData={tempArray.concat(businessName.sort((a, b) => { return a.value.toLowerCase() > b.value.toLowerCase() ? 1 : -1 }))}
+                                                bussinessSelectData={tempArray.concat(businessName.sort((a, b) => { return a.value?.toLowerCase() > b.value?.toLowerCase() ? 1 : -1 }))}
                                                 typeSelectData={typeSelectDataArray}
                                                 BusinessSelect={bSelectFilter}
                                                 TypeSelect={typeSelectFilter}
@@ -805,7 +843,7 @@ const Stations = () => {
                                                 stationCheckedValue={activeInactiveFilter || ''}
 
                                                 // LOCATION FILTER
-                                                locationData={locationListDAta.sort((a, b) => { return a.value.toLowerCase() > b.value.toLowerCase() ? 1 : -1 })}
+                                                locationData={locationListDAta.sort((a, b) => { return a.value?.toLowerCase() > b.value?.toLowerCase() ? 1 : -1 })}
                                                 LocationSelect={lSelectFilter}
                                                 modelNameFilter={modelNameFilter}
 

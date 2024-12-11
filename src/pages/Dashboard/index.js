@@ -67,6 +67,9 @@ import HighchartsHeatmap from "highcharts/modules/heatmap";
 
 import HighchartsReact from "highcharts-react-official";
 import ExportModule from "highcharts/modules/exporting";
+import { decryptResponseData } from '../../helpers/encryptDecrypt'
+
+
 HighchartsHeatmap(Highcharts);
 ExportModule(Highcharts);
 
@@ -351,8 +354,8 @@ const Dashboard = () => {
   const [filterstationId, setFilterstationId] = useState("");
   const [filterConnectorId, setFilterconnectorId] = useState("");
 
-  const [locationFilterData, setLocationFilterData] = useState("");
-  const [stationFilterData, setStationFilterData] = useState("");
+  const [locationFilterData, setLocationFilterData] = useState([]);
+  const [stationFilterData, setStationFilterData] = useState([]);
   const [connectorListDAta, setConnectorFilterDAta] = useState("");
   const [energyConsumeRange, setEnergyConsumeRange] = useState([0, 10000]);
   const [energyFilter, setEnergyFilter] = useState(false);
@@ -1498,7 +1501,7 @@ const Dashboard = () => {
       const BusinessName = setBusiness();
       setBusinessName([...BusinessName]);
 
-      setBusinessApi(businessList[0]?.businessName);
+      setBusinessApi(decryptResponseData(businessList[0]?.businessName));
       setBusinessApiId(businessList[0]?.businessId);
       dispatch(
         getBusinessTransactionSA(
@@ -2320,7 +2323,16 @@ const Dashboard = () => {
     setnewDropDownList(updatedList);
     if (!superAdminFilterModel) {
       if (updatedList.length > 0) {
-        setBusinessApi(updatedList[0].value);
+
+        if (buttonSelectedValue === 'Connector') {
+          setBusinessApi(decryptResponseData(updatedList[0].value.split(' ')[0]) + ' ' + updatedList[0].value.split(' ')[1])
+        } else if (buttonSelectedValue === 'Station') {
+          setBusinessApi(updatedList[0].value);
+        } else {
+          setBusinessApi(decryptResponseData(updatedList[0].value));
+
+        }
+        // setBusinessApi(decryptResponseData(updatedList[0].value));
         dispatch(
           getBusinessTransactionSA(
             `?${buttonSelectedValue.toLowerCase()}Id=${updatedList[0].id.split("-")[0]
@@ -2992,7 +3004,18 @@ const Dashboard = () => {
                   </Label>
                   <CustomDropdown
                     placeholder="Business Name"
-                    dropDownItems={newDropDownList}
+                    dropDownItems={newDropDownList.map(row => {
+                      const decryptedValue = decryptResponseData(row.value);
+                      const originalNumberPart = row.value.split(' ')[1];
+                      return {
+                        ...row,
+                        value: buttonSelectedValue === 'Connector'
+                          ? `${decryptResponseData(row.value.split(' ')[0])} ${originalNumberPart}`
+                          : buttonSelectedValue === 'Station'
+                            ? row.value
+                            : decryptedValue,
+                      };
+                    })}
                     selectedValue={businessApi}
                     defaultValue={businessApi}
                     onSelect={(evt) => {
@@ -3737,7 +3760,11 @@ const Dashboard = () => {
                     <CustomDropdown
                       className="allDropdowns"
                       moreValue={true}
-                      dropDownItems={businessName}
+                      dropDownItems={businessName.map(row => ({
+                        ...row,
+                        value: decryptResponseData(row.value),
+                      }))
+                      }
                       defaultValue={getBusId}
                       placeholder={"Choose Business"}
                       selectedValue={getBusId}
@@ -3760,7 +3787,10 @@ const Dashboard = () => {
                     <CustomDropdown
                       className="allDropdowns"
                       moreValue={true}
-                      dropDownItems={locationFilterData}
+                      dropDownItems={locationFilterData?.map(row => ({
+                        ...row,
+                        value: decryptResponseData(row.value),
+                      }))}
                       defaultValue={getLocId}
                       placeholder={"Choose Location"}
                       selectedValue={getLocId}

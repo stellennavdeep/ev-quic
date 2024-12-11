@@ -17,6 +17,7 @@ import avatar from '../assets/images/users/avatar-1.jpg'
 import { getValueFromObject } from '../helpers/helper.service';
 import { socket } from '../App';
 import { logoutUserSuccess } from '../store/actions';
+import { decryptResponseData } from '../helpers/encryptDecrypt'
 
 const Header = ({ headerClass }) => {
     const history = useHistory();
@@ -141,14 +142,17 @@ const Header = ({ headerClass }) => {
                                     }}>
                                         {userDetails?.profileImage ?
                                             <img src={`${process.env.REACT_APP_CLOUDINARY_URL}${userDetails?.profileImage}`} alt='' />
-                                            : <span style={{ color: '#fff' }}>{`${userDetails?.firstName} ${userDetails?.lastName}`?.toUpperCase()?.match(/\b\w/g)?.join('')}</span>
+                                            : <span style={{ color: '#fff' }}>{`${decryptResponseData(userDetails?.firstName)} ${decryptResponseData(userDetails?.lastName)}`?.toUpperCase()?.match(/\b\w/g)?.join('')}</span>
                                         }
                                     </div>
                                 </div>
                                 <div className='right'>
-                                  <p className='text' onClick={() => history.push('/profile')}>
-                                    {(getValueFromObject('firstName', userDetails, '') || '').charAt(0).toUpperCase() + (getValueFromObject('firstName', userDetails, '') || '').slice(1)} 
-                                    {(getValueFromObject('lastName', userDetails, '') || '').charAt(0).toUpperCase() + (getValueFromObject('lastName', userDetails, '') || '').slice(1)}
+                                    <p className='text' onClick={() => {
+                                        history.push('/profile')
+                                    }}>
+                                        {decryptResponseData(getValueFromObject('firstName', userDetails, '')).charAt(0).toUpperCase() + decryptResponseData(getValueFromObject('firstName', userDetails, '')).slice(1)}
+                                        {' '}
+                                        {decryptResponseData(getValueFromObject('lastName', userDetails, '')).charAt(0).toUpperCase() + decryptResponseData(getValueFromObject('lastName', userDetails, '')).slice(1)}
                                     </p>
                                     <p className='logOut' onClick={() => {
                                         history.push('/logout');
@@ -162,7 +166,7 @@ const Header = ({ headerClass }) => {
                                         window.localStorage.removeItem('businessName')
                                         window.localStorage.setItem('current', 'login');
                                         //const color = JSON.parse(window.sessionStorage.getItem("users"));
-                                        document.getElementById('12').setAttribute("data-theme", '#230C38');
+                                        document.getElementById('12').setAttribute("data-theme", '#37D3EE');
 
 
                                         // force reload on logging out for protected routes to initialize

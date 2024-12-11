@@ -12,6 +12,7 @@ import TableContainer from '../../../Components/Common/TableContainer';
 import { getBusinessDetails, allLocation, activateDeactivateBusinessAction, deleteBusinessAction } from '../../../store/actions';
 import { getUserRole, getValueFromObject } from '../../../helpers/helper.service';
 import ContentLoader from '../../../Components/Common/ContentLoader';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const BussinessDetail = (props) => {
     document.title = "Businesses | StellenEV";
@@ -57,7 +58,7 @@ const BussinessDetail = (props) => {
     useEffect(() => {
         if (state !== undefined) {
             const businessId = state?.state?.value;
-            console.log("businessId 60",businessId)
+            console.log("businessId 60", businessId)
             dispatch(getBusinessDetails(props.history, businessId));
             dispatch(allLocation(`?id=${businessId}`));
         }
@@ -66,7 +67,14 @@ const BussinessDetail = (props) => {
 
     const { businessDetail, businessLocationDetail } = useSelector(state => ({
         businessDetail: state?.businessList?.businessDetail,
-        businessLocationDetail: state?.locationsList?.allLocationList,
+        businessLocationDetail: state?.locationsList?.allLocationList.map(row => ({
+            ...row,
+            locationName: decryptResponseData(row.locationName),
+            lFirstName: decryptResponseData(row.lFirstName),
+            lLastName: decryptResponseData(row.lLastName),
+            lEmail: decryptResponseData(row.lEmail),
+
+        })),
     }));
     useEffect(() => {
         setTimeout(() => {
@@ -365,7 +373,7 @@ const BussinessDetail = (props) => {
                         pageTitle="Businesses"
                         OnClickpageTitle={(e) => { e.preventDefault(); history.goBack(); }}
                         OnClickpageTitle2={(e) => { e.preventDefault(); history.goBack(); }}
-                        title={businessDetail[0]?.businessName} />
+                        title={decryptResponseData(businessDetail[0]?.businessName)} />
                     {StationLoader
                         ? <div className='businessDetailPage'>
                             <Row>
@@ -373,7 +381,7 @@ const BussinessDetail = (props) => {
                                     <Card>
                                         <CardHeader>
                                             <p className='headerTxt'>
-                                                {getValueFromObject('businessName', businessDetail[0], '-')}
+                                                {decryptResponseData(getValueFromObject('businessName', businessDetail[0], '-'))}
                                             </p>
                                             {/* business role start*/}
                                             {/* {!(getUserRole()) */}
@@ -387,11 +395,11 @@ const BussinessDetail = (props) => {
                                                                         src={process.env.REACT_APP_CLOUDINARY_URL + businessDetail[0]?.businessLogo}
                                                                         alt=''
                                                                     /> :
-                                                                    <span style={{ color: '#fff', fontSize: '20px' }}>{businessDetail[0]?.businessName?.toUpperCase().match(/\b\w/g).join('')}</span>
+                                                                    <span style={{ color: '#fff', fontSize: '20px' }}>{decryptResponseData(businessDetail[0]?.businessName?.toUpperCase().match(/\b\w/g).join(''))}</span>
 
                                                                 }
                                                             </div>
-                                                            <p className='text-center'>{getValueFromObject('businessName', businessDetail[0], '-')}</p>
+                                                            <p className='text-center'>{decryptResponseData(getValueFromObject('businessName', businessDetail[0], '-'))}</p>
                                                         </div>
                                                     </Col>
                                                     <Col lg={10} className='mb-2 rightPartCOlMain'>
@@ -518,7 +526,7 @@ const BussinessDetail = (props) => {
                                                                                 src={process.env.REACT_APP_CLOUDINARY_URL + businessDetail[0]?.businessLogo}
                                                                                 alt=''
                                                                             /> :
-                                                                            <span style={{ color: '#fff', fontSize: '20px' }}>{businessDetail[0]?.businessName?.toUpperCase().match(/\b\w/g).join('')}</span>
+                                                                            <span style={{ color: '#fff', fontSize: '20px' }}>{decryptResponseData(businessDetail[0]?.businessName?.toUpperCase().match(/\b\w/g).join(''))}</span>
                                                                         }
                                                                     </div>
                                                                 </div>
@@ -530,13 +538,13 @@ const BussinessDetail = (props) => {
                                                             <div className='dBox'>
                                                                 <div className='content'>
                                                                     <p className='title mb-2'>Business owner name</p>
-                                                                    <p className='txt1 textOverflow mb-1'>{getValueFromObject('firstName', businessDetail[0], '-')} {getValueFromObject('lastName', businessDetail[0], '-')}</p>
+                                                                    <p className='txt1 textOverflow mb-1'>{decryptResponseData(getValueFromObject('firstName', businessDetail[0], '-'))} {decryptResponseData(getValueFromObject('lastName', businessDetail[0], '-'))}</p>
                                                                 </div>
                                                             </div>
                                                             <div className='dBox'>
                                                                 <div className='content'>
                                                                     <p className='title textOverflow mb-2'>Email address</p>
-                                                                    <p className='txt1 mb-1'><a href='mailto:someone@example.com' target="">{getValueFromObject('email', businessDetail[0], '-')}</a></p>
+                                                                    <p className='txt1 mb-1'><a href='mailto:someone@example.com' target="">{decryptResponseData(getValueFromObject('email', businessDetail[0], '-'))}</a></p>
                                                                 </div>
                                                             </div>
                                                             <div className='dBox'>

@@ -34,6 +34,7 @@ import { EMPTY_EVSE_CONNECTOR } from "../../../../store/assetsManagement/actionT
 import CustomButton from "../../../../Components/Common/CustomButton";
 import { set } from "react-hook-form";
 import { getUserRole } from "../../../../helpers/helper.service";
+import { decryptResponseData } from '../../../../helpers/encryptDecrypt'
 
 // register lottie and define custom element
 
@@ -98,9 +99,15 @@ const AddStation = (props) => {
 
 
     const { locationList, genratedStatonName, listAllEvse, getDetailEvseConnector, getConnetorTypes, loading, stationDetails, locationDetail, BusinessDetail } = useSelector(state => ({
-        locationList: state?.locationsList?.allLocationList,
+        locationList: state?.locationsList?.allLocationList.map(row => ({
+            ...row,
+            locationName: decryptResponseData(row.locationName),
+        })),
         genratedStatonName: state?.ManageStations?.StationName,
-        listAllEvse: state?.AssetManagment?.listAllEvse,
+        listAllEvse: state?.AssetManagment?.listAllEvse.map(row => ({
+            ...row,
+            modelName: decryptResponseData(row.modelName),
+        })),
         getDetailEvseConnector: state?.AssetManagment?.detailEvseConnector,
         getConnetorTypes: state?.AssetManagment?.connectorTypes,
         stationDetails: stationTYpe === 'EDIT' && state?.ManageStations?.DetailStation[0],
@@ -159,13 +166,18 @@ const AddStation = (props) => {
             const GroupOptions1 = locationList.map((e, i) => {
                 return {
                     id: `${e.locationId}`,
-                    value:  `${e.businessName}`,
+                    value: `${e.businessName}`,
                     secondValue: `${e.locationName}`,
-                    thirdValue:  e.region ? `${e.region}, ${e.city}` : (e.city || e.address),
+                    thirdValue: e.region ? `${e.region}, ${e.city}` : (e.city || e.address),
                     businessId: `${e.businessId}`
                 }
             })
-            setLocationDetails(GroupOptions1);
+            let a = GroupOptions1.map(row => ({
+                ...row,
+                secondValue: decryptResponseData(row.secondValue),
+                value: decryptResponseData(row.value),
+            }))
+            setLocationDetails(a);
         }
     }, [locationList, getLocId]);
 
@@ -385,12 +397,12 @@ const AddStation = (props) => {
         enableReinitialize: true,
 
         initialValues: {
-            stationName: stationDetails?.stationName || '',
+            stationName: decryptResponseData(stationDetails?.stationName) || '',
             maxPowerSupply: stationDetails?.maxPower || '',
             firmwareVersion: '',
             stationType: `${stationDetails?.stationType}` || '',
             location: `${stationDetails?.region}, ${stationDetails?.city}` || '',
-            model: `${stationDetails?.modelName}` || '',
+            model: `${decryptResponseData(stationDetails?.modelName)}` || '',
             reservedValue: stationDetails?.isReservable === "true" ? true : false
 
             // Loader: loading || false
@@ -497,8 +509,8 @@ const AddStation = (props) => {
                         // title="Station-1"
                         title={stationTYpe === 'EDIT' ? addStationForm.values.stationName.trimStart() : "Add Station"}
                         // pageTitle="Titania Pvt Ltd"
-                        pageTitle={stationTYpe === 'EDIT' ? stationDetails?.businessName : "Station"}
-                        pageTitle2={stationTYpe === 'EDIT' && stationDetails?.locationName}
+                        pageTitle={stationTYpe === 'EDIT' ? decryptResponseData(stationDetails?.businessName) : "Station"}
+                        pageTitle2={stationTYpe === 'EDIT' && decryptResponseData(stationDetails?.locationName)}
                         // pageTitle2='Location Name 01'
                         OnClickpageTitle={(e) => {
                             e.preventDefault();
@@ -612,33 +624,33 @@ const AddStation = (props) => {
                                                                         Station Name
                                                                     </Label>
                                                                     <Input
-                                                                    name="stationName"
-                                                                    type="text"
-                                                                    className="form-control"
-                                                                    id="firstnameInput"
-                                                                    placeholder="Enter Station Name"
-                                                                    readOnly={staReadOnly}
-                                                                    maxLength={50}
-                                                                    value={addStationForm?.values?.stationName?.trimStart() || ''}
-                                                                    invalid={
-                                                                        addStationForm.errors.stationName && addStationForm.touched.stationName ? true : false
-                                                                    }
-                                                                    onChange={(e) => {
-                                                                        // Allow letters, numbers, hyphens, and spaces
-                                                                        const val = e.target.value.replace(/[^a-zA-Z0-9-\s]/g, '');
-                                                                        const isValids = e.target.value.match(/[^a-zA-Z0-9-\s]/g);
-                                                                        addStationForm.handleChange(e);
-
-                                                                        // dispatch(checkStationName based on type
-                                                                        if (isValids == null && e.target.value.length > 0) {
-                                                                            dispatch(checkStationName(
-                                                                                stationTYpe === 'EDIT' ? `?stationId=${stationDetails?.stationId}` : `?stationId=`,
-                                                                                { stationName: val }
-                                                                            ));
+                                                                        name="stationName"
+                                                                        type="text"
+                                                                        className="form-control"
+                                                                        id="firstnameInput"
+                                                                        placeholder="Enter Station Name"
+                                                                        readOnly={staReadOnly}
+                                                                        maxLength={50}
+                                                                        value={addStationForm?.values?.stationName?.trimStart() || ''}
+                                                                        invalid={
+                                                                            addStationForm.errors.stationName && addStationForm.touched.stationName ? true : false
                                                                         }
-                                                                    }}
-                                                                    onKeyUp={addStationForm.handleBlur}
-                                                                />
+                                                                        onChange={(e) => {
+                                                                            // Allow letters, numbers, hyphens, and spaces
+                                                                            const val = e.target.value.replace(/[^a-zA-Z0-9-\s]/g, '');
+                                                                            const isValids = e.target.value.match(/[^a-zA-Z0-9-\s]/g);
+                                                                            addStationForm.handleChange(e);
+
+                                                                            // dispatch(checkStationName based on type
+                                                                            if (isValids == null && e.target.value.length > 0) {
+                                                                                dispatch(checkStationName(
+                                                                                    stationTYpe === 'EDIT' ? `?stationId=${stationDetails?.stationId}` : `?stationId=`,
+                                                                                    { stationName: val }
+                                                                                ));
+                                                                            }
+                                                                        }}
+                                                                        onKeyUp={addStationForm.handleBlur}
+                                                                    />
 
 
                                                                     {addStationForm.errors.stationName && addStationForm.touched.stationName ? (
@@ -673,7 +685,7 @@ const AddStation = (props) => {
                                                                         className={stationTYpe === 'EDIT' ? 'allDropdowns read_OnlyDropdown' : 'allDropdowns'}
                                                                         dropDownItems={GetModal}
                                                                         disabled={stationTYpe === 'EDIT' ? true : false}
-                                                                        defaultValue={stationTYpe === 'EDIT' ? `${stationDetails?.modelName}` : ''}
+                                                                        defaultValue={stationTYpe === 'EDIT' ? `${(decryptResponseData(stationDetails?.modelName))}` : ''}
                                                                         placeholder={'Choose Model'}
                                                                         selectedValue={selectedGroup2}
                                                                         onSelect={evt => {

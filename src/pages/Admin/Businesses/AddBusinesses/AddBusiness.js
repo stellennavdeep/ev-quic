@@ -15,6 +15,7 @@ import { addNewBusiness, editBusiness, getBusinessDetails, getMatchEmail } from 
 import { uploadFile } from '../../../../helpers/helper.service';
 import 'react-phone-input-2/lib/style.css'
 import { parsePhoneNumberFromString } from 'libphonenumber-js';
+import { decryptResponseData } from '../../../../helpers/encryptDecrypt'
 
 const AddBusiness = (props) => {
     document.title = window.location.href.includes('edit') ? "Edit Businesses | StellenEV" : "Add Businesses | StellenEV";
@@ -108,9 +109,13 @@ const AddBusiness = (props) => {
         enableReinitialize: true,
 
         initialValues: {
-            businessName: (businessDetail[0] && businessDetail[0].businessName) || '',
-            businessOwnerName: businessDetail[0] && (businessDetail[0]?.firstName !== '') ? businessDetail[0]?.lastName !== '' ? `${businessDetail[0]?.firstName} ${businessDetail[0]?.lastName}` : businessDetail[0]?.firstName : '',
-            email: (businessDetail[0] && businessDetail[0].email) || "",
+            businessName: (decryptResponseData(businessDetail[0] && businessDetail[0].businessName)) || '',
+            businessOwnerName: (businessDetail[0] && decryptResponseData(businessDetail[0].firstName) !== '')
+                ? decryptResponseData(businessDetail[0].lastName) !== ''
+                    ? `${decryptResponseData(businessDetail[0].firstName)} ${decryptResponseData(businessDetail[0].lastName)}`
+                    : decryptResponseData(businessDetail[0].firstName)
+                : '',
+            email: (decryptResponseData(businessDetail[0] && businessDetail[0].email)) || "",
             contactNumber: (typeCheck === 'Edit' ? mergedContactNumber : '') || '',
             website: (businessDetail[0] && businessDetail[0].website) || "",
             businessLogo: (businessDetail[0] && businessDetail[0].businessLogo) || '',
@@ -130,7 +135,7 @@ const AddBusiness = (props) => {
                     .required(),
                 // contactNumber: Yup.string().test('phoneNumberValid', 'Invalid phone number', () => phoneNumberValid)
                 //     .required('Phone number is required'),
-                    // .matches(/^([0-9]{8,15})$/, 'Please enter a valid phone number'),
+                // .matches(/^([0-9]{8,15})$/, 'Please enter a valid phone number'),
                 website: Yup.string()
                     .test('upc', 'Please provide a valid website address in lowercase', function (value) {
                         return value?.match(/[A-Z]/g) == null
@@ -195,10 +200,10 @@ const AddBusiness = (props) => {
     });
 
     useEffect(() => {
-        console.log('addbusinesses',addbusinesses);
-        
+        console.log('addbusinesses', addbusinesses);
+
     }, [addbusinesses])
-    
+
 
     return (
         <React.Fragment>
@@ -218,7 +223,7 @@ const AddBusiness = (props) => {
                                 : "Add Business"
                         }
                         pageTitle="Businesses"
-                        pageTitle2={typeCheck === 'Edit' && businessDetail[0]?.businessName}
+                        pageTitle2={typeCheck === 'Edit' && decryptResponseData(businessDetail[0]?.businessName)}
                         OnClickpageTitle={(e) => {
                             e.preventDefault();
                             history.goBack();
@@ -347,7 +352,7 @@ const AddBusiness = (props) => {
                                                                                     const mergedContactNumber = `+${item.countryCode}${item.contactNumber}`;
                                                                                     return (
                                                                                         <li key={index} onClick={() => {
-                                                                                            addbusinesses.setFieldValue('email', item.email, { shouldValidate: true })
+                                                                                            addbusinesses.setFieldValue('email', decryptResponseData(item.email), { shouldValidate: true })
                                                                                             setTimeout(() => {
                                                                                                 setRead(true);
                                                                                                 addbusinesses.setFieldValue('contactNumber', mergedContactNumber, { shouldValidate: true });
@@ -356,14 +361,18 @@ const AddBusiness = (props) => {
                                                                                                 if (item.firstName == '' && item.lastName == '') {
                                                                                                     return;
                                                                                                 }
-                                                                                                addbusinesses.setFieldValue('businessOwnerName', `${item?.firstName} ${item?.lastName}`, { shouldValidate: true })
+                                                                                                addbusinesses.setFieldValue(
+                                                                                                    'businessOwnerName',
+                                                                                                    `${decryptResponseData(item?.firstName || '')} ${decryptResponseData(item?.lastName || '')}`,
+                                                                                                    { shouldValidate: true }
+                                                                                                );
                                                                                             }, 100)
                                                                                             setTimeout(() => {
                                                                                                 addbusinesses.setFieldTouched('businessOwnerName', true);
                                                                                                 addbusinesses.setFieldTouched('contactNumber', { shouldValidate: true });
                                                                                             }, 1000)
                                                                                             setChangeEmailValue(false);
-                                                                                        }}>{item.email}</li>
+                                                                                        }}>{decryptResponseData(item.email)}</li>
                                                                                     )
                                                                                 })
                                                                             }
@@ -433,9 +442,9 @@ const AddBusiness = (props) => {
                                                             value={addbusinesses.values.contactNumber || ''}
 
                                                             onChange={(formattedValue, countryData) => {
-                                                                
+
                                                                 // if (condition) {
-                                                                    
+
                                                                 // }
 
                                                                 const phoneNumber = parsePhoneNumberFromString(formattedValue, countryData.countryCode.toUpperCase());
@@ -449,18 +458,18 @@ const AddBusiness = (props) => {
                                                                 setPhoneNumber(formattedValue?.replace(`${countryData?.dialCode}`, ''))
                                                             }}
 
-                                                            // isValid={(value, country) => {
-                                                            //     console.log('value',value);
-                                                            //     console.log('country',country.countryCode);
-                                                                
-                                                            //     if (value.match(/12345/)) {
-                                                            //       return 'Invalid value: '+value+', '+country.name;
-                                                            //     } else if (value.match(/1234/)) {
-                                                            //       return false;
-                                                            //     } else {
-                                                            //       return true;
-                                                            //     }
-                                                            //   }}
+                                                        // isValid={(value, country) => {
+                                                        //     console.log('value',value);
+                                                        //     console.log('country',country.countryCode);
+
+                                                        //     if (value.match(/12345/)) {
+                                                        //       return 'Invalid value: '+value+', '+country.name;
+                                                        //     } else if (value.match(/1234/)) {
+                                                        //       return false;
+                                                        //     } else {
+                                                        //       return true;
+                                                        //     }
+                                                        //   }}
                                                         />
                                                         {phoneNumberValid !== null && (
                                                             <div className=" invalid-feedback"><span>{phoneNumberValid ? '' : 'Please enter a valid contact number'}</span></div>
@@ -587,9 +596,9 @@ const AddBusiness = (props) => {
                                             className='btn addButtonWithLoader'
                                             btnIcon={pathname === '/businesses/editbusiness' ? '' : "ri-add-line align-middle fs-16 me-2"}
                                         />
-                                        {console.log('isValid',addbusinesses.isValid)}
-                                        {console.log('dirty',addbusinesses.dirty)}
-                                                     
+                                        {console.log('isValid', addbusinesses.isValid)}
+                                        {console.log('dirty', addbusinesses.dirty)}
+
                                         <Button
                                             type="button"
                                             className="btn cancelBtn btn-soft"

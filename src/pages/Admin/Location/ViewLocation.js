@@ -23,6 +23,7 @@ import CustomDropdown from '../../../Components/Common/CustomDropdown';
 import OutsideClickHandler from 'react-outside-click-handler';
 import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 import ContentLoader from '../../../Components/Common/ContentLoader';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const ViewLocation = () => {
     document.title = "View location | StellenEV";
@@ -188,19 +189,36 @@ const ViewLocation = () => {
             //         }
             //     })
             // })
-
+            let a = stationDetail.map(row => ({
+                ...row,
+                businessName: decryptResponseData(row.businessName),
+            }));
             if (socketData && Array.isArray(socketData)) {
-                setAllListLocation(stationDetail.map(location => {
-                    const connectors = Object.keys(socketData);
-
-                    const status = connectors.some(conn => socketData[conn] !== undefined && socketData[conn] !== 'Unavailable' && conn.includes(location.stationName));
-
+                setAllListLocation(a.map(location => {
+                    const status = JSON.parse(window.localStorage.getItem('socketHeart'))?.find(hb => hb.chargerId === location.stationName);
+                    // location['connectorStatus'] = matchingHeartbeat ? 'Available' : 'Unavailable';
+                    // return { ...location };
                     location['connectorStatus'] = status ? 'Available' : 'Unavailable'
                     return {
                         ...location
                     }
-                }))
+                }));
             }
+
+            // if (socketData && Array.isArray(socketData)) {
+            //     setAllListLocation(a.map(location => {
+            //         const connectors = Object.keys(socketData);
+            //         console.log(connectors, 'connectors')
+            //         console.log(socketData, 'socketData')
+
+            //         const status = connectors.some(conn => socketData[conn] !== undefined && socketData[conn] !== 'Unavailable' && conn.includes(location.stationName));
+            //         console.log(status, 'status')
+            //         location['connectorStatus'] = status ? 'Available' : 'Unavailable'
+            //         return {
+            //             ...location
+            //         }
+            //     }))
+            // }
 
             // setAllListLocation(stationDetail.map(location => {
             //     const connectors = Object.keys(socketData);
@@ -458,7 +476,7 @@ const ViewLocation = () => {
                 filterable: true,
                 disableSortBy: true,
                 Cell: (cell) => {
-                    return <p className='text textOverflow'>{cell.value}</p>;
+                    return <p className='text textOverflow'>{decryptResponseData(cell.value)}</p>;
                 },
             },
             {
@@ -567,7 +585,7 @@ const ViewLocation = () => {
                             history.goBack();
                         }}
                         isButton={true}
-                        title={getValueFromObject('locationName', locationDetails, '')}
+                        title={decryptResponseData(getValueFromObject('locationName', locationDetails, ''))}
                         pageTitle="Locations"
                         OnClickpageTitle={(e) => { e.preventDefault(); history.goBack(); }}
 
@@ -585,7 +603,7 @@ const ViewLocation = () => {
                                                         <Col lg={12} md={12} className='d-flex align-items-center justify-content-start'>
                                                             <Row>
                                                                 <Col lg={12} className='d-flex align-items-center justify-content-start'>
-                                                                    <p className='lnameText wordBreakAll'>{getValueFromObject('locationName', locationDetails, '')}</p>
+                                                                    <p className='lnameText wordBreakAll'>{decryptResponseData(getValueFromObject('locationName', locationDetails, ''))}</p>
                                                                     <p className='rName'>
                                                                         {locationDetails?.region
                                                                             ? `${getValueFromObject('region', locationDetails, '')}${locationDetails?.city ? `, ${getValueFromObject('city', locationDetails, '')}` : ''}`
@@ -601,18 +619,18 @@ const ViewLocation = () => {
                                                             <div className='content'>
                                                                 <div className='box'>
                                                                     <p className='mainTitle'>Business</p>
-                                                                    <p className='txt'>{getValueFromObject('businessName', locationDetails, '-')}</p>
+                                                                    <p className='txt'>{decryptResponseData(getValueFromObject('businessName', locationDetails, '-'))}</p>
                                                                 </div>
                                                                 <div className='box'>
                                                                     <p className='mainTitle'>Business Owner</p>
-                                                                    <p className='txt'>{`${getValueFromObject('bFirstName', locationDetails, '')} ${getValueFromObject('bLastName', locationDetails, '')}`}</p>
-                                                                    <p className='txt'><a href='mailto:someone@example.com' target="">{getValueFromObject('bEmail', locationDetails, '')}</a></p>
+                                                                    <p className='txt'>{`${decryptResponseData(getValueFromObject('bFirstName', locationDetails, ''))} ${decryptResponseData(getValueFromObject('bLastName', locationDetails, ''))}`}</p>
+                                                                    <p className='txt'><a href='mailto:someone@example.com' target="">{decryptResponseData(getValueFromObject('bEmail', locationDetails, ''))}</a></p>
                                                                     <p className='txt'>{locationDetails?.bContactNumer ? `+${locationDetails?.bCountryCode} ${locationDetails?.bContactNumer}` : '-'}</p>
                                                                 </div>
                                                                 <div className='box'>
                                                                     <p className='mainTitle'>Location Manager</p>
-                                                                    <p className='txt'>{`${getValueFromObject('lFirstName', locationDetails, '')} ${getValueFromObject('lLastName', locationDetails, '')}`}</p>
-                                                                    <p className='txt'><a href='mailto:someone@example.com' target="">{getValueFromObject('lEmail', locationDetails, '')}</a></p>
+                                                                    <p className='txt'>{`${decryptResponseData(getValueFromObject('lFirstName', locationDetails, ''))} ${decryptResponseData(getValueFromObject('lLastName', locationDetails, ''))}`}</p>
+                                                                    <p className='txt'><a href='mailto:someone@example.com' target="">{decryptResponseData(getValueFromObject('lEmail', locationDetails, ''))}</a></p>
                                                                     <p className='txt'>{locationDetails?.lContactNumber ? `+${locationDetails?.lCountryCode} ${locationDetails?.lContactNumber}` : '-'}</p>
                                                                 </div>
                                                                 {/* <div className='box'>

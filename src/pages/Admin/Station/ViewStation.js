@@ -62,6 +62,7 @@ import Constant from "../../../utils/constant";
 import classnames from "classnames";
 import { businessOwnerRFIDAssignList, businessOwnerRFIDList } from "../../../store/rfid/actions";
 import { wrap } from "highcharts";
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 // import setStationConfiguration from "../../../App"
 
@@ -381,11 +382,11 @@ const ViewStation = () => {
         let secondValue = todayEntry.secondValue;
         if (reserveStartTime < slotEndTime && reserveEndTime > slotStartTime) {
           if (secondValue === "Closed") {
-            newArray.push({ id: itemB.id, userId: itmA.userId, transId: itmA.transId, rCharges: itmA.reservationCharges, cCharges: itmA.reservationCancel, connectorNumber: itmA.connectorNumber, reservationId: itmA.reservationId, name: itmA.firstName + ' ' + itmA.lastName, noOfHours: 0.5, slotActive: true, time: itemB.time, blockActive: false });
+            newArray.push({ id: itemB.id, userId: itmA.userId, transId: itmA.transId, rCharges: itmA.reservationCharges, cCharges: itmA.reservationCancel, connectorNumber: itmA.connectorNumber, reservationId: itmA.reservationId, name: decryptResponseData(itmA.firstName) + ' ' + decryptResponseData(itmA.lastName), noOfHours: 0.5, slotActive: true, time: itemB.time, blockActive: false });
 
           } else {
 
-            newArray.push({ id: itemB.id, userId: itmA.userId, transId: itmA.transId, rCharges: itmA.reservationCharges, cCharges: itmA.reservationCancel, connectorNumber: itmA.connectorNumber, reservationId: itmA.reservationId, name: itmA.firstName + ' ' + itmA.lastName, noOfHours: 0.5, slotActive: true, time: itemB.time, blockActive: true });
+            newArray.push({ id: itemB.id, userId: itmA.userId, transId: itmA.transId, rCharges: itmA.reservationCharges, cCharges: itmA.reservationCancel, connectorNumber: itmA.connectorNumber, reservationId: itmA.reservationId, name: decryptResponseData(itmA.firstName) + ' ' + decryptResponseData(itmA.lastName), noOfHours: 0.5, slotActive: true, time: itemB.time, blockActive: true });
           }
         }
       });
@@ -494,9 +495,11 @@ const ViewStation = () => {
         //     ] !== undefined
         // );
 
-        let result = socketData?.some(item => item.chargerId === stationDetails.stationName && item.updateResp === 'Accepted');
+        let result = socketData?.some(item => item.chargerId === stationDetails.stationName);
         // setOrderTab(getConnectors[0].connectorId)
         setstationOnline(result ? "Online" : "Offline");
+        setMachineNotconfig(result ? true : false)
+
       } else {
         setstationOnline("Offline");
       }
@@ -602,7 +605,13 @@ const ViewStation = () => {
     const tariffOptions = allTariffList.map((e, i) => {
       return { id: `${e.tariffId}`, value: e.tariffName };
     });
-    setTariffssList(tariffOptions);
+
+    let a = tariffOptions.map(row => ({
+      ...row,
+      value: decryptResponseData(row.value),
+    }))
+
+    setTariffssList(a);
   }, [allTariffList]);
 
   // firmware submit
@@ -1793,7 +1802,7 @@ const ViewStation = () => {
             }}
             isButton={true}
             title={stationDetails?.stationName}
-            pageTitle={stationDetails?.locationName}
+            pageTitle={decryptResponseData(stationDetails?.locationName)}
             OnClickpageTitle={(e) => {
               e.preventDefault();
               history.goBack();
@@ -1929,7 +1938,7 @@ const ViewStation = () => {
                                     <div className="box">
                                       <p className="mainTitle">Model</p>
                                       <p className="txt">
-                                        {stationDetails?.modelName}
+                                        {decryptResponseData(stationDetails?.modelName)}
                                       </p>
                                     </div>
                                     <div className="box">
@@ -2556,6 +2565,7 @@ const ViewStation = () => {
                                 Reservation Slot
                               </NavLink>
                             </NavItem>
+                            {console.log(!machineNotconfig, '------machineNotconfig-----')}
                             <NavItem style={{ display: !machineNotconfig ? "none" : '' }}>
                               <NavLink
                                 href="#"
