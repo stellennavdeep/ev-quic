@@ -13,6 +13,7 @@ import { formatValues, getUserRole } from '../../../helpers/helper.service';
 import moment from "moment";
 import ContentLoader from '../../../Components/Common/ContentLoader';
 import Loader from '../../../Components/Common/Loader';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Tariff = () => {
     document.title = "Tariff | StellenEV";
@@ -97,7 +98,11 @@ const Tariff = () => {
 
     const { allTariffList, tariffDetails, tariffVariableDetails, BusinessDetail } = useSelector(state => {
         return ({
-            allTariffList: state?.ManageTariffs?.listAllTariff,
+            allTariffList: state?.ManageTariffs?.listAllTariff
+                .map(row => ({
+                    ...row,
+                    tariffName: decryptResponseData(row.tariffName),
+                })),
             tariffVariableDetails: state?.ManageTariffs?.DetailTariff[0]?.variableTariff || [],
             tariffDetails: state?.ManageTariffs?.DetailTariff[0] || {},
             BusinessDetail: state?.locationsList?.LocManBussDetail[0],
@@ -486,7 +491,7 @@ const Tariff = () => {
                                                     addButtonTitle='Add Tariff'
                                                     noData={allTariffList?.length > 0 ? false : true}
                                                     // noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1672821304/Lubi/WebApp/Static-images/no_tariff.svg"}
-                                                    noDataImage={"https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013510/Lubi/WebApp/Static-images/no_tariff.svg"}
+                                                    noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733288107/no_data_found_2_c5c7ls.svg"}
                                                     noDataTitle={'No Tariff Found!'}
                                                 />
                                             </div>
@@ -519,7 +524,7 @@ const Tariff = () => {
                                                 Tariff Name
                                             </p>
                                             <span className='model-data-small-title'>
-                                                {tariffDetails && tariffDetails?.tariffName}
+                                                {decryptResponseData(tariffDetails && tariffDetails?.tariffName)}
                                             </span>
                                         </li>
                                         <li>

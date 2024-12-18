@@ -26,6 +26,7 @@ import CustomDropdown from "../../../Components/Common/CustomDropdown";
 import CustomButton from "../../../Components/Common/CustomButton";
 import { formatValues, getUserRole } from "../../../helpers/helper.service";
 import ContentLoader from "../../../Components/Common/ContentLoader";
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 
 const AddTariff = (props) => {
@@ -78,7 +79,11 @@ const AddTariff = (props) => {
   const [variableTariffList, setVariableTariffList] = useState([DefaultVariableData]);
 
   const { tariffDetails, businessList, loading, tariffVariableDetails } = useSelector(state => ({
-    businessList: state?.businessList?.allBusinessList,
+    businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1)
+      .map(row => ({
+        ...row,
+        businessName: decryptResponseData(row.businessName),
+      })),
     tariffDetails: OPtype === 'Edit' ? state?.ManageTariffs?.DetailTariff[0] : {},
     tariffVariableDetails: OPtype === 'Edit' ? state?.ManageTariffs?.DetailTariff[0]?.variableTariff : [],
     loading: state.Toast.loader

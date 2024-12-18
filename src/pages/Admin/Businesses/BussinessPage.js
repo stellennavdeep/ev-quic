@@ -13,6 +13,7 @@ import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 import ContentLoader from '../../../Components/Common/ContentLoader';
 import CustomDropdown from '../../../Components/Common/CustomDropdown';
 import ReactInputMask from 'react-input-mask';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 
 const Businesses = (props) => {
@@ -130,9 +131,14 @@ const Businesses = (props) => {
     }, []);
 
     const { businessList, locationList, stationDetail, getStationConnector } = useSelector((state) => ({
-        businessList: state?.businessList?.allBusinessList.filter(
-            (i) => i?.status !== "Deleted"
-        ),
+        businessList: state?.businessList?.allBusinessList?.filter(i => i?.status !== "Deleted") // Filter out deleted businesses
+            .map(row => ({
+                ...row,
+                businessName: decryptResponseData(row.businessName),
+                firstName: decryptResponseData(row.firstName),
+                lastName: decryptResponseData(row.lastName),
+                email: decryptResponseData(row.email),
+            })),
         locationList: state?.locationsList?.allLocationList,
         stationDetail: state?.ManageStations?.listAllStation,
         getStationConnector: state?.ManageStations?.getStationConn?.data,
@@ -331,21 +337,42 @@ const Businesses = (props) => {
                             <li className="list-inline-item">
                                 {
                                     (item.row.original.isVerified === 0 &&
+                                        <>
+                                            <div style={{ display: 'flex', alignItems: 'center', color: 'red' }}>
+                                                <i className="bx bx-x bx-sm" aria-hidden="true" style={{ marginRight: '4px' }}></i>
+                                                <p style={{ margin: 0, marginRight: '4px' }}>Not Verified</p>
+                                            </div>
+                                            <p
+                                                style={{ margin: 0, cursor: 'pointer', color: '#5C8ADC', textDecoration: 'underline', fontSize: '12px' }}
+                                                onClick={(e) => {
+                                                    e.stopPropagation();
+                                                    dispatch(businessResendInvite({ businessId: item.row.original.businessId }));
+                                                }}
+                                            >
+                                                Resend-Invitation
+                                            </p>
+                                        </>
 
-                                        <CustomButton
-                                            // disabled={item.row.original.checked === false ? true : false}
-                                            title='Resend invite'
-                                            type='button'
-                                            // loading={item.row.id === buttonIndex && loading}
-                                            loading={false}
-                                            className='resendBtn'
-                                            onClick={(e) => {
-                                                setButtonIndex(item.row.id)
-                                                e.stopPropagation();
-                                                dispatch(businessResendInvite({ businessId: item.row.original.businessId }));
-                                            }}
-                                        />
-                                    ) || '-'
+                                    ) || <><div style={{ display: 'flex', alignItems: 'center', color: 'green' }}>
+                                        <i className="bx bx-check bx-sm" aria-hidden="true" style={{ marginRight: '4px' }}></i>
+                                        <p style={{ margin: 0, marginRight: '4px' }}>Verified</p>
+                                    </div></>
+                                    // (item.row.original.isVerified === 0 &&
+
+                                    //     <CustomButton
+                                    //         // disabled={item.row.original.checked === false ? true : false}
+                                    //         title='Resend invite'
+                                    //         type='button'
+                                    //         // loading={item.row.id === buttonIndex && loading}
+                                    //         loading={false}
+                                    //         className='resendBtn'
+                                    //         onClick={(e) => {
+                                    //             setButtonIndex(item.row.id)
+                                    //             e.stopPropagation();
+                                    //             dispatch(businessResendInvite({ businessId: item.row.original.businessId }));
+                                    //         }}
+                                    //     />
+                                    // ) || '-'
 
                                 }
                             </li>
@@ -393,7 +420,7 @@ const Businesses = (props) => {
                                                     addButtonTitle='Add Business'
                                                     noData={businessList.length > 0 ? false : true}
                                                     // noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1670402495/Lubi/WebApp/Static-images/no_data_found.svg"}
-                                                    noDataImage={"https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013508/Lubi/WebApp/Static-images/no_data_found.svg"}
+                                                    noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733288107/no_data_found_2_c5c7ls.svg"}
                                                     noDataTitle={'No Data Found!'}
                                                 />
                                                 : <ContentLoader />}
@@ -486,7 +513,10 @@ const Businesses = (props) => {
                                         <CustomDropdown
                                             className='allDropdowns'
                                             moreValue={true}
-                                            dropDownItems={locationListDAta}
+                                            dropDownItems={locationListDAta.map(row => ({
+                                                ...row,
+                                                value: decryptResponseData(row.value),
+                                            }))}
                                             defaultValue={getLocId}
                                             placeholder={'Choose Location'}
                                             selectedValue={getLocId}

@@ -67,6 +67,9 @@ import HighchartsHeatmap from "highcharts/modules/heatmap";
 
 import HighchartsReact from "highcharts-react-official";
 import ExportModule from "highcharts/modules/exporting";
+import { decryptResponseData } from '../../helpers/encryptDecrypt'
+
+
 HighchartsHeatmap(Highcharts);
 ExportModule(Highcharts);
 
@@ -217,7 +220,7 @@ const Dashboard = () => {
     businessYear: state?.DashboardProject?.dashboardBusinessYear,
     businessTransactionSA: state?.DashboardProject?.businessTransactionSA,
     heatMapDataLM: state?.DashboardProject?.heatMapDataLM,
-    businessList: state?.businessList?.allBusinessList,
+    businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1),
     locationList: state?.locationsList?.allLocationList,
     ListAllStations: state?.ManageStations?.listAllStation,
     listAllConnector: state?.ManageStations?.listAllConnector,
@@ -351,8 +354,8 @@ const Dashboard = () => {
   const [filterstationId, setFilterstationId] = useState("");
   const [filterConnectorId, setFilterconnectorId] = useState("");
 
-  const [locationFilterData, setLocationFilterData] = useState("");
-  const [stationFilterData, setStationFilterData] = useState("");
+  const [locationFilterData, setLocationFilterData] = useState([]);
+  const [stationFilterData, setStationFilterData] = useState([]);
   const [connectorListDAta, setConnectorFilterDAta] = useState("");
   const [energyConsumeRange, setEnergyConsumeRange] = useState([0, 10000]);
   const [energyFilter, setEnergyFilter] = useState(false);
@@ -411,11 +414,15 @@ const Dashboard = () => {
   );
 
   const timeDurations = businessTransactionSA.map((data) => {
-    const timeParts = data?.duration?.split(":");
+    const timeParts = data?.duration?.split(":") || ['00', '00', '00'];
     // Convert hours and minutes to a decimal format
+    console.log(timeParts, 'timeParts')
+
     const hours = parseInt(timeParts[0], 10);
     const minutes = parseInt(timeParts[1], 10);
     return hours + minutes / 60;
+
+
   });
 
   // Get today's date
@@ -1494,7 +1501,7 @@ const Dashboard = () => {
       const BusinessName = setBusiness();
       setBusinessName([...BusinessName]);
 
-      setBusinessApi(businessList[0]?.businessName);
+      setBusinessApi(decryptResponseData(businessList[0]?.businessName));
       setBusinessApiId(businessList[0]?.businessId);
       dispatch(
         getBusinessTransactionSA(
@@ -1734,7 +1741,7 @@ const Dashboard = () => {
       {
         Header: (
           <div className="blockTextHeader">
-            <span>Energy <br/>Consumption</span>
+            <span>Energy <br />Consumption</span>
           </div>
         ),
         accessor: "totalUnit",
@@ -2241,7 +2248,7 @@ const Dashboard = () => {
   }, [buttonSelectedValue]);
 
   useEffect(() => {
-    if (userRole == "LocationManager") {
+    if (userRole == "LocationManager" && ListAllStations.length > 0) {
       setStationHeatmap(ListAllStations[0]?.stationName)
       dispatch(allConnectorStationId(`?stationId=${ListAllStations[0]?.stationId}`));
 
@@ -2316,7 +2323,16 @@ const Dashboard = () => {
     setnewDropDownList(updatedList);
     if (!superAdminFilterModel) {
       if (updatedList.length > 0) {
-        setBusinessApi(updatedList[0].value);
+
+        if (buttonSelectedValue === 'Connector') {
+          setBusinessApi(decryptResponseData(updatedList[0].value.split(' ')[0]) + ' ' + updatedList[0].value.split(' ')[1])
+        } else if (buttonSelectedValue === 'Station') {
+          setBusinessApi(updatedList[0].value);
+        } else {
+          setBusinessApi(decryptResponseData(updatedList[0].value));
+
+        }
+        // setBusinessApi(decryptResponseData(updatedList[0].value));
         dispatch(
           getBusinessTransactionSA(
             `?${buttonSelectedValue.toLowerCase()}Id=${updatedList[0].id.split("-")[0]
@@ -2360,26 +2376,26 @@ const Dashboard = () => {
                 JSON.parse(window.localStorage.getItem("users")).userRole ===
                 "LocationManager" ? (
                 <div className="dashboardLubiheader">
-                  <div style= {window.localStorage.getItem("users") !== undefined &&
-                window.localStorage.getItem("users") !== null &&
-                JSON.parse(window.localStorage.getItem("users")).userRole ===
-                "LocationManager" ? dimensions.width > 1280 ? {display:"flex",gap:"20px"}:{display:"flex",flexDirection:"column"}:""}>
-                    <div className=  {window.localStorage.getItem("users") !== undefined &&
-                window.localStorage.getItem("users") !== null &&
-                JSON.parse(window.localStorage.getItem("users")).userRole ===
-                "LocationManager" ? "dashboardLubiTopCard topCard" : "dashboardLubiTopCard row"}>
+                  <div style={window.localStorage.getItem("users") !== undefined &&
+                    window.localStorage.getItem("users") !== null &&
+                    JSON.parse(window.localStorage.getItem("users")).userRole ===
+                    "LocationManager" ? dimensions.width > 1280 ? { display: "flex", gap: "20px" } : { display: "flex", flexDirection: "column" } : ""}>
+                    <div className={window.localStorage.getItem("users") !== undefined &&
+                      window.localStorage.getItem("users") !== null &&
+                      JSON.parse(window.localStorage.getItem("users")).userRole ===
+                      "LocationManager" ? "dashboardLubiTopCard topCard" : "dashboardLubiTopCard row"}>
                       <Col
                         lg={4}
                         md={6}
                         sm={12}
                         className="dashboardLubiTopCardCol"
-                        style= {window.localStorage.getItem("users") !== undefined &&
+                        style={window.localStorage.getItem("users") !== undefined &&
                           window.localStorage.getItem("users") !== null &&
                           JSON.parse(window.localStorage.getItem("users")).userRole ===
-                          "LocationManager" ? {width:"100%",maxWidth:"100%"}:""}
+                          "LocationManager" ? { width: "100%", maxWidth: "100%" } : ""}
                       >
                         <Card>
-                          <CardBody>  
+                          <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Stations
                             </div>
@@ -2422,10 +2438,10 @@ const Dashboard = () => {
                         md={6}
                         sm={12}
                         className="dashboardLubiTopCardCol"
-                        style= {window.localStorage.getItem("users") !== undefined &&
+                        style={window.localStorage.getItem("users") !== undefined &&
                           window.localStorage.getItem("users") !== null &&
                           JSON.parse(window.localStorage.getItem("users")).userRole ===
-                          "LocationManager" ? {width:"100%",maxWidth:"100%"}:""}
+                          "LocationManager" ? { width: "100%", maxWidth: "100%" } : ""}
                       >
                         <Card>
                           <CardBody>
@@ -2472,7 +2488,7 @@ const Dashboard = () => {
 
                       {userRole !== undefined && userRole === "LocationManager" ? (
                         <div className="chart-div" style={{
-                           background: "white",
+                          background: "white",
                           width: "548px", alignItems: "center", textWrap: "nowrap"
                         }}>
 
@@ -2484,8 +2500,8 @@ const Dashboard = () => {
                           <div
                             className="chart-details"
                             style={{
-                            display:"flex",justifyContent:"space-around"
-                           }}
+                              display: "flex", justifyContent: "space-around"
+                            }}
                           >
                             <div
                               className="marginLeft"
@@ -2988,7 +3004,18 @@ const Dashboard = () => {
                   </Label>
                   <CustomDropdown
                     placeholder="Business Name"
-                    dropDownItems={newDropDownList}
+                    dropDownItems={newDropDownList.map(row => {
+                      const decryptedValue = decryptResponseData(row.value);
+                      const originalNumberPart = row.value.split(' ')[1];
+                      return {
+                        ...row,
+                        value: buttonSelectedValue === 'Connector'
+                          ? `${decryptResponseData(row.value.split(' ')[0])} ${originalNumberPart}`
+                          : buttonSelectedValue === 'Station'
+                            ? row.value
+                            : decryptedValue,
+                      };
+                    })}
                     selectedValue={businessApi}
                     defaultValue={businessApi}
                     onSelect={(evt) => {
@@ -3200,18 +3227,18 @@ const Dashboard = () => {
             </div>
             <div></div>
             {userRole !== undefined && userRole === "LocationManager" ? (
-             <div className="lubiDashboardTbleView">
+              <div className="lubiDashboardTbleView">
                 <Card>
-                    <div
-              className="dashboardLubiTitleSection"
-              style={{ marginBottom: "10px", marginTop: "10px" }}
-            >
-              <h2 className="mainTitle">
-                {userRole === "LocationManager"
-                  ? "Current State"
-                  : "Statistics"}
-              </h2>
-            </div>
+                  <div
+                    className="dashboardLubiTitleSection"
+                    style={{ marginBottom: "10px", marginTop: "10px" }}
+                  >
+                    <h2 className="mainTitle">
+                      {userRole === "LocationManager"
+                        ? "Current State"
+                        : "Statistics"}
+                    </h2>
+                  </div>
                   <CardBody>
                     <>
                       <div className="lubiDashboardTbleViewTopHeader">
@@ -3402,7 +3429,7 @@ const Dashboard = () => {
                             searchPlaceholder="Search Location name, Region, Business Name, Location Manager"
                             noData={customers.length > 0 ? false : true}
                             noDataImage={
-                              "https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013508/Lubi/WebApp/Static-images/no_data_found.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733288107/no_data_found_2_c5c7ls.svg"
                             }
                             noDataTitle={"No Business Found!"}
                           />
@@ -3438,7 +3465,7 @@ const Dashboard = () => {
                             searchPlaceholder="Search Location name, Region, Business Name, Location Manager"
                             noData={stationDetails.length > 0 ? false : true}
                             noDataImage={
-                              "https://res.cloudinary.com/djyl1goby/image/upload/v1670411148/Lubi/WebApp/Static-images/No_Location_found.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733293459/No_Location_found_hhqmxq.svg"
                             }
                             noDataTitle={"No Locations Found!"}
                           />
@@ -3452,18 +3479,18 @@ const Dashboard = () => {
               </div>
             ) : (
               <div className="lubiDashboardTbleView">
-           
+
                 <Card>
-                <div
-              className="dashboardLubiTitleSection"
-              style={{ marginBottom: "15px", marginTop: "15px" }}
-            >
-              <h2 className="mainTitle"  style={{ marginBottom: "0px"}}>
-                {userRole === "LocationManager"
-                  ? "Current State"
-                  : "Statistics"}
-              </h2>
-            </div>
+                  <div
+                    className="dashboardLubiTitleSection"
+                    style={{ marginBottom: "15px", marginTop: "15px" }}
+                  >
+                    <h2 className="mainTitle" style={{ marginBottom: "0px" }}>
+                      {userRole === "LocationManager"
+                        ? "Current State"
+                        : "Statistics"}
+                    </h2>
+                  </div>
                   <CardBody>
                     <>
                       <div className="lubiDashboardTbleViewTopHeader">
@@ -3655,7 +3682,7 @@ const Dashboard = () => {
                             searchPlaceholder="Search Location name, Region, Business Name, Location Manager"
                             noData={customers.length > 0 ? false : true}
                             noDataImage={
-                              "https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1688013508/Lubi/WebApp/Static-images/no_data_found.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733288107/no_data_found_2_c5c7ls.svg"
                             }
                             noDataTitle={"No Business Found!"}
                           />
@@ -3691,7 +3718,7 @@ const Dashboard = () => {
                             searchPlaceholder="Search Location name, Region, Business Name, Location Manager"
                             noData={businessLocations.length > 0 ? false : true}
                             noDataImage={
-                              "https://res.cloudinary.com/djyl1goby/image/upload/v1670411148/Lubi/WebApp/Static-images/No_Location_found.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733293459/No_Location_found_hhqmxq.svg"
                             }
                             noDataTitle={"No Locations Found!"}
                           />
@@ -3733,7 +3760,11 @@ const Dashboard = () => {
                     <CustomDropdown
                       className="allDropdowns"
                       moreValue={true}
-                      dropDownItems={businessName}
+                      dropDownItems={businessName.map(row => ({
+                        ...row,
+                        value: decryptResponseData(row.value),
+                      }))
+                      }
                       defaultValue={getBusId}
                       placeholder={"Choose Business"}
                       selectedValue={getBusId}
@@ -3756,7 +3787,10 @@ const Dashboard = () => {
                     <CustomDropdown
                       className="allDropdowns"
                       moreValue={true}
-                      dropDownItems={locationFilterData}
+                      dropDownItems={locationFilterData?.map(row => ({
+                        ...row,
+                        value: decryptResponseData(row.value),
+                      }))}
                       defaultValue={getLocId}
                       placeholder={"Choose Location"}
                       selectedValue={getLocId}

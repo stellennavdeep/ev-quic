@@ -538,9 +538,11 @@
                 margin-bottom: 2px;
                 word-break: normal;
                 white-space: normal;
+
                 &:nth-child(1) {
                   color: var(--stellenevcolor);
                 }
+
                 ul {
                   li {
                     margin: 0;

@@ -5,7 +5,7 @@ const AuthLogo = () => {
         <div className='mainAuth'>
             <p className='text1'></p>
             <img
-                src="https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1724319376/Stellen/Stellen-web/authlogo.png" />
+                src="https://res.cloudinary.com/ucharge/image/upload/v1733215393/authlogo_jjxiwd.png" />
             {/* <p className='text2'>Electric Vehicle Chargers</p> */}
         </div>
     )

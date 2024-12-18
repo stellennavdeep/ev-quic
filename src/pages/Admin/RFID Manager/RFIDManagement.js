@@ -448,7 +448,7 @@ const RFIDManagement = () => {
                             handleAssignClicks={handleAssignClicks}
                             noData={false}
                             noDataImage={
-                              "https://res.cloudinary.com/djyl1goby/image/upload/v1671678720/Lubi/WebApp/Static-images/no_rfid.svg"
+                              "https://res.cloudinary.com/ucharge/image/upload/v1733287866/no_rfid_xjbclm.svg"
                             }
                             noDataTitle={"No RFID Found!"}
                             maxHeight={

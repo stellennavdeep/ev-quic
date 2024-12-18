@@ -15,6 +15,7 @@ import { getConnectorList, connecterIcon, addconnectortype, editconnecter, Detai
 import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 import ContentLoader from '../../../Components/Common/ContentLoader';
 import CustomButton from '../../../Components/Common/CustomButton';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 
 const ConnectorType = () => {
@@ -223,7 +224,7 @@ const ConnectorType = () => {
                 filterable: true,
                 disableSortBy: true,
                 Cell: (cell) => {
-                    return <p className='text textOverflow'>{cell.value}</p>;
+                    return <p className='text textOverflow'>{decryptResponseData(cell.value)}</p>;
                 },
             },
             {
@@ -233,7 +234,7 @@ const ConnectorType = () => {
                 filterable: true,
                 disableSortBy: true,
                 Cell: (cell) => {
-                    return <p className='text textOverflow'>{cell.value}</p>;
+                    return <p className='text textOverflow'>{decryptResponseData(cell.value)}</p>;
                 },
             },
             {
@@ -359,8 +360,8 @@ const ConnectorType = () => {
         enableReinitialize: true,
         // initialValues: dataOBJ,
         initialValues: {
-            connectorType: editData?.connectorType || '',
-            discription: editData?.description || '',
+            connectorType: decryptResponseData(editData?.connectorType) || '',
+            discription: decryptResponseData(editData?.description) || '',
             connectorIcon: editData?.connectorIcon?.toString() || ''
         },
         validationSchema: Yup.object(
@@ -472,7 +473,7 @@ const ConnectorType = () => {
 
                                                 addButtonTitle='Add Type'
                                                 noData={connectorList.length > 0 ? false : true}
-                                                noDataImage={"https://res.cloudinary.com/djyl1goby/image/upload/v1671183689/Lubi/WebApp/Static-images/No_Connectors_found.svg"}
+                                                noDataImage={"https://res.cloudinary.com/ucharge/image/upload/v1733287872/No_Connectors_found_dfxghj.svg"}
                                                 noDataTitle={'No Connector Type Found!'}
                                             />
                                                 : <ContentLoader />}

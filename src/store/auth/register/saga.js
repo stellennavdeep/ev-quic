@@ -42,13 +42,13 @@ import { registerUserSuccessful, registerUserFailed } from "./actions";
 //   }
 // }
 
-function* setPassword({ payload: { user, history, token } }) {
+function* setPassword({ payload: { user, history, token, bId } }) {
   yield put(showLoader(true));
   try {
     const response = yield call(Set, {
       password: user.password,
       confirmPassword: user.confirmPassword
-    }, token);
+    }, token, bId);
     if (response) {
       yield put(showToast({
         message: response.message, //'Password reset  successfully.',

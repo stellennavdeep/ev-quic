@@ -57,7 +57,7 @@ const MapComponent = (props) => {
                         {
                             props.markerItem?.length > 0 && props.markerItem?.map((item, index) => {
                                 return (
-                                    <Marker key={index} position={item.markerPosition} icon={'https://res.cloudinary.com/djyl1goby/image/upload/v1672219012/Lubi/WebApp/Static-images/addLocationPin.svg'} draggable={false}>
+                                    <Marker key={index} position={item.markerPosition} icon={'https://res.cloudinary.com/ucharge/image/upload/v1733287865/addLocationPin_vymxlv.svg'} draggable={false}>
                                     </Marker>
                                 )
                             })}

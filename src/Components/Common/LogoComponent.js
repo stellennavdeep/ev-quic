@@ -1,5 +1,6 @@
 import React from 'react'
 import '../../assets/scss/components/_logoComponent.scss'
+import { decryptResponseData } from '../../helpers/encryptDecrypt'
 
 const LogoComponent = ({ image }) => {
     return (
@@ -11,14 +12,14 @@ const LogoComponent = ({ image }) => {
                 : <>
                     <div className='outLine logoComponent d-flex align-items-center justify-content-center mb-2' style={{ borderRadius: '50px', width: '72px', height: '72px' }}>
                         <span style={{ color: 'rgb(255, 255, 255)', fontSize: '20px' }}>{
-                            localStorage.getItem('businessName')?.split(' ').map(i => i.charAt(0).toUpperCase()).join('')
+                            decryptResponseData(localStorage.getItem('businessName'))?.split(' ').map(i => i.charAt(0).toUpperCase()).join('')
                         }</span>
                     </div>
                 </>
                 : <>
                     {/* <p className='text1'>StelsdfdfdslenEV</p> */}
                     <img style={{ 'height': '68px' }}
-                        src="https://res.cloudinary.com/https-www-nimblechapps-com/image/upload/v1724319798/Stellen/Stellen-web/stellenIcon.png" />
+                        src="https://res.cloudinary.com/ucharge/image/upload/v1733215393/stellenIcon_ck3sm5.png" />
                     {/* <p className='text2'>Electric Vehicle Chargers</p> */}
                 </>
             }

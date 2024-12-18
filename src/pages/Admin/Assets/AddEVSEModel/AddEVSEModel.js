@@ -30,6 +30,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { connectorTypes, modelTypes, detailEvse, DetailEvseConnector, editEvseModel, connecterDetails, DetailEvseSingleConnector, editEvseConnecter } from "../../../../store/actions";
 import { addEVSE } from "../../../../store/actions";
 import CustomButton from "../../../../Components/Common/CustomButton";
+import { decryptResponseData } from '../../../../helpers/encryptDecrypt'
 
 // register lottie and define custom element
 
@@ -122,8 +123,12 @@ const AddEVSEModel = (props) => {
         connectorType: ''
     })
 
-    const { getConnetorTypes, getModelTypes, getDetailEvse, getDetailEvseConnector, getDetailEvseSingleConnector, getconnecterDetail, loading} = useSelector((state) => ({
-        getConnetorTypes: state?.AssetManagment?.connectorTypes,
+    const { getConnetorTypes, getModelTypes, getDetailEvse, getDetailEvseConnector, getDetailEvseSingleConnector, getconnecterDetail, loading } = useSelector((state) => ({
+        getConnetorTypes: state?.AssetManagment?.connectorTypes
+            .map(row => ({
+                ...row,
+                connectorType: decryptResponseData(row.connectorType),
+            })),
         getModelTypes: state?.AssetManagment?.modelTypes,
         getDetailEvse: typeOfEdit === 'EDIT_MODAL' && state?.AssetManagment?.detailEvse[0],
         getDetailEvseConnector: state?.AssetManagment?.detailEvseConnector,
@@ -353,7 +358,7 @@ const AddEVSEModel = (props) => {
         enableReinitialize: true,
 
         initialValues: {
-            modelName: getDetailEvse?.modelName || '',
+            modelName: decryptResponseData(getDetailEvse?.modelName) || '',
             // maxPowerSupply: getDetailEvse?.maxPower || '',
             noOfConnector: '',
             modelType: getDetailEvse?.modelType || ''
@@ -787,7 +792,7 @@ const AddEVSEModel = (props) => {
                                                         >
                                                             {typeOfEdit === 'EDIT_MODAL' ? 'Update' : 'Next'}
                                                         </Button>
-                                                        
+
                                                         <Button
                                                             type="button"
                                                             className="btn bottomBtn cancelBtn"
@@ -1095,7 +1100,7 @@ const AddEVSEModel = (props) => {
                                                                     id={editConnectorData.id}
                                                                     className='allDropdowns'
                                                                     dropDownItems={allConnectors}
-                                                                    defaultValue={getDetailEvseSingleConnector?.connectorType || 'IEC 62196 (Type 2)'}
+                                                                    defaultValue={decryptResponseData(getDetailEvseSingleConnector?.connectorType) || 'IEC 62196 (Type 2)'}
                                                                     name='connectorData'
                                                                     placeholder={'Select'}
                                                                     selectedValue={connectorData}

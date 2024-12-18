@@ -6,7 +6,7 @@ import DeleteModal from "../../../Components/Common/DeleteModal";
 //import Components
 import DisableModal from "../../../Components/Common/DisableModal";
 import { useDispatch, useSelector } from "react-redux";
-import { allCustomersList, allCustomersListFailure, showToast, allBusinessList, getStatConnector, allLocation, listAllStation } from "../../../store/actions";
+import { allCustomersList, emailSent, downloadInvoice, downloadEmailInvoice, allCustomersListFailure, showToast, allBusinessList, getStatConnector, allLocation, listAllStation } from "../../../store/actions";
 
 import TableContainer from "../../../Components/Common/TableContainer";
 import useWindowDimension from "../../../Components/Hooks/useWindowDimension";
@@ -14,6 +14,7 @@ import ContentLoader from "../../../Components/Common/ContentLoader";
 import ReactInputMask from 'react-input-mask';
 import CustomDropdown from '../../../Components/Common/CustomDropdown';
 import { getValueFromObject, getUserRole } from '../../../helpers/helper.service';
+import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Customers = () => {
   document.title = "Customers | StellenEV";
@@ -24,7 +25,11 @@ const Customers = () => {
   result = result ? result : [];
   const userRole = JSON.parse(localStorage.getItem("users"))?.userRole || ''
 
-
+  const { invoiceData, sentEmail, loading1 } = useSelector((state) => ({
+    invoiceData: state?.customer?.invoiceData,
+    sentEmail: state?.customer?.sentEmail,
+    loading1: state.Toast.loader
+  }));
 
   const dimensions = useWindowDimension();
   const [filteredTable, setfilteredTable] = useState([]);
@@ -69,13 +74,39 @@ const Customers = () => {
 
 
   const { businessList, locationList, stationDetail, getStationConnector } = useSelector((state) => ({
-    businessList: state?.businessList?.allBusinessList,
+    businessList: state?.businessList?.allBusinessList.filter(row => row.bIsVerify === 1).map(row => ({
+      ...row,
+      businessName: decryptResponseData(row.businessName),
+    })),
     stationDetail: state?.ManageStations?.listAllStation,
-    locationList: state?.locationsList?.allLocationList,
+    locationList: state?.locationsList?.allLocationList.map(row => ({
+      ...row,
+      locationName: decryptResponseData(row.locationName),
+    })),
     getStationConnector: state?.ManageStations?.getStationConn?.data,
 
 
   }));
+
+
+  useEffect(() => {
+    if (Object.keys(invoiceData).length > 0) {
+      window.open(invoiceData?.short_url, "_blank");
+    }
+  }, [invoiceData])
+
+  useEffect(() => {
+    if (sentEmail) {
+      dispatch(
+        showToast({
+          message: "Invoice send in Email Successfully!",
+          type: "success",
+        })
+      );
+      dispatch(emailSent({}));
+    }
+  }, [sentEmail])
+
 
   useEffect(() => {
     // if (userRole === 'SuperAdmin') {
@@ -288,13 +319,30 @@ const Customers = () => {
         filterable: true,
         show: true,
         Cell: (customerData) => {
-          return <div className='managerBox'>
-            <p className='name wordBreakAll textOverflow'>{getValueFromObject('fullName', customerData.row.original, '')}</p>
-            <p className='number'>{customerData.row.original.contactNumber ? `+${customerData.row.original.countryCode} ${customerData.row.original.contactNumber}` : ''}</p>
+          // Check if customerData.row.original exists and has a fullName
+          const originalData = customerData.row.original;
+          const fullName = getValueFromObject('fullName', originalData, '');
 
-          </div>
+          return (
+            <div className='managerBox'>
+              {originalData && fullName ? (
+                <>
+                  <p className='name wordBreakAll textOverflow'>
+                    {decryptResponseData(fullName.split(' ')[0]) + ' ' +
+                      decryptResponseData(fullName.split(' ')[1] || '')}
+                  </p>
+                  <p className='number'>
+                    {originalData.contactNumber ? `+${originalData.countryCode} ${originalData.contactNumber}` : ''}
+                  </p>
+                </>
+              ) : (
+                <p className='name wordBreakAll textOverflow'></p>
+              )}
+            </div>
+          );
         },
       },
+
       {
         Header: "Customer Details",
         accessor: d => `${d.email} ${d.RFID}`,
@@ -302,7 +350,7 @@ const Customers = () => {
         show: true,
         Cell: (customerData) => {
           return <div className='managerBox'>
-            <p className=' name wordBreakAll textOverflow'>{getValueFromObject('email', customerData.row.original, '')}</p>
+            <p className=' name wordBreakAll textOverflow'>{decryptResponseData(getValueFromObject('email', customerData.row.original, ''))}</p>
             <p className='email textOverflow wordBreakAll'>{getValueFromObject('RFID', customerData.row.original, '')}</p>
           </div>
         },
@@ -313,7 +361,7 @@ const Customers = () => {
         filterable: true,
         show: true,
         Cell: (cell) => {
-          return <p className="text textOverflow">{cell?.value}</p>;
+          return <p className="text textOverflow">{decryptResponseData(cell?.value)}</p>;
         },
       },
       {
@@ -322,7 +370,7 @@ const Customers = () => {
         filterable: true,
         show: true,
         Cell: (cell) => {
-          return <p className="text textOverflow">{cell?.value}</p>;
+          return <p className="text textOverflow">{decryptResponseData(cell?.value)}</p>;
         },
       },
       {
@@ -382,6 +430,39 @@ const Customers = () => {
             <p className="text textOverflow">
               {cell?.value ? cell?.value : "00:00:00"}
             </p>
+          );
+        },
+      },
+      {
+        Header: "Action",
+        filterable: true,
+        disableSortBy: true,
+        show: true,
+        Cell: (cell) => {
+          return (
+            <><p
+              style={{ margin: 0, cursor: 'pointer', color: '#5C8ADC', textDecoration: 'underline', fontSize: '12px' }}
+              onClick={(e) => {
+                console.log(cell.row.original, 'original')
+                e.stopPropagation();
+                dispatch(downloadInvoice(`?paymentId=pi_3QSGUW00OGZ0wb4P046S4GsO`));
+              }}
+            >
+              Download
+            </p>
+
+              <p
+                style={{ margin: 0, cursor: 'pointer', color: '#5C8ADC', textDecoration: 'underline', fontSize: '12px' }}
+                onClick={(e) => {
+                  e.stopPropagation();
+
+                  dispatch(downloadEmailInvoice(`?invoiceId=inv_NgGNQmAtLg3B0L&email=${decryptResponseData(cell.row.original.email)}`));
+
+                }}
+              >
+                Send Email
+              </p></>
+
           );
         },
       },

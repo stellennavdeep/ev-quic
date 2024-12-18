@@ -33,9 +33,9 @@ export const resetRegisterFlag = () => {
   }
 }
 
-export const setPassword = (user, history, token) => {
+export const setPassword = (user, history, token, bId) => {
   return {
     type: SET_PASSWORD,
-    payload: { user, history, token }
+    payload: { user, history, token, bId }
   }
 }
