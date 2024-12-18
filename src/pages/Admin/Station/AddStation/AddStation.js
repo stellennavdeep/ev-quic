@@ -109,7 +109,10 @@ const AddStation = (props) => {
             modelName: decryptResponseData(row.modelName),
         })),
         getDetailEvseConnector: state?.AssetManagment?.detailEvseConnector,
-        getConnetorTypes: state?.AssetManagment?.connectorTypes,
+        getConnetorTypes: state?.AssetManagment?.connectorTypes.map(row => ({
+            ...row,
+            connectorType: decryptResponseData(row.connectorType),
+        })),
         stationDetails: stationTYpe === 'EDIT' && state?.ManageStations?.DetailStation[0],
         locationDetail: state?.locationsList?.LocationDetail[0],
         BusinessDetail: state?.locationsList?.LocManBussDetail[0],
