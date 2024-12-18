@@ -29,7 +29,6 @@ instance.interceptors.request.use((config) => {
   } else if (JSON.parse(localStorage.getItem("token")) !== null) {
     token = JSON.parse(localStorage.getItem("token")) ? JSON.parse(localStorage.getItem("token"))?.accessToken : null;
   }
-  console.log(config, '--- config-----')
 
   if (token)
     config.headers["Authorization"] = token;
