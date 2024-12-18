@@ -2421,7 +2421,7 @@ const ViewStation = () => {
                                         <div className="connectorColumn">
                                           <p className="mainTitle">TYPE</p>
                                           <p className="txt">
-                                            {i.connectorType}
+                                            {decryptResponseData(i.connectorType)}
                                           </p>
                                         </div>
                                         <div className="connectorColumn">
