@@ -837,9 +837,9 @@ const AddStation = (props) => {
                                                                                     //dropDownItems={allConnectors}
                                                                                     readOnly={true}
                                                                                     disabled={true}
-                                                                                    defaultValue={Connenctors[index]?.connectorType}//'IEC 62196 (Type 2)'}
+                                                                                    defaultValue={decryptResponseData(Connenctors[index]?.connectorType)}//'IEC 62196 (Type 2)'}
                                                                                     placeholder={'Select'}
-                                                                                    selectedValue={Connenctors[index].connectorType}
+                                                                                    selectedValue={decryptResponseData(Connenctors[index].connectorType)}
                                                                                     onSelect={evt => {
                                                                                         Connenctors[index].connectorType = evt
                                                                                         setConnectors([...Connenctors])
