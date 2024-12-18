@@ -34,6 +34,7 @@ instance.interceptors.request.use((config) => {
     config.headers["Authorization"] = token;
   if (config.data != undefined) {
     config.data = { data: encryptedPayload(encodeURI(JSON.stringify(config.data))) }
+    console.log(config.data, '--- config.data-----')
 
   }
   return config;
