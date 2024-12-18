@@ -109,7 +109,7 @@ export const Forget = (data) => instance.post(FORGET, data);
 export const Reset = (data, linkToken) =>
   instance.post(RESET + linkToken, data);
 
-export const Set = (data, linkToken) => instance.post(SET + linkToken, data);
+export const Set = (data, linkToken, bId) => instance.post(SET + linkToken + '/' + bId, data);
 
 export const Business = (data) => instance.get(BUSINESS + data);
 

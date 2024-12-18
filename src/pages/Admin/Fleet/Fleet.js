@@ -41,7 +41,7 @@ const Fleet = () => {
             ...row,
             locationName: decryptResponseData(row.locationName),
         })),
-        businessList: state?.businessList?.allBusinessList.map(row => ({
+        businessList: state?.businessList?.allBusinessList.filter(row => row.bIsVerify === 1).map(row => ({
             ...row,
             businessName: decryptResponseData(row.businessName),
         })),

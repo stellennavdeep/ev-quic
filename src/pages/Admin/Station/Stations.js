@@ -99,7 +99,7 @@ const Stations = () => {
 
     const { ListAllStations, businessList, locationList, socketData, allConnectorStationList } = useSelector(state => ({
         ListAllStations: state?.ManageStations?.listAllStation,
-        businessList: state?.businessList?.allBusinessList
+        businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1)
             .map(row => ({
                 ...row,
                 businessName: decryptResponseData(row.businessName),

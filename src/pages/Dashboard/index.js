@@ -220,7 +220,7 @@ const Dashboard = () => {
     businessYear: state?.DashboardProject?.dashboardBusinessYear,
     businessTransactionSA: state?.DashboardProject?.businessTransactionSA,
     heatMapDataLM: state?.DashboardProject?.heatMapDataLM,
-    businessList: state?.businessList?.allBusinessList,
+    businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1),
     locationList: state?.locationsList?.allLocationList,
     ListAllStations: state?.ManageStations?.listAllStation,
     listAllConnector: state?.ManageStations?.listAllConnector,
