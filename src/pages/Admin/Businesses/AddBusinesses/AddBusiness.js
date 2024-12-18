@@ -200,7 +200,6 @@ const AddBusiness = (props) => {
     });
 
     useEffect(() => {
-        console.log('addbusinesses', addbusinesses);
 
     }, [addbusinesses])
 
@@ -596,8 +595,6 @@ const AddBusiness = (props) => {
                                             className='btn addButtonWithLoader'
                                             btnIcon={pathname === '/businesses/editbusiness' ? '' : "ri-add-line align-middle fs-16 me-2"}
                                         />
-                                        {console.log('isValid', addbusinesses.isValid)}
-                                        {console.log('dirty', addbusinesses.dirty)}
 
                                         <Button
                                             type="button"
