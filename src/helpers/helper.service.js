@@ -3,6 +3,7 @@ export const uploadFile = async (file) => {
     formdata.append('file', file);
     formdata.append('cloud_name', process.env.REACT_APP_CLOUDINARY_CLOUD_NAME);
     formdata.append('upload_preset', process.env.REACT_APP_CLOUDINARY_UPLOAD_PRESET);
+
     const res = await fetch(
         // 'https://api.cloudinary.com/v1_1/djyl1goby/upload',
         `https://api.cloudinary.com/v1_1/${process.env.REACT_APP_CLOUDINARY_CLOUD_NAME}/upload`,
@@ -47,8 +48,8 @@ export const hasProperty = (object, key) => {
 export const getUserRole = () => {
     const user = JSON.parse(localStorage.getItem('users'))
     let userRole = ""
-    if (!user?.userRole && !sessionStorage.getItem('users')   ) {
-        return  true
+    if (!user?.userRole && !sessionStorage.getItem('users')) {
+        return true
     }
     // const role = JSON.parse(sessionStorage.getItem('users')).userRole
     let role = '';
