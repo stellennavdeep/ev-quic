@@ -3319,65 +3319,68 @@ const Logs = () => {
                     <div className='logs' >
                         <Card className='m-0'>
                             <CardHeader className='cardHeader'>
-                                <Row>
-                                    <Col md={4} lg={4} xl={4}>
+                                <div className='header-div'>
+                                    <div>
                                         <p className='headerTxt'>Logs</p>
 
-                                    </Col>
-                                    <Col md={4} lg={4} xl={4}>
-                                        <div className="form-check form-switch">
-                                            <Input
-                                                className="form-check-input"
-                                                type="checkbox"
-                                                role="switch"
-                                                id=''
-                                                checked={liveSocketData}
+                                    </div>
 
-                                                onChange={(e) => {
-                                                    setLiveSocketData(e.target.checked)
+                                    <div className='header-switch'>
+                                        <div>
+                                            <div className="form-check form-switch">
+                                                <Input
+                                                    className="form-check-input"
+                                                    type="checkbox"
+                                                    role="switch"
+                                                    id=''
+                                                    checked={liveSocketData}
 
-                                                    setStatusNotificationsTabsFilterDate(new Date())
-                                                    setHeartbeatTabsFilterDate(new Date())
-                                                    setBootNotificationTabsFilterDate(new Date())
-                                                    setRemoteStartTabsFilterDate(new Date())
-                                                    setMeterValuesTabsFilterDate(new Date())
-                                                    setRemoteStopTabsFilterDate(new Date())
-                                                    setLogsTabsFilterDate(new Date())
-                                                    setStatusFilterData([])
-                                                    setBootFilterData([])
-                                                    setStartTraFilterData([])
-                                                    setStopTraFilterData([])
-                                                    setHeartFilterData([])
-                                                    setStatusData([])
-                                                    setLoggingData([]);
-                                                    setMeterFilterData([])
-                                                    setHeartData([]);
-                                                    setBootData([]);
-                                                    setRemoteStartData([])
-                                                    setRemoteStopData([])
-                                                    setMeterValueData([])
-                                                    setLoggingFilterData([])
-                                                    // setDateRange11([null, null])
-                                                    // setDateRangeBoot([null, null])
-                                                    // setDateRangeStatus([null, null])
-                                                    // setDateRangeLogging([null, null])
-                                                    // setDateRangeStop([null, null])
-                                                    // setDateRangeMeter([null, null])
-                                                    // setDateRangeStart([null, null])
-                                                    // handleTabSelect(activeKey, new Date())
-                                                }}
-                                            />
-                                            <p className='headerTxt'>LIVE</p>
-                                        </div>
-                                    </Col>
-                                    {loggingFilterData.length > 0 || statusFilterData.length > 0 || bootFilterData.length > 0 || heartFilterData.length > 0 || startTraFilterData.length > 0 || meterFilterData.length > 0 || stopTrFilterData.length > 0 ? (<Col className='exportBtnRowStyle' md={4} lg={4} xl={4}>
-                                        <button className="exportBtnStyle" onClick={exportDataFunc}>
-                                            Export
-                                            <i className="mdi mdi-download me-1" />
-                                        </button>
-                                    </Col>) : (<p></p>)}
+                                                    onChange={(e) => {
+                                                        setLiveSocketData(e.target.checked)
 
-                                </Row>
+                                                        setStatusNotificationsTabsFilterDate(new Date())
+                                                        setHeartbeatTabsFilterDate(new Date())
+                                                        setBootNotificationTabsFilterDate(new Date())
+                                                        setRemoteStartTabsFilterDate(new Date())
+                                                        setMeterValuesTabsFilterDate(new Date())
+                                                        setRemoteStopTabsFilterDate(new Date())
+                                                        setLogsTabsFilterDate(new Date())
+                                                        setStatusFilterData([])
+                                                        setBootFilterData([])
+                                                        setStartTraFilterData([])
+                                                        setStopTraFilterData([])
+                                                        setHeartFilterData([])
+                                                        setStatusData([])
+                                                        setLoggingData([]);
+                                                        setMeterFilterData([])
+                                                        setHeartData([]);
+                                                        setBootData([]);
+                                                        setRemoteStartData([])
+                                                        setRemoteStopData([])
+                                                        setMeterValueData([])
+                                                        setLoggingFilterData([])
+                                                        // setDateRange11([null, null])
+                                                        // setDateRangeBoot([null, null])
+                                                        // setDateRangeStatus([null, null])
+                                                        // setDateRangeLogging([null, null])
+                                                        // setDateRangeStop([null, null])
+                                                        // setDateRangeMeter([null, null])
+                                                        // setDateRangeStart([null, null])
+                                                        // handleTabSelect(activeKey, new Date())
+                                                    }}
+                                                />
+                                                <p className='headerTxt'>LIVE</p>
+                                            </div>
+                                        </div >
+                                        {loggingFilterData.length > 0 || statusFilterData.length > 0 || bootFilterData.length > 0 || heartFilterData.length > 0 || startTraFilterData.length > 0 || meterFilterData.length > 0 || stopTrFilterData.length > 0 ? (
+                                            <div className='exportBtnRowStyle'>
+                                                <button className="exportBtnStyle" onClick={exportDataFunc}>
+                                                    Export
+                                                    <i className="mdi mdi-download me-1" />
+                                                </button>
+                                            </div>) : (<p></p>)}
+                                    </div>
+                                </div>
                             </CardHeader>
                             <CardBody>
 

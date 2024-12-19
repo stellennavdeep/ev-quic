@@ -356,6 +356,17 @@ body {
 	border: none;
 }
 
+.header-div {
+	display: flex;
+	justify-content: space-between;
+}
+
+.header-switch {
+	display: flex;
+	align-items: center;
+	gap: 20px;
+}
+
 .exportBtnRowStyle .exportBtnStyle .mdi-download {
 	font-size: 16px;
 	line-height: normal;
