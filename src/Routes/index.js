@@ -308,7 +308,7 @@ const Index = () => {
 
     const availablePublicRoutesPaths = publicRoutes.map((r) => r.path);
     // const availableAuthRoutesPath = authProtectedRoutes.map((r) => r.path);
-    const availableAuthRoutesPath = useMemo(() => authRoutes.map((r) => r.path), [authRoutes])
+    const availableAuthRoutesPath = useMemo(() => authRoutes?.map((r) => r.path), [authRoutes])
     return (
         <React.Fragment>
 
