@@ -20,6 +20,7 @@ import ViewStation from "../pages/Admin/Station/ViewStation";
 import AddStation from "../pages/Admin/Station/AddStation/AddStation";
 import ConnectorType from "../pages/Admin/Assets/ConnectorType";
 
+import Qrcode from "../pages/Admin/Customers/qrcodeScan";
 
 // Used pages for StellenEV
 import Login from "../pages/Authentication/Login";
@@ -50,6 +51,8 @@ if (window.localStorage.getItem('users') !== undefined && window.localStorage.ge
       // { path: "/businesses/businessesdetail", component: BussinessDetail },
       // { path: "/businesses/addbusiness", component: AddBusinesses },
       // { path: "/businesses/editbusiness", component: AddBusinesses },
+      { path: "/qrcodeScan", component: Qrcode },
+      { path: "/qrcodeScan/:param1/:param2", component: Qrcode },
       { path: "/customers", component: Customers },
       { path: "/customers/", component: Customers },
       { path: "/fleet", component: Fleet },
@@ -122,6 +125,8 @@ if (window.localStorage.getItem('users') !== undefined && window.localStorage.ge
       { path: "/businesses/addbusiness/", component: AddBusinesses },
       { path: "/businesses/editbusiness", component: AddBusinesses },
       { path: "/businesses/editbusiness/", component: AddBusinesses },
+      { path: "/qrcodeScan", component: Qrcode },
+      { path: "/qrcodeScan/:param1/:param2", component: Qrcode },
       { path: "/customers", component: Customers },
       { path: "/customers/", component: Customers },
       { path: "/fleet", component: Fleet },
@@ -195,6 +200,8 @@ if (window.localStorage.getItem('users') !== undefined && window.localStorage.ge
       { path: "/businesses/addbusiness/", component: AddBusinesses },
       { path: "/businesses/editbusiness", component: AddBusinesses },
       { path: "/businesses/editbusiness/", component: AddBusinesses },
+      { path: "/qrcodeScan", component: Qrcode },
+      { path: "/qrcodeScan/:param1/:param2", component: Qrcode },
       { path: "/customers", component: Customers },
       { path: "/customers/", component: Customers },
       { path: "/fleet", component: Fleet },

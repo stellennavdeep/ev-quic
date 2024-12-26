@@ -6,6 +6,8 @@ import { useLocation, withRouter } from "react-router-dom";
 import AddBusinesses from "../pages/Admin/Businesses/AddBusinesses/AddBusiness";
 import Dashboard from '../pages/Dashboard';
 import Customers from '../pages/Admin/Customers/Customers';
+import Qrcode from "../pages/Admin/Customers/qrcodeScan";
+
 import Fleet from '../pages/Admin/Fleet/Fleet';
 import RFIDManagement from '../pages/Admin/RFID Manager/RFIDManagement';
 import AddLocation from '../pages/Admin/Location/AddLocation/AddLocation';
@@ -105,6 +107,8 @@ const Layout = (props) => {
                     { path: "/dashboard/", component: Dashboard },
                     { path: "/customers", component: Customers },
                     { path: "/customers/", component: Customers },
+                    { path: "/qrcodeScan", component: Qrcode },
+                    { path: "/qrcodeScan/:param1/:param2", component: Qrcode },
                     { path: "/fleet", component: Fleet },
                     { path: "/fleet/", component: Fleet },
                     { path: "/rfid", component: Rfid },
@@ -160,6 +164,8 @@ const Layout = (props) => {
                     { path: "/businesses/editbusiness/", component: AddBusinesses },
                     { path: "/customers", component: Customers },
                     { path: "/customers/", component: Customers },
+                    { path: "/qrcodeScan", component: Qrcode },
+                    { path: "/qrcodeScan/:param1/:param2", component: Qrcode },
                     { path: "/fleet", component: Fleet },
                     { path: "/fleet/", component: Fleet },
                     { path: "/rfid", component: Rfid },
@@ -217,6 +223,8 @@ const Layout = (props) => {
                     { path: "/businesses/editbusiness/", component: AddBusinesses },
                     { path: "/customers", component: Customers },
                     { path: "/customers/", component: Customers },
+                    { path: "/qrcodeScan", component: Qrcode },
+                    { path: "/qrcodeScan/:param1/:param2", component: Qrcode },
                     { path: "/fleet", component: Fleet },
                     { path: "/fleet/", component: Fleet },
                     { path: "/rfid", component: Rfid },
@@ -290,6 +298,8 @@ const Layout = (props) => {
                 { path: "/businesses/editbusiness/", component: AddBusinesses },
                 { path: "/customers", component: Customers },
                 { path: "/customers/", component: Customers },
+                { path: "/qrcodeScan", component: Qrcode },
+                { path: "/qrcodeScan/:param1/:param2", component: Qrcode },
                 { path: "/fleet", component: Fleet },
                 { path: "/fleet/", component: Fleet },
                 { path: "/rfid", component: Rfid },

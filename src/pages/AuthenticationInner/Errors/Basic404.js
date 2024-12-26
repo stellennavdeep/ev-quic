@@ -13,18 +13,18 @@ import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 const Basic404 = () => {
     const history = useHistory();
     const dimesions = useWindowDimension();
-    document.title = "404 Error | Vidhyutam";
+    document.title = "404 Error | StellenEV";
     return (
         <React.Fragment>
             <div className="Page-not-found-custome-page">
                 <ParticlesAuth>
-                    <div className="auth-page-content" style={{height: dimesions.height - 60}}>
+                    <div className="auth-page-content" style={{ height: dimesions.height - 60 }}>
                         <Container>
                             <Row>
                                 <Col lg={12}>
                                     <div className="text-center">
                                         <div className="logo-img">
-                                            <LogoComponent image={false}/>
+                                            <LogoComponent image={false} />
                                         </div>
                                         <div className="error404-img">
                                             <p className='error-text'>4<img src={error404} alt='404 error'></img>4</p>
@@ -32,9 +32,9 @@ const Basic404 = () => {
                                             {/* <Link to="#" onClick={() => { history.goBack() }} className="btn btn-success"><i className="mdi mdi-home me-1"></i>Back to Dashboard</Link> */}
                                             <Link to="#" onClick={() => { history.push('/') }} className="btn btn-success">Back to Dashboard</Link>
                                         </div>
-                                        <div  className='Page-not-found-img'><img src={pageNotFound} alt='Page Not Found'></img></div>
+                                        <div className='Page-not-found-img'><img src={pageNotFound} alt='Page Not Found'></img></div>
                                     </div>
-                                 
+
                                 </Col>
                             </Row>
                         </Container>
