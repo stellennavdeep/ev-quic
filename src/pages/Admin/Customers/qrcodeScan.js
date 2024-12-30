@@ -99,9 +99,9 @@ const Customers = () => {
               <Col lg={12}>
                 <p>This Page will be redirect in App after click Button</p>
 
-                <button onClick={handleRedirect}>
-                  Open App or Redirect
-                </button>
+                <Button className="custombtn" onClick={handleRedirect}>
+                  Open App
+                </Button>
               </Col>
             </Row>
           </div>
