@@ -3375,7 +3375,7 @@ const Logs = () => {
                                         {loggingFilterData.length > 0 || statusFilterData.length > 0 || bootFilterData.length > 0 || heartFilterData.length > 0 || startTraFilterData.length > 0 || meterFilterData.length > 0 || stopTrFilterData.length > 0 ? (
                                             <div className='exportBtnRowStyle'>
                                                 <button className="exportBtnStyle" onClick={exportDataFunc}>
-                                                    Export
+                                                    Download
                                                     <i className="mdi mdi-download me-1" />
                                                 </button>
                                             </div>) : (<p></p>)}
