@@ -50,11 +50,11 @@ const Customers = () => {
 
   const handleRedirect = () => {
     // const androidDeepLink = `myapp://com.ucharge.app/screen=stationList&stationId=${param1}&connectorId=${param2}`;
-    const androidDeepLink = `whatsapp://send?text=Hello! This is a test message.`;
-    const iosDeepLink = `whatsapp://send?text=Hello! This is a test message.`;
+    const androidDeepLink = `https://stellendeeplinkdemo.onelink.me/fLVf?af_xp=custom&pid=stellen_demo_deeplink&c=stellen_example&deep_link_value=stationdetailscreen&deep_link_sub1=openscreen&af_sub1=locationList&af_sub2=${param1}&af_sub3=${param2}`;
+    const iosDeepLink = `https://stellendeeplinkdemo.onelink.me/fLVf?af_xp=custom&pid=stellen_demo_deeplink&c=stellen_example&deep_link_value=stationdetailscreen&deep_link_sub1=openscreen&af_sub1=locationList&af_sub2=${param1}&af_sub3=${param2}`;
     // const iosDeepLink = `myapp://com.ucharge.app/screen=stationList&stationId=${param1}&connectorId=${param2}`;
-    const androidStoreUrl = "https://play.google.com/store/apps/details?id=com.fingersoft.hillclimb&pcampaignid=web_share";
-    const iosStoreUrl = "https://apps.apple.com/us/app/super-mario-run/id1145275343";
+    const androidStoreUrl = "https://play.google.com/store/apps/details?id=com.uchargeapp.beta";
+    const iosStoreUrl = "https://apps.apple.com/us/app/ucharge/id6670189559?mt=12";
 
     const deepLink = isAndroid ? androidDeepLink : isIOS ? iosDeepLink : null;
     const storeUrl = isAndroid ? androidStoreUrl : isIOS ? iosStoreUrl : null;
