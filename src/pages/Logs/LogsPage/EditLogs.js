@@ -495,6 +495,7 @@ const Logs = () => {
     useEffect(() => {
         socket.on('statusNotificationsWEB', (res) => {
             let parsedObj = JSON.parse(res);
+            console.log(parsedObj, '-----parsedObj------')
 
             let newObj = {
                 "requestData": res,
@@ -3457,7 +3458,7 @@ const Logs = () => {
                                                 pagination={liveSocketData ? true : false}
                                                 paginationLogsPage={liveSocketData ? false : true}
                                                 columns={loggingColumns.filter((a) => a.show)}
-                                                data={loggingFilterData}
+                                                data={[...loggingFilterData].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))}
                                                 customPageSize={currentPageSize}
                                                 customPageAll={Math.ceil(loggingFilterData[0]?.totalCount / currentPageSize) === 0 ? 1 : Math.ceil(loggingFilterData[0]?.totalCount / currentPageSize)}
                                                 customPreviousPage={(row) => { loggingPrevPage(row) }}
@@ -3534,7 +3535,7 @@ const Logs = () => {
                                                 pagination={liveSocketData ? true : false}
                                                 paginationLogsPage={liveSocketData ? false : true}
                                                 columns={heartColumns.filter((a) => a.show)}
-                                                data={heartFilterData}
+                                                data={[...heartFilterData].sort((a, b) => new Date(a.currentTime) - new Date(b.currentTime))}
                                                 customPageSize={currentPageSize}
                                                 // customPageAll={Math.round(heartFilterData[0]?.totalCount / currentPageSize)}
                                                 customPageAll={Math.ceil(heartFilterData[0]?.totalCount / currentPageSize) === 0 ? 1 : Math.ceil(heartFilterData[0]?.totalCount / currentPageSize)}
@@ -3605,12 +3606,14 @@ const Logs = () => {
                                                     <button onClick={handleBootNotificationFilterSearchClick} className='searchBtnStyle'>search</button>
                                                 </div>
                                             </div>
+
+
                                             {customLoader ?
                                                 <TableContainer
                                                     pagination={liveSocketData ? true : false}
                                                     paginationLogsPage={liveSocketData ? false : true}
                                                     columns={bootNotificationColumns.filter((a) => a.show)}
-                                                    data={bootFilterData}
+                                                    data={[...bootFilterData].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))}
                                                     customPageSize={currentPageSize}
 
                                                     customPageAll={Math.ceil(bootFilterData[0]?.totalCount / currentPageSize) === 0 ? 1 : Math.ceil(bootFilterData[0]?.totalCount / currentPageSize)}
@@ -3696,11 +3699,12 @@ const Logs = () => {
                                                     <button onClick={handleStatusNotificationsFilterSearchClick} className='searchBtnStyle'>search</button>
                                                 </div>
                                             </div>
+
                                             {customLoader ? <TableContainer
                                                 pagination={liveSocketData ? true : false}
                                                 paginationLogsPage={liveSocketData ? false : true}
                                                 columns={statusNotificationColumns.filter((a) => a.show)}
-                                                data={statusFilterData}
+                                                data={[...statusFilterData].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))}
                                                 customPageSize={currentPageSize}
                                                 customPageAll={Math.ceil(statusFilterData[0]?.totalCount / currentPageSize) === 0 ? 1 : Math.ceil(statusFilterData[0]?.totalCount / currentPageSize)}
 
@@ -3811,11 +3815,12 @@ const Logs = () => {
                                                     <button onClick={handleRemoteStartFilterSearchClick} className='searchBtnStyle'>search</button>
                                                 </div>
                                             </div>
+
                                             {customLoader ? <TableContainer
                                                 pagination={liveSocketData ? true : false}
                                                 paginationLogsPage={liveSocketData ? false : true}
                                                 columns={remoteStartColumns.filter((a) => a.show)}
-                                                data={startTraFilterData}
+                                                data={[...startTraFilterData].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))}
                                                 customPageSize={currentPageSize}
                                                 customPageAll={Math.ceil(startTraFilterData[0]?.totalCount / currentPageSize) === 0 ? 1 : Math.ceil(startTraFilterData[0]?.totalCount / currentPageSize)}
                                                 customPreviousPage={(row) => { remoteStartPrevPage(row) }}
@@ -3914,11 +3919,14 @@ const Logs = () => {
                                                     <button onClick={handleMeterValuesFilterSearchClick} className='searchBtnStyle'>search</button>
                                                 </div>
                                             </div>
+
+
+
                                             {customLoader ? <TableContainer
                                                 pagination={liveSocketData ? true : false}
                                                 paginationLogsPage={liveSocketData ? false : true}
                                                 columns={metrValueColumns.filter((a) => a.show)}
-                                                data={meterFilterData}
+                                                data={[...meterFilterData].sort((a, b) => new Date(a.timeStamp) - new Date(b.timeStamp))}
                                                 handleViewDetailClick={(row) => { handleViewDetailClick(row); }}
                                                 customPageSize={currentPageSize}
                                                 customPageAll={Math.ceil(meterFilterData[0]?.totalCount / currentPageSize) === 0 ? 1 : Math.ceil(meterFilterData[0]?.totalCount / currentPageSize)}
@@ -4029,11 +4037,14 @@ const Logs = () => {
                                                     <button onClick={handleRemoteStopFilterSearchClick} className='searchBtnStyle'>search</button>
                                                 </div>
                                             </div>
+
+
+
                                             {customLoader ? <TableContainer
                                                 pagination={liveSocketData ? true : false}
                                                 paginationLogsPage={liveSocketData ? false : true}
                                                 columns={remoteStopColumns.filter((a) => a.show)}
-                                                data={stopTrFilterData}
+                                                data={[...stopTrFilterData].sort((a, b) => new Date(a.timestamp) - new Date(b.timestamp))}
                                                 handleViewDetailClick={(row) => { handleViewDetailClick(row); }}
                                                 customPageSize={currentPageSize}
                                                 customPageAll={Math.ceil(stopTrFilterData[0]?.totalCount / currentPageSize) === 0 ? 1 : Math.ceil(stopTrFilterData[0]?.totalCount / currentPageSize)}

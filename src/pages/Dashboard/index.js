@@ -961,7 +961,6 @@ const Dashboard = () => {
     };
 
     const LocationT1 = setLocationFilter1();
-    console.log(LocationT1, 'LocationT1LocationT1')
     setConnectorFilterDAta(LocationT1);
   }, [allConnectorStationList]);
 
@@ -1313,16 +1312,37 @@ const Dashboard = () => {
     },
   };
 
+  const totalData =
+    availablePercentageData +
+    chargingPercentageData +
+    unknownPercentageData +
+    unAvailablePercentageData +
+    preparingPercentageData;
+
+  const pieData = [
+    { name: "Available", y: availablePercentageData, color: "#77B347" },
+    { name: "Charging", y: chargingPercentageData, color: "#F5BE4F" },
+    { name: "Unknown", y: unknownPercentageData, color: "#94BBF6" },
+    { name: "Unavailable", y: unAvailablePercentageData, color: "#ED6B60" },
+    { name: "Preparing", y: preparingPercentageData, color: "#87E7FC" },
+  ];
+
+  // Add a remainder slice if necessary
+  if (totalData < 100) {
+    pieData.push({
+      name: "Remaining",
+      y: 100 - totalData,
+      color: "transparent", // Transparent slice
+    });
+  }
+
   const pieOptions = {
     title: {
       text: "Connector Status",
       align: "center",
-
-
       style: {
         fontSize: "0.9rem",
-        textWrap: "nowrap"
-
+        textWrap: "nowrap",
       },
     },
     chart: {
@@ -1365,24 +1385,12 @@ const Dashboard = () => {
     series: [
       {
         innerSize: "75%",
-        data: [
-          { name: "Available", y: availablePercentageData, color: "#77B347" },
-          { name: "Charging", y: chargingPercentageData, color: "#F5BE4F" },
-          { name: "Unknown", y: unknownPercentageData, color: "#94BBF6" },
-          {
-            name: "Unavailable",
-            y: unAvailablePercentageData,
-            color: "#ED6B60",
-          },
-          { name: "Preparing", y: preparingPercentageData, color: "#87E7FC" },
-        ],
+        data: pieData, // Updated data with remainder slice if necessary
       },
     ],
-
     legend: {
       enabled: false,
     },
-
     plotOptions: {
       pie: {
         dataLabels: {
@@ -1392,10 +1400,12 @@ const Dashboard = () => {
         showInLegend: false, // Hide the legend for pie slices
         size: "100%", // Adjust pie size
         innerSize: "60%", // Adjust inner size of the pie (donut chart style)
+        borderWidth: 1, // Border width for slices
+        borderColor: "black", // Border color (usually white for contrast)
       },
     },
     colorAxis: {
-      visible: false, // remove sidebar indicator
+      visible: false, // Remove sidebar indicator
     },
     credits: {
       enabled: false,
@@ -2276,7 +2286,7 @@ const Dashboard = () => {
     };
     const LocationT = setLocationFilter();
     setStationFilterData(LocationT);
-  }, [businessList, locationList, ListAllStations, listAllConnector]);
+  }, []);
 
   // Ensure that `useEffect` depends on `buttonSelectedValue` changes
   // Function to generate dropdown list based on selected button
@@ -2351,10 +2361,7 @@ const Dashboard = () => {
     }
   }, [
     buttonSelectedValue,
-    businessList,
-    locationList,
-    ListAllStations,
-    listAllConnector,
+
   ]);
   // [
   //   "Connector 1",
