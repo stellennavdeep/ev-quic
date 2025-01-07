@@ -150,9 +150,9 @@ const Header = ({ headerClass }) => {
                                     <p className='text' onClick={() => {
                                         history.push('/profile')
                                     }}>
-                                        {decryptResponseData(getValueFromObject('firstName', userDetails, '')).charAt(0).toUpperCase() + decryptResponseData(getValueFromObject('firstName', userDetails, '')).slice(1)}
+                                        {decryptResponseData(getValueFromObject('firstName', userDetails, ''))?.charAt(0)?.toUpperCase() + decryptResponseData(getValueFromObject('firstName', userDetails, ''))?.slice(1)}
                                         {' '}
-                                        {decryptResponseData(getValueFromObject('lastName', userDetails, '')).charAt(0).toUpperCase() + decryptResponseData(getValueFromObject('lastName', userDetails, '')).slice(1)}
+                                        {decryptResponseData(getValueFromObject('lastName', userDetails, ''))?.charAt(0)?.toUpperCase() + decryptResponseData(getValueFromObject('lastName', userDetails, ''))?.slice(1)}
                                     </p>
                                     <p className='logOut' onClick={() => {
                                         history.push('/logout');

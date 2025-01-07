@@ -15,6 +15,7 @@ import ReactInputMask from 'react-input-mask';
 import CustomDropdown from '../../../Components/Common/CustomDropdown';
 import { getValueFromObject, getUserRole } from '../../../helpers/helper.service';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
+import moment from "moment";
 
 const Customers = () => {
   document.title = "Customers | StellenEV";
@@ -299,7 +300,7 @@ const Customers = () => {
     ?.map((i) => {
       return {
         id: i.connectorId,
-        value: `Connector${i.connectorNumber}(${i.connectorType})`,
+        value: `Connector${i.connectorNumber}(${decryptResponseData(i.connectorType)})`,
       };
     });
 
@@ -313,35 +314,35 @@ const Customers = () => {
   }, [list.totalRevenue]);
   const columns1 = useMemo(
     () => [
-      {
-        Header: "Customer",
-        accessor: d => `${d.fullName}`,
-        filterable: true,
-        show: true,
-        Cell: (customerData) => {
-          // Check if customerData.row.original exists and has a fullName
-          const originalData = customerData.row.original;
-          const fullName = getValueFromObject('fullName', originalData, '');
+      // {
+      //   Header: "Customer",
+      //   accessor: d => `${d.fullName}`,
+      //   filterable: true,
+      //   show: true,
+      //   Cell: (customerData) => {
+      //     // Check if customerData.row.original exists and has a fullName
+      //     const originalData = customerData.row.original;
+      //     const fullName = getValueFromObject('fullName', originalData, '');
 
-          return (
-            <div className='managerBox'>
-              {originalData && fullName ? (
-                <>
-                  <p className='name wordBreakAll textOverflow'>
-                    {decryptResponseData(fullName.split(' ')[0]) + ' ' +
-                      decryptResponseData(fullName.split(' ')[1] || '')}
-                  </p>
-                  <p className='number'>
-                    {originalData.contactNumber ? `+${originalData.countryCode} ${originalData.contactNumber}` : ''}
-                  </p>
-                </>
-              ) : (
-                <p className='name wordBreakAll textOverflow'></p>
-              )}
-            </div>
-          );
-        },
-      },
+      //     return (
+      //       <div className='managerBox'>
+      //         {originalData && fullName ? (
+      //           <>
+      //             <p className='name wordBreakAll textOverflow'>
+      //               {decryptResponseData(fullName.split(' ')[0]) + ' ' +
+      //                 decryptResponseData(fullName.split(' ')[1] || '')}
+      //             </p>
+      //             <p className='number'>
+      //               {originalData.contactNumber ? `+${originalData.countryCode} ${originalData.contactNumber}` : ''}
+      //             </p>
+      //           </>
+      //         ) : (
+      //           <p className='name wordBreakAll textOverflow'></p>
+      //         )}
+      //       </div>
+      //     );
+      //   },
+      // },
 
       {
         Header: "Customer Details",
@@ -349,49 +350,95 @@ const Customers = () => {
         filterable: true,
         show: true,
         Cell: (customerData) => {
+          const originalData = customerData.row.original;
+          const fullName = getValueFromObject('fullName', originalData, '');
+
           return <div className='managerBox'>
+            <p className='name wordBreakAll textOverflow'>
+              {decryptResponseData(fullName.split(' ')[0]) + ' ' +
+                decryptResponseData(fullName.split(' ')[1] || '')}
+            </p>
+            <p className='number'>
+              {originalData.contactNumber ? `+${originalData.countryCode} ${originalData.contactNumber}` : ''}
+            </p>
             <p className=' name wordBreakAll textOverflow'>{decryptResponseData(getValueFromObject('email', customerData.row.original, ''))}</p>
             <p className='email textOverflow wordBreakAll'>{getValueFromObject('RFID', customerData.row.original, '')}</p>
+
+
           </div>
         },
       },
       {
-        Header: "Business",
+        Header: (
+          <div className="customHeader">
+            <span className="txt1">Business</span>
+            <span className="txt1">Location </span>
+          </div>
+        ),
         accessor: "businessName",
         filterable: true,
         show: true,
-        Cell: (cell) => {
-          return <p className="text textOverflow">{decryptResponseData(cell?.value)}</p>;
+        Cell: (details) => {
+          return <div className='managerBox'>
+            <p className="text textOverflow">{decryptResponseData(details.row.original.businessName)}</p>
+            <p className="text textOverflow">{decryptResponseData(details.row.original.locationName)}</p>
+          </div>
+
         },
       },
       {
-        Header: "Location",
-        accessor: "locationName",
-        filterable: true,
-        show: true,
-        Cell: (cell) => {
-          return <p className="text textOverflow">{decryptResponseData(cell?.value)}</p>;
-        },
-      },
-      {
-        Header: "Station",
+        Header: (
+          <div className="customHeader">
+            <span className="txt1">Station</span>
+            <span className="txt1">Connector </span>
+          </div>
+        ),
         accessor: "stationName",
         filterable: true,
         show: true,
-        Cell: (cell) => {
-          return <p className="text textOverflow">{cell?.value}</p>;
+        Cell: (details) => {
+          return <div className='managerBox'>
+            <p className="text textOverflow">{details.row.original.stationName}</p>
+            <p className="text textOverflow">
+              {`#${details.row?.original?.connectorNumber}(${decryptResponseData(details.row?.original?.connectorType)})`}
+            </p>
+          </div>
+
         },
       },
+      // {
+      //   Header: "Station",
+      //   accessor: "stationName",
+      //   filterable: true,
+      //   show: true,
+      //   Cell: (cell) => {
+      //     return <p className="text textOverflow">{cell?.value}</p>;
+      //   },
+      // },
+      // {
+      //   Header: "Connector",
+      //   //   accessor: "connector",
+      //   filterable: true,
+      //   disableSortBy: true,
+      //   show: true,
+      //   Cell: ({ row }) => {
+      //     return (
+      //       <p className="text textOverflow">
+      //         {`Connector${row?.original?.connectorNumber}(${decryptResponseData(row?.original?.connectorType)})`}
+      //       </p>
+      //     );
+      //   },
+      // },
       {
-        Header: "Connector",
-        //   accessor: "connector",
+        Header: "Energy (In kWh)",
+        accessor: "unit",
         filterable: true,
         disableSortBy: true,
         show: true,
-        Cell: ({ row }) => {
+        Cell: (cell) => {
           return (
             <p className="text textOverflow">
-              {`Connector${row?.original?.connectorNumber}(${row?.original?.connectorType})`}
+              {cell?.value / 1000}
             </p>
           );
         },
@@ -420,19 +467,56 @@ const Customers = () => {
         },
       },
       {
-        Header: "Charging Duration",
+        Header: (
+          <div className="customHeader">
+            <span className="txt1">Charging Time</span>
+          </div>
+        ),
         accessor: "timeDifference",
         filterable: true,
-        disableSortBy: true,
         show: true,
-        Cell: (cell) => {
-          return (
-            <p className="text textOverflow">
-              {cell?.value ? cell?.value : "00:00:00"}
-            </p>
-          );
+        Cell: (details) => {
+          const startTime = details.row.original.startTime;
+          const endTime = details.row.original.endTime;
+
+          // Convert to moment objects
+          const startMoment = moment(startTime);
+          const endMoment = moment(endTime);
+
+          // Add 5 hours and 30 minutes to the start time
+          const adjustedStartMoment = startMoment.add(5, 'hours').add(30, 'minutes');
+
+          // Format adjusted start time
+          const formattedStartTime = adjustedStartMoment.format('HH:mm:ss');
+          const formattedEndTime = endMoment.format('HH:mm:ss');
+
+          // Calculate duration
+          const duration = moment.utc(moment(endMoment).diff(adjustedStartMoment)).format('HH:mm:ss');
+
+
+          return <div className='managerBox'>
+
+            <p className="text textOverflow">{formattedStartTime}</p>
+            <p className="text textOverflow">{formattedEndTime}</p>
+            <p className="text textOverflow">{duration ? duration : "00:00:00"}</p>
+          </div>
         },
       },
+      // {
+      //   Header: "Charging Duration",
+      //   accessor: "timeDifference",
+      //   filterable: true,
+      //   disableSortBy: true,
+      //   show: true,
+      //   Cell: (cell) => {
+      //     return (
+      //       <p className="text textOverflow">
+      //         {cell?.value ? cell?.value : "00:00:00"}
+      //       </p>
+      //     );
+      //   },
+      // },
+
       {
         Header: "Action",
         filterable: true,

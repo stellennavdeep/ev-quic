@@ -2493,12 +2493,16 @@ const ViewStation = () => {
                                         <div className="qrSection">
                                           <QRCode
                                             id={"qr-gen"}
+                                            // value={
+                                            //   stationDetails?.stationName +
+                                            //   "*" +
+                                            //   i.connectorId.toString()
+                                            // }
                                             value={
-                                              stationDetails?.stationName +
-                                              "*" +
-                                              i.connectorId.toString()
+                                              process.env.REACT_APP_HOST_URL + '/qrcodeScan/' + stationDetails?.stationId + '/' +
+                                              i.connectorId
                                             }
-                                            size={52}
+                                            size={70}
                                             level={"H"}
                                             renderAs="canvas"
                                             includeMargin={false}
@@ -2510,6 +2514,7 @@ const ViewStation = () => {
                                               );
                                             }}
                                           />
+
                                         </div>
                                       </div>
                                     </div>
@@ -2565,7 +2570,6 @@ const ViewStation = () => {
                                 Reservation Slot
                               </NavLink>
                             </NavItem>
-                            {console.log(!machineNotconfig, '------machineNotconfig-----')}
                             <NavItem style={{ display: !machineNotconfig ? "none" : '' }}>
                               <NavLink
                                 href="#"
