@@ -5,17 +5,18 @@
 .footer {
   bottom: 0;
   padding: 10px calc(#{$grid-gutter-width} * 0.5);
-  // position: fixed;
+  position: fixed;
   right: 0;
   color: $footer-color;
   left: $vertical-menu-width;
   height: $footer-height;
   background-color: $footer-bg;
   z-index: 9;
-  
-  .subText{
+
+  .subText {
     text-align: end;
   }
+
   &.onBoardingf {
     left: 0;
   }

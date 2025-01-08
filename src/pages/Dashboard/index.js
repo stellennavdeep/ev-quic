@@ -416,7 +416,6 @@ const Dashboard = () => {
   const timeDurations = businessTransactionSA.map((data) => {
     const timeParts = data?.duration?.split(":") || ['00', '00', '00'];
     // Convert hours and minutes to a decimal format
-    console.log(timeParts, 'timeParts')
 
     const hours = parseInt(timeParts[0], 10);
     const minutes = parseInt(timeParts[1], 10);
