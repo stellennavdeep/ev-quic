@@ -349,8 +349,11 @@ const Location = (props) => {
                     return <div className='managerBox'>
                         <p className='name textOverflow'>{getValueFromObject('lFirstName', locationManager.row.original, '')} {getValueFromObject('lLastName', locationManager.row.original, '')}</p>
                         <p className='email textOverflow'>{getValueFromObject('lEmail', locationManager.row.original, '')}</p>
-                        <p className='number textOverflow'>{`+${getValueFromObject('lCountryCode', locationManager.row.original, '')} ${getValueFromObject('lContactNumber', locationManager.row.original, '')}`}</p>
-                    </div>;
+                        <p className='number textOverflow'>
+                            {getValueFromObject('lContactNumber', locationManager.row.original, '') !== undefined && getValueFromObject('lContactNumber', locationManager.row.original, '') !== ''
+                                ? `+${getValueFromObject('lCountryCode', locationManager.row.original, '')} ${getValueFromObject('lContactNumber', locationManager.row.original, '')}`
+                                : null}
+                        </p>                    </div>;
                 },
             },
             {
