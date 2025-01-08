@@ -283,7 +283,7 @@ const Fleet = () => {
                 filterable: true,
                 show: true,
                 Cell: (cell) => {
-                    return <p className="text textOverflow">{cell?.value}</p>;
+                    return <p className="text textOverflow">{decryptResponseData(cell?.value)}</p>;
                 },
             },
             {
@@ -292,7 +292,7 @@ const Fleet = () => {
                 filterable: true,
                 show: true,
                 Cell: (cell) => {
-                    return <p className="text textOverflow">{cell?.value}</p>;
+                    return <p className="text textOverflow">{decryptResponseData(cell?.value)}</p>;
                 },
             },
             {
