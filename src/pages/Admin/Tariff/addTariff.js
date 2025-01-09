@@ -79,11 +79,10 @@ const AddTariff = (props) => {
   const [variableTariffList, setVariableTariffList] = useState([DefaultVariableData]);
 
   const { tariffDetails, businessList, loading, tariffVariableDetails } = useSelector(state => ({
-    businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1)
-      .map(row => ({
-        ...row,
-        businessName: decryptResponseData(row.businessName),
-      })),
+    businessList: state?.businessList?.allBusinessList?.map(row => ({
+      ...row,
+      businessName: decryptResponseData(row.businessName),
+    })),
     tariffDetails: OPtype === 'Edit' ? state?.ManageTariffs?.DetailTariff[0] : {},
     tariffVariableDetails: OPtype === 'Edit' ? state?.ManageTariffs?.DetailTariff[0]?.variableTariff : [],
     loading: state.Toast.loader

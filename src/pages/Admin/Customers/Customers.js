@@ -75,7 +75,7 @@ const Customers = () => {
 
 
   const { businessList, locationList, stationDetail, getStationConnector } = useSelector((state) => ({
-    businessList: state?.businessList?.allBusinessList.filter(row => row.bIsVerify === 1).map(row => ({
+    businessList: state?.businessList?.allBusinessList.map(row => ({
       ...row,
       businessName: decryptResponseData(row.businessName),
     })),

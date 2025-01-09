@@ -164,7 +164,7 @@ const AddLocation = (props) => {
         locationDetails: typeCheck === 'LocEdit' && state?.locationsList?.LocationDetail[0],
         getMatchingEmail: state?.businessList?.getMatchedEmail?.data?.userDetails,
         locationList: state?.locationsList?.allLocationList,
-        businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1).map(row => ({
+        businessList: state?.businessList?.allBusinessList?.map(row => ({
             ...row,
             businessName: decryptResponseData(row.businessName),
         })),
