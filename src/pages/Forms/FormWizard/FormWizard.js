@@ -70,7 +70,7 @@ const FormWizard = () => {
     }
   }
 
-  document.title = "Wizard | StellenEV";
+  document.title = "Wizard | EV QUIC";
   return (
     <React.Fragment>
       <div className="page-content">

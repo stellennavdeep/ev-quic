@@ -1,5 +1,5 @@
 import React from 'react';
-import { Link,useHistory } from 'react-router-dom';
+import { Link, useHistory } from 'react-router-dom';
 import { Col, Container, Row } from 'reactstrap';
 import ParticlesAuth from "../ParticlesAuth";
 import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
@@ -11,21 +11,21 @@ import pageNotFound from '../../../assets/images/error404.png';
 
 
 const Error500 = () => {
-    document.title = "500 Error | StellenEV";
+    document.title = "500 Error | EV QUIC";
     const dimesions = useWindowDimension();
     const history = useHistory();
 
     return (
         <React.Fragment>
-           <div className="Page-not-found-custome-page">
+            <div className="Page-not-found-custome-page">
                 <ParticlesAuth>
-                    <div className="auth-page-content" style={{height: dimesions.height - 60}}>
+                    <div className="auth-page-content" style={{ height: dimesions.height - 60 }}>
                         <Container>
                             <Row>
                                 <Col lg={12}>
                                     <div className="text-center">
                                         <div className="logo-img">
-                                            <LogoComponent image={false}/>
+                                            <LogoComponent image={false} />
                                         </div>
                                         <div className="error404-img">
                                             <p className='error-text'>5<img src={error404} alt='404 error'></img>0</p>
@@ -33,9 +33,9 @@ const Error500 = () => {
                                             {/* <Link to="#" onClick={() => { history.goBack() }} className="btn btn-success"><i className="mdi mdi-home me-1"></i>Back to Dashboard</Link> */}
                                             <Link to="#" onClick={() => { history.push('/') }} className="btn btn-success">Back to Dashboard</Link>
                                         </div>
-                                        <div  className='Page-not-found-img'><img src={pageNotFound} alt='Page Not Found'></img></div>
+                                        <div className='Page-not-found-img'><img src={pageNotFound} alt='Page Not Found'></img></div>
                                     </div>
-                                 
+
                                 </Col>
                             </Row>
                         </Container>

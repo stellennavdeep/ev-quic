@@ -66,14 +66,14 @@ const ForgetPasswordPage = props => {
     }
   }, [])
   const [zoomSize, setZoomSize] = useState(100);
-    useEffect(() => {
-        function handleResize() {
-          var browserZoomLevel = Math.round(window.devicePixelRatio * 100);
-          setZoomSize(browserZoomLevel);
-        }
-        window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
-      });
+  useEffect(() => {
+    function handleResize() {
+      var browserZoomLevel = Math.round(window.devicePixelRatio * 100);
+      setZoomSize(browserZoomLevel);
+    }
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  });
   // const { forgetError, forgetSuccessMsg } = useSelector(state => ({
   //   forgetError: state.ForgetPassword.forgetError,
   //   forgetSuccessMsg: state.ForgetPassword.forgetSuccessMsg,
@@ -101,41 +101,41 @@ const ForgetPasswordPage = props => {
     // forgetSuccessMsg: state.ForgetPassword.forgetSuccessMsg,
     forgetSuccessMsg: state.ForgetPassword.forgetSuccessdata,
   }));
-  document.title = "Forgot Password | StellenEV";
+  document.title = "Forgot Password | EV QUIC";
   return (
     <div className={zoomSize < 110 ? "authMain windowHeight" : "authMain"}>
-    <ParticlesAuth>
-      <div className="auth-page-content">
-        <Container>
-          <Row className="justify-content-center">
-            <Col md={8} lg={6} xl={5} className='authWrapper'>
-              <Card className="mt-4" style={{ border: "none" }}>
-                <div>
-                  <Col lg={12} className='loginLogoHeader'>
-                    <div className="text-center text-white-50">
-                      <AuthLogo />
-                    </div>
-                  </Col>
-                </div>
-                <CardBody className="p-4" style={{ border: "1px solid #e9ebec" }}>
-
-                  <div className="text-center mt-2">
-                    <h5 className="text-success">Forgot Password?</h5>
-                    <p className="text-muted mb-4">Enter an email associated with your account and we’ll send an email with verification code to reset your password.</p>
-
-                    <lord-icon
-                      src="https://cdn.lordicon.com/rhvddzym.json"
-                      trigger="loop"
-                      colors="primary:#00bd9d"
-                      className="avatar-xl"
-                      style={{ width: "120px", height: "120px" }}
-                    >
-                    </lord-icon>
-
+      <ParticlesAuth>
+        <div className="auth-page-content">
+          <Container>
+            <Row className="justify-content-center">
+              <Col md={8} lg={6} xl={5} className='authWrapper'>
+                <Card className="mt-4" style={{ border: "none" }}>
+                  <div>
+                    <Col lg={12} className='loginLogoHeader'>
+                      <div className="text-center text-white-50">
+                        <AuthLogo />
+                      </div>
+                    </Col>
                   </div>
+                  <CardBody className="p-4" style={{ border: "1px solid #e9ebec" }}>
 
-                  <div className="p-2">
-                    {/* {forgetError && forgetError ? (
+                    <div className="text-center mt-2">
+                      <h5 className="text-success">Forgot Password?</h5>
+                      <p className="text-muted mb-4">Enter an email associated with your account and we’ll send an email with verification code to reset your password.</p>
+
+                      <lord-icon
+                        src="https://cdn.lordicon.com/rhvddzym.json"
+                        trigger="loop"
+                        colors="primary:#00bd9d"
+                        className="avatar-xl"
+                        style={{ width: "120px", height: "120px" }}
+                      >
+                      </lord-icon>
+
+                    </div>
+
+                    <div className="p-2">
+                      {/* {forgetError && forgetError ? (
                       <Alert color="danger" style={{ marginTop: "13px" }}>
                         {forgetError}
                       </Alert>
@@ -145,54 +145,54 @@ const ForgetPasswordPage = props => {
                         {forgetSuccessMsg}
                       </Alert>
                     ) : null} */}
-                    <Form
-                      onSubmit={(e) => {
-                        e.preventDefault();
-                        validation.handleSubmit();
-                        return false;
-                      }}
-                    >
-                      <div className="mb-4">
-                        <Label className="form-label requierdLabel">Email Address</Label>
-                        <Input
-                          name="email"
-                          className="form-control"
-                          placeholder="Enter email address"
-                          type="text"
-                          // onChange={validation.handleChange}
-                          onChange={(e) => validation.handleChange('email')(e.target.value.trim())}
-                          onKeyUp={validation.handleBlur}
-                          value={validation.values.email || ""}
-                          invalid={validation.errors.email && validation.touched.email ? true : false}
-                        />
-                        {validation.errors.email && validation.touched.email ? (
-                          <FormFeedback type="invalid"><div>{validation.errors.email}</div></FormFeedback>
-                        ) : null}
-                      </div>
+                      <Form
+                        onSubmit={(e) => {
+                          e.preventDefault();
+                          validation.handleSubmit();
+                          return false;
+                        }}
+                      >
+                        <div className="mb-4">
+                          <Label className="form-label requierdLabel">Email Address</Label>
+                          <Input
+                            name="email"
+                            className="form-control"
+                            placeholder="Enter email address"
+                            type="text"
+                            // onChange={validation.handleChange}
+                            onChange={(e) => validation.handleChange('email')(e.target.value.trim())}
+                            onKeyUp={validation.handleBlur}
+                            value={validation.values.email || ""}
+                            invalid={validation.errors.email && validation.touched.email ? true : false}
+                          />
+                          {validation.errors.email && validation.touched.email ? (
+                            <FormFeedback type="invalid"><div>{validation.errors.email}</div></FormFeedback>
+                          ) : null}
+                        </div>
 
-                      <div className="text-center mt-4">
-                        <CustomButton
-                          title='Send verification code'
-                          disabled={!(validation.dirty && validation.isValid)}
-                          type='submit'
-                          loading={loading}
-                          className='submitBTN'
-                        />
-                      </div>
-                    </Form>
-                  </div>
-                </CardBody>
-              </Card>
+                        <div className="text-center mt-4">
+                          <CustomButton
+                            title='Send verification code'
+                            disabled={!(validation.dirty && validation.isValid)}
+                            type='submit'
+                            loading={loading}
+                            className='submitBTN'
+                          />
+                        </div>
+                      </Form>
+                    </div>
+                  </CardBody>
+                </Card>
 
-              <div className="mt-4 text-center">
-                <p className="mb-0" onClick={() => { window.localStorage.removeItem('current') }}>Back to <Link to="/login" className="text-success text-decoration-underline"> Sign-in </Link> </p>
-              </div>
+                <div className="mt-4 text-center">
+                  <p className="mb-0" onClick={() => { window.localStorage.removeItem('current') }}>Back to <Link to="/login" className="text-success text-decoration-underline"> Sign-in </Link> </p>
+                </div>
 
-            </Col>
-          </Row>
-        </Container>
-      </div>
-    </ParticlesAuth>
+              </Col>
+            </Row>
+          </Container>
+        </div>
+      </ParticlesAuth>
     </div>
   );
 };

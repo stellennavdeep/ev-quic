@@ -14,7 +14,7 @@ import { getValueFromObject } from '../../../helpers/helper.service';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const ViewEVSE = (props) => {
-    document.title = "View EVSE | StellenEV";
+    document.title = "View EVSE | EV QUIC";
     const history = useHistory();
     const { state } = useLocation();
     const dispatch = useDispatch();

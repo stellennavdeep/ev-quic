@@ -15,7 +15,7 @@ import ContentLoader from '../../../Components/Common/ContentLoader';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const BussinessDetail = (props) => {
-    document.title = "Businesses | StellenEV";
+    document.title = "Businesses | EV QUIC";
     const history = useHistory();
     const { pathname, state } = useLocation();
     const dispatch = useDispatch();

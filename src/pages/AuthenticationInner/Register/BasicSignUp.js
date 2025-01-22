@@ -11,7 +11,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 
 const BasicSignUp = () => {
-    document.title = "Basic SignUp | StellenEV";
+    document.title = "Basic SignUp | EV QUIC";
 
     const [passwordShow, setPasswordShow] = useState(false);
 

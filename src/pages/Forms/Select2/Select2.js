@@ -4,7 +4,7 @@ import BreadCrumb from '../../../Components/Common/BreadCrumb';
 import Select from "react-select";
 
 const Select2 = () => {
-    document.title = "Select2 | StellenEV";
+    document.title = "Select2 | EV QUIC";
 
     const [sortBy, setsortBy] = useState(null);
     const [selectMulti, setselectMulti] = useState(null);

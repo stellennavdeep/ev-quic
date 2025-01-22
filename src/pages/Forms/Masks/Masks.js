@@ -60,7 +60,7 @@ const Masks = () => {
     setNumber(e.target.rawValue);
   }
 
-  document.title = "Input Masks | StellenEV";
+  document.title = "Input Masks | EV QUIC";
 
   return (
     <React.Fragment>

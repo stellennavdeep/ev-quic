@@ -12,7 +12,7 @@ import { useEffect } from 'react';
 
 
 const BasicLogout = () => {
-    document.title = "Log Out | StellenEV";
+    document.title = "Log Out | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
     const handleSubmit = () => {

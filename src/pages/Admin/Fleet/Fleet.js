@@ -23,7 +23,7 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Fleet = () => {
 
-    document.title = "Fleet | StellenEV";
+    document.title = "Fleet | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
 

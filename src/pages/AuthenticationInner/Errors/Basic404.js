@@ -13,7 +13,7 @@ import useWindowDimension from '../../../Components/Hooks/useWindowDimension';
 const Basic404 = () => {
     const history = useHistory();
     const dimesions = useWindowDimension();
-    document.title = "404 Error | StellenEV";
+    document.title = "404 Error | EV QUIC";
     return (
         <React.Fragment>
             <div className="Page-not-found-custome-page">

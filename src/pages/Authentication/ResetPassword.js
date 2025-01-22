@@ -17,7 +17,7 @@ import CustomButton from '../../Components/Common/CustomButton';
 
 const ResetPasswordPage = (props) => {
 
-  document.title = "Reset Password | StellenEV";
+  document.title = "Reset Password | EV QUIC";
   const dispatch = useDispatch();
   const history = useHistory();
   const { state } = useLocation();
@@ -61,13 +61,13 @@ const ResetPasswordPage = (props) => {
 
   const [zoomSize, setZoomSize] = useState(100);
   useEffect(() => {
-      function handleResize() {
-        var browserZoomLevel = Math.round(window.devicePixelRatio * 100);
-        setZoomSize(browserZoomLevel);
-      }
-      window.addEventListener("resize", handleResize);
-      return () => window.removeEventListener("resize", handleResize);
-    });
+    function handleResize() {
+      var browserZoomLevel = Math.round(window.devicePixelRatio * 100);
+      setZoomSize(browserZoomLevel);
+    }
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  });
   useEffect(() => {
     // setToken(state?.state?.Token);
     //setToken(JSON.parse(window.localStorage.getItem('token')));
@@ -111,132 +111,132 @@ const ResetPasswordPage = (props) => {
   });
   return (
     <div className={zoomSize < 120 ? "authMain windowHeight" : "authMain"}>
-    <ParticlesAuth>
-      <div className="auth-page-content reset-password">
-        <Container>
-          <Row className="justify-content-center">
-            <Col md={8} lg={6} xl={5} className='authWrapper'>
-              <Card className="mt-4" style={{ border: "none" }}>
-                <div>
-                  <Col lg={12} className='loginLogoHeader'>
-                    <div className="text-center text-white-50">
-                      <AuthLogo />
-                    </div>
-                  </Col>
-                </div>
-                <CardBody className="p-4" style={{ border: "1px solid #e9ebec" }}>
-                  {/* <Row>
+      <ParticlesAuth>
+        <div className="auth-page-content reset-password">
+          <Container>
+            <Row className="justify-content-center">
+              <Col md={8} lg={6} xl={5} className='authWrapper'>
+                <Card className="mt-4" style={{ border: "none" }}>
+                  <div>
+                    <Col lg={12} className='loginLogoHeader'>
+                      <div className="text-center text-white-50">
+                        <AuthLogo />
+                      </div>
+                    </Col>
+                  </div>
+                  <CardBody className="p-4" style={{ border: "1px solid #e9ebec" }}>
+                    {/* <Row>
                     <Col lg={12}>
                       <div className="text-center mt-sm-2 mb-4 text-white-50">
                         <AuthLogo />
                       </div>
                     </Col>
                   </Row> */}
-                  <div className="text-center mt-2">
-                    <h5 className="text-success">Create new password</h5>
-                    {/* <p className="text-muted">Please enter new password to reset your password</p> */}
-                    <p className="text-muted">Please provide below mentioned details
-                      to reset password.</p>
-                  </div>
+                    <div className="text-center mt-2">
+                      <h5 className="text-success">Create new password</h5>
+                      {/* <p className="text-muted">Please enter new password to reset your password</p> */}
+                      <p className="text-muted">Please provide below mentioned details
+                        to reset password.</p>
+                    </div>
 
-                  <div className="p-2">
-                    <Form onSubmit={validation.handleSubmit} action="/login">
-                      <div className="mb-3">
-                        <Label className="form-label requierdLabel" htmlFor="password-input">New Password</Label>
-                        <div className="position-relative auth-pass-inputgroup">
-                          <Input
-                            type={passwordShow}
-                            className="form-control pe-5 password-input passwordError"
-                            placeholder="Enter new password"
-                            id="password-input"
-                            name="password"
-                            value={validation.values.password.trim()}
-                            onKeyUp={validation.handleBlur}
-                            onChange={validation.handleChange}
-                            tabIndex={1}
-                            invalid={validation.errors.password && validation.touched.password ? true : false}
-                          />
-                          <Button
-                            color="link"
-                            onClick={() => togglerPassword()}
-                            className="position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
-                            type="button"
-                            id="password-addon"
-                          >
-                            <i className={passwordShow === "password"
-                              ? 'bx bx-hide align-middle'
-                              : "ri-eye-fill align-middle"}></i>
-                          </Button>
-                          {validation.errors.password && validation.touched.password ? (
-                            <>
-                              {!validation.values.password && <FormFeedback type="invalid">{validation.errors.password}</FormFeedback>}
-                              {!Constant.REGEX.MIN_MAX_PASSWORD.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">Password must be in 8 to 16 characters</FormFeedback>}
-                              {!Constant.REGEX.UPPERCASE.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">At least 1 Capital letter</FormFeedback>}
-                              {!Constant.REGEX.LOWERCASE.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">At least 1 small letter</FormFeedback>}
-                              {!Constant.REGEX.NUMBER.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">At least 1 number</FormFeedback>}
-                              {!Constant.REGEX.SPECIALCHARACTERS.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">1 Special character</FormFeedback>}
-                            </>
-                          ) : null}
+                    <div className="p-2">
+                      <Form onSubmit={validation.handleSubmit} action="/login">
+                        <div className="mb-3">
+                          <Label className="form-label requierdLabel" htmlFor="password-input">New Password</Label>
+                          <div className="position-relative auth-pass-inputgroup">
+                            <Input
+                              type={passwordShow}
+                              className="form-control pe-5 password-input passwordError"
+                              placeholder="Enter new password"
+                              id="password-input"
+                              name="password"
+                              value={validation.values.password.trim()}
+                              onKeyUp={validation.handleBlur}
+                              onChange={validation.handleChange}
+                              tabIndex={1}
+                              invalid={validation.errors.password && validation.touched.password ? true : false}
+                            />
+                            <Button
+                              color="link"
+                              onClick={() => togglerPassword()}
+                              className="position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                              type="button"
+                              id="password-addon"
+                            >
+                              <i className={passwordShow === "password"
+                                ? 'bx bx-hide align-middle'
+                                : "ri-eye-fill align-middle"}></i>
+                            </Button>
+                            {validation.errors.password && validation.touched.password ? (
+                              <>
+                                {!validation.values.password && <FormFeedback type="invalid">{validation.errors.password}</FormFeedback>}
+                                {!Constant.REGEX.MIN_MAX_PASSWORD.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">Password must be in 8 to 16 characters</FormFeedback>}
+                                {!Constant.REGEX.UPPERCASE.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">At least 1 Capital letter</FormFeedback>}
+                                {!Constant.REGEX.LOWERCASE.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">At least 1 small letter</FormFeedback>}
+                                {!Constant.REGEX.NUMBER.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">At least 1 number</FormFeedback>}
+                                {!Constant.REGEX.SPECIALCHARACTERS.test(validation.values.password) && validation.values.password && <FormFeedback type="invalid">1 Special character</FormFeedback>}
+                              </>
+                            ) : null}
+                          </div>
+                          {/* <div id="passwordInput" className="form-text">Must be at least 8 characters.</div > */}
                         </div>
-                        {/* <div id="passwordInput" className="form-text">Must be at least 8 characters.</div > */}
-                      </div>
 
-                      <div className="mb-3">
-                        <Label className="form-label requierdLabel" htmlFor="confirm-password-input">Confirm Password</Label>
-                        <div className="position-relative auth-pass-inputgroup mb-3">
-                          <Input
-                            type={confrimPasswordShow}
-                            className="form-control pe-5 password-input passwordError"
-                            placeholder="Enter confirm password"
-                            id="confirm-password-input"
-                            name="confirmPassword"
-                            value={validation.values.confirmPassword.trim()}
-                            onChange={validation.handleChange}
-                            onKeyUp={validation.handleBlur}
-                            tabIndex={2}
-                            invalid={validation.errors.confirmPassword && validation.touched.confirmPassword ? true : false}
-                          />
-                          <Button
-                            color="link"
-                            onClick={() => togglerConfirmPassword()}
-                            className="position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
-                            type="button"
-                            id="password-addon"
-                          >
-                            <i className={confrimPasswordShow === "password"
-                              ? 'bx bx-hide align-middle'
-                              : "ri-eye-fill align-middle"}></i>
-                          </Button>
-                          {validation.errors.confirmPassword && validation.touched.confirmPassword ? (
-                            <FormFeedback type="invalid">{validation.errors.confirmPassword}</FormFeedback>
-                          ) : null}
-                          {/* <Button color="link" onClick={() => setConfrimPasswordShow(!confrimPasswordShow)} className="position-absolute end-0 top-0 text-decoration-none text-muted password-addon" type="button">
+                        <div className="mb-3">
+                          <Label className="form-label requierdLabel" htmlFor="confirm-password-input">Confirm Password</Label>
+                          <div className="position-relative auth-pass-inputgroup mb-3">
+                            <Input
+                              type={confrimPasswordShow}
+                              className="form-control pe-5 password-input passwordError"
+                              placeholder="Enter confirm password"
+                              id="confirm-password-input"
+                              name="confirmPassword"
+                              value={validation.values.confirmPassword.trim()}
+                              onChange={validation.handleChange}
+                              onKeyUp={validation.handleBlur}
+                              tabIndex={2}
+                              invalid={validation.errors.confirmPassword && validation.touched.confirmPassword ? true : false}
+                            />
+                            <Button
+                              color="link"
+                              onClick={() => togglerConfirmPassword()}
+                              className="position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                              type="button"
+                              id="password-addon"
+                            >
+                              <i className={confrimPasswordShow === "password"
+                                ? 'bx bx-hide align-middle'
+                                : "ri-eye-fill align-middle"}></i>
+                            </Button>
+                            {validation.errors.confirmPassword && validation.touched.confirmPassword ? (
+                              <FormFeedback type="invalid">{validation.errors.confirmPassword}</FormFeedback>
+                            ) : null}
+                            {/* <Button color="link" onClick={() => setConfrimPasswordShow(!confrimPasswordShow)} className="position-absolute end-0 top-0 text-decoration-none text-muted password-addon" type="button">
                             <i className="ri-eye-fill align-middle"></i></Button> */}
+                          </div>
                         </div>
-                      </div>
 
 
-                      <div className="mt-4">
-                        <CustomButton
-                          title='Reset Password'
-                          disabled={!(validation.dirty && validation.isValid)}
-                          type='submit'
-                          loading={loading}
-                          className='submitBTN'
-                        />
-                      </div>
-                    </Form>
-                  </div>
-                </CardBody>
-              </Card>
-              <div className="mt-4 text-center">
-                <p className="mb-0" onClick={() => { window.localStorage.removeItem('current') }}>Back to <Link to="/login" className="text-success text-decoration-underline"> Sign-in </Link> </p>
-              </div>
-            </Col>
-          </Row>
-        </Container>
-      </div>
-    </ParticlesAuth>
+                        <div className="mt-4">
+                          <CustomButton
+                            title='Reset Password'
+                            disabled={!(validation.dirty && validation.isValid)}
+                            type='submit'
+                            loading={loading}
+                            className='submitBTN'
+                          />
+                        </div>
+                      </Form>
+                    </div>
+                  </CardBody>
+                </Card>
+                <div className="mt-4 text-center">
+                  <p className="mb-0" onClick={() => { window.localStorage.removeItem('current') }}>Back to <Link to="/login" className="text-success text-decoration-underline"> Sign-in </Link> </p>
+                </div>
+              </Col>
+            </Row>
+          </Container>
+        </div>
+      </ParticlesAuth>
     </div>
   );
 };

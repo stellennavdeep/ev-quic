@@ -30,6 +30,8 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 
 const AddTariff = (props) => {
+  document.title = "Add Tariff | EV QUIC";
+
   const DefaultVariableData = {
     fromTime: null,
     toTime: null,

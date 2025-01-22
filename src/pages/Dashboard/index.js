@@ -74,7 +74,7 @@ HighchartsHeatmap(Highcharts);
 ExportModule(Highcharts);
 
 const Dashboard = () => {
-  document.title = "Dashboard | StellenEV";
+  document.title = "Dashboard | EV QUIC";
   const history = useHistory();
   const dispatch = useDispatch();
   const dimensions = useWindowDimension();

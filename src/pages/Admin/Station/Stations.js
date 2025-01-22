@@ -27,7 +27,7 @@ import ReactInputMask from 'react-input-mask';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Stations = () => {
-    document.title = "Station | StellenEV";
+    document.title = "Station | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
     const [selectValue, setSelectValue] = useState();

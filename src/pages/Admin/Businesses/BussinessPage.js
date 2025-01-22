@@ -17,7 +17,7 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 
 const Businesses = (props) => {
-    document.title = "Businesses | StellenEV";
+    document.title = "Businesses | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
     const dimensions = useWindowDimension();

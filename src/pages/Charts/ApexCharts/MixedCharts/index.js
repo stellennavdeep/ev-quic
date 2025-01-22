@@ -11,7 +11,7 @@ import {
 } from "./MixedCharts";
 
 const MixedCharts = () => {
-    document.title = "Mixed Charts | StellenEV";
+    document.title = "Mixed Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

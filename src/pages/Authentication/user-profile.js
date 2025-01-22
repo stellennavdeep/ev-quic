@@ -78,7 +78,7 @@ const UserProfile = () => {
     }
   });
 
-  document.title = "Profile | StellenEV";
+  document.title = "Profile | EV QUIC";
   return (
     <React.Fragment>
       <div className="page-content">

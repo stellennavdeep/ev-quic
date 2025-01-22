@@ -8,7 +8,7 @@ import {
 } from './ECharts'
 
 const Echarts = () => {
-    document.title = "E Charts | StellenEV";
+    document.title = "E Charts | EV QUIC";
     return (
         <div className="page-content">
             <Container fluid>

@@ -6,7 +6,7 @@ import BreadCrumb from '../../../Components/Common/BreadCrumb';
 import { BasicTable, ScrollVertical, ScrollHorizontal, AlternativePagination, FixedHeaderDatatables, ModalDataDatatables, AjaxDatatables } from './datatableCom';
 
 const DataTables = () => {
-    document.title = "Datatables | StellenEV";
+    document.title = "Datatables | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

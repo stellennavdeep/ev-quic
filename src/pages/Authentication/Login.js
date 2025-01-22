@@ -17,7 +17,7 @@ import { loginUser } from "../../store/actions";
 import AuthLogo from '../../Components/Common/AuthLogo';
 import CustomButton from '../../Components/Common/CustomButton';
 
- 
+
 
 
 const Login = (props) => {
@@ -35,12 +35,12 @@ const Login = (props) => {
     const [zoomSize, setZoomSize] = useState(100);
     useEffect(() => {
         function handleResize() {
-          var browserZoomLevel = Math.round(window.devicePixelRatio * 100);
-          setZoomSize(browserZoomLevel);
+            var browserZoomLevel = Math.round(window.devicePixelRatio * 100);
+            setZoomSize(browserZoomLevel);
         }
         window.addEventListener("resize", handleResize);
         return () => window.removeEventListener("resize", handleResize);
-      });
+    });
     useLayoutEffect(() => {
         // if (window.sessionStorage.getItem('users') !== null || window.localStorage.getItem('islogged') !== null) {
         //     history.push('/dashboard');
@@ -103,7 +103,7 @@ const Login = (props) => {
     }, [])
 
 
-    document.title = "SignIn | StellenEV";
+    document.title = "SignIn | EV QUIC";
     const togglerPassword = () => {
         if (passwordShow === "password") {
             setPasswordShow("text")
@@ -114,126 +114,126 @@ const Login = (props) => {
     return (
         <div className={zoomSize < 110 ? "authMain windowHeight" : "authMain"}>
             <ParticlesAuth>
-                    <div style={{background:"white"}}>
-                <div className="auth-page-content login" 
- >
+                <div style={{ background: "white" }}>
+                    <div className="auth-page-content login"
+                    >
 
-                    <Container>
-                        <Row className="justify-content-center">
-                            <Col md={8} lg={6} xl={5} className='authWrapper'>
-                                <Card className="mt-4" style={{ border: "none" }}>
-                                    <div>
-                                        <Col lg={12} className='loginLogoHeader'>
-                                            <div className="text-center text-white-50">
-                                                <AuthLogo />
-                                            </div>
-                                        </Col>
-                                    </div>
-                                    <CardBody className="p-4" style={{ border: "1px solid #e9ebec" }}>
-                                        <div className="text-center mt-2">
-                                            <h5 className="text-success">Welcome Back !</h5>
-                                            <p className="text-muted">Sign-in to continue</p>
-                                        </div>
-                                        {/* {error && error ? (<Alert color="danger"> {error} </Alert>) : null} */}
-                                        <div className="p-2 mt-4">
-                                            <Form
-                                                onSubmit={(e) => {
-                                                    e.preventDefault();
-                                                    validation.handleSubmit();
-                                                    return false;
-                                                }}
-                                                action="#">
-                                                <div className="mb-3">
-                                                    <Label htmlFor="email" className="form-label requierdLabel">Email Address</Label>
-                                                    <Input
-                                                        name="email"
-                                                        value={validation.values.email || ""}
-                                                        type="text"
-                                                        className="form-control"
-                                                        placeholder="Enter email address"
-                                                        onChange={(e) => validation.handleChange('email')(e.target.value.trim())}
-                                                        onKeyUp={validation.handleBlur}
-                                                        tabIndex={1}
-                                                        invalid={
-                                                            validation.errors.email && validation.touched.email ? true : false
-                                                        }
-                                                    />
-                                                    {validation.errors.email && validation.touched.email ? (
-                                                        <FormFeedback type="invalid">{validation.errors.email}</FormFeedback>
-                                                    ) : null}
+                        <Container>
+                            <Row className="justify-content-center">
+                                <Col md={8} lg={6} xl={5} className='authWrapper'>
+                                    <Card className="mt-4" style={{ border: "none" }}>
+                                        <div>
+                                            <Col lg={12} className='loginLogoHeader'>
+                                                <div className="text-center text-white-50">
+                                                    <AuthLogo />
                                                 </div>
-
-                                                <div className="mb-3">
-                                                    <div className="float-end" onClick={() => {
-                                                        window.localStorage.setItem('current', 'forget');
-                                                    }}>
-                                                        <Link to="/forgot-password" className="text-muted">Forgot password?</Link>
-                                                    </div>
-                                                    <Label className="form-label requierdLabel" htmlFor="password-input">Password</Label>
-                                                    <div className="position-relative auth-pass-inputgroup mb-3">
+                                            </Col>
+                                        </div>
+                                        <CardBody className="p-4" style={{ border: "1px solid #e9ebec" }}>
+                                            <div className="text-center mt-2">
+                                                <h5 className="text-success">Welcome Back !</h5>
+                                                <p className="text-muted">Sign-in to continue</p>
+                                            </div>
+                                            {/* {error && error ? (<Alert color="danger"> {error} </Alert>) : null} */}
+                                            <div className="p-2 mt-4">
+                                                <Form
+                                                    onSubmit={(e) => {
+                                                        e.preventDefault();
+                                                        validation.handleSubmit();
+                                                        return false;
+                                                    }}
+                                                    action="#">
+                                                    <div className="mb-3">
+                                                        <Label htmlFor="email" className="form-label requierdLabel">Email Address</Label>
                                                         <Input
-                                                            name="password"
-                                                            value={validation.values.password.trim() || ""}
-                                                            type={passwordShow}
-                                                            className="form-control pe-5 passwordError"
-                                                            placeholder="Enter password"
-                                                            onChange={validation.handleChange}
+                                                            name="email"
+                                                            value={validation.values.email || ""}
+                                                            type="text"
+                                                            className="form-control"
+                                                            placeholder="Enter email address"
+                                                            onChange={(e) => validation.handleChange('email')(e.target.value.trim())}
                                                             onKeyUp={validation.handleBlur}
-                                                            tabIndex={2}
+                                                            tabIndex={1}
                                                             invalid={
-                                                                validation.errors.password && validation.touched.password ? true : false
+                                                                validation.errors.email && validation.touched.email ? true : false
                                                             }
                                                         />
-                                                        {validation.errors.password && validation.touched.password ? (
-                                                            <FormFeedback type="invalid">{validation.errors.password}</FormFeedback>
+                                                        {validation.errors.email && validation.touched.email ? (
+                                                            <FormFeedback type="invalid">{validation.errors.email}</FormFeedback>
                                                         ) : null}
-                                                        <Button
-                                                            color="link"
-                                                            onClick={() =>
-                                                                togglerPassword()
-                                                            }
-                                                            className="position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
-                                                            type="button"
-                                                            id="password-addon">
-                                                            <i className={passwordShow === "password"
-                                                                ? 'bx bx-hide align-middle'
-                                                                : "ri-eye-fill align-middle"}></i>
-                                                        </Button>
                                                     </div>
-                                                </div>
 
-                                                <div className="form-check">
-                                                    <Input
-                                                        className="form-check-input"
-                                                        type="checkbox" value=""
-                                                        id="auth-remember-check"
-                                                        checked={rememberMe}
-                                                        onChange={() => {
-                                                            setRememberMe(!rememberMe)
-                                                        }}
+                                                    <div className="mb-3">
+                                                        <div className="float-end" onClick={() => {
+                                                            window.localStorage.setItem('current', 'forget');
+                                                        }}>
+                                                            <Link to="/forgot-password" className="text-muted">Forgot password?</Link>
+                                                        </div>
+                                                        <Label className="form-label requierdLabel" htmlFor="password-input">Password</Label>
+                                                        <div className="position-relative auth-pass-inputgroup mb-3">
+                                                            <Input
+                                                                name="password"
+                                                                value={validation.values.password.trim() || ""}
+                                                                type={passwordShow}
+                                                                className="form-control pe-5 passwordError"
+                                                                placeholder="Enter password"
+                                                                onChange={validation.handleChange}
+                                                                onKeyUp={validation.handleBlur}
+                                                                tabIndex={2}
+                                                                invalid={
+                                                                    validation.errors.password && validation.touched.password ? true : false
+                                                                }
+                                                            />
+                                                            {validation.errors.password && validation.touched.password ? (
+                                                                <FormFeedback type="invalid">{validation.errors.password}</FormFeedback>
+                                                            ) : null}
+                                                            <Button
+                                                                color="link"
+                                                                onClick={() =>
+                                                                    togglerPassword()
+                                                                }
+                                                                className="position-absolute end-0 top-0 text-decoration-none text-muted password-addon"
+                                                                type="button"
+                                                                id="password-addon">
+                                                                <i className={passwordShow === "password"
+                                                                    ? 'bx bx-hide align-middle'
+                                                                    : "ri-eye-fill align-middle"}></i>
+                                                            </Button>
+                                                        </div>
+                                                    </div>
 
-                                                    />
-                                                    <Label className="form-check-label" htmlFor="auth-remember-check">Remember me</Label>
-                                                </div>
+                                                    <div className="form-check">
+                                                        <Input
+                                                            className="form-check-input"
+                                                            type="checkbox" value=""
+                                                            id="auth-remember-check"
+                                                            checked={rememberMe}
+                                                            onChange={() => {
+                                                                setRememberMe(!rememberMe)
+                                                            }}
 
-                                                <div className="mt-4">
-                                                    <CustomButton
-                                                        title='Sign-in'
-                                                        disabled={!(validation.isValid)}
-                                                        type='submit'
-                                                        loading={loading}
-                                                        className='submitBTN'
-                                                    />
-                                                </div>
-                                            </Form>
-                                        </div>
-                                    </CardBody>
-                                </Card>
-                            </Col>
-                        </Row>
-                    </Container>
+                                                        />
+                                                        <Label className="form-check-label" htmlFor="auth-remember-check">Remember me</Label>
+                                                    </div>
+
+                                                    <div className="mt-4">
+                                                        <CustomButton
+                                                            title='Sign-in'
+                                                            disabled={!(validation.isValid)}
+                                                            type='submit'
+                                                            loading={loading}
+                                                            className='submitBTN'
+                                                        />
+                                                    </div>
+                                                </Form>
+                                            </div>
+                                        </CardBody>
+                                    </Card>
+                                </Col>
+                            </Row>
+                        </Container>
                     </div>
-         
+
                 </div>
             </ParticlesAuth>
         </div>

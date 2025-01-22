@@ -4,7 +4,7 @@ import BreadCrumb from '../../../../Components/Common/BreadCrumb';
 import { SimplePie, SimpleDonut, UpdateDonut, MonochromePie, GradientDonut, PatternedDonut, ImagePieChart } from './PieCharts'
 
 const PieCharts = () => {
-    document.title = "Pie Charts | StellenEV";
+    document.title = "Pie Charts | EV QUIC";
     return (
         <div className="page-content">
             <Container fluid>

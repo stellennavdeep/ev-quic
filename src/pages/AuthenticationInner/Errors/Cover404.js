@@ -7,7 +7,7 @@ import error400cover from "../../../assets/images/error400-cover.png";
 
 
 const Cover404 = () => {
-    document.title = "404 Error Cover | StellenEV";
+    document.title = "404 Error Cover | EV QUIC";
     return (
         <React.Fragment>
             <div className="auth-page-content">

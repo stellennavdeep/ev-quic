@@ -7,7 +7,7 @@ import {
 } from './BubbleChart';
 
 const BubbleChart = () => {
-    document.title = "Bubble Charts | StellenEV";
+    document.title = "Bubble Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

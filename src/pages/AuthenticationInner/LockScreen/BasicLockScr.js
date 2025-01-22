@@ -9,7 +9,7 @@ import avatar1 from "../../../assets/images/users/avatar-1.jpg";
 
 
 const BasicLockScreen = () => {
-    document.title = "Lock Screen | StellenEV";
+    document.title = "Lock Screen | EV QUIC";
     return (
         <React.Fragment>
             <div className="auth-page-content">

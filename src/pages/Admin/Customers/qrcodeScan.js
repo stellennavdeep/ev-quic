@@ -5,7 +5,7 @@ import { isAndroid, isIOS } from 'react-device-detect';
 import { useHistory, useLocation, useParams } from "react-router-dom";
 
 const Customers = () => {
-  document.title = "QR Code | StellenEV";
+  document.title = "QR Code | EV QUIC";
 
   const dimensions = useWindowDimension();
   const [headerHeight, setHeaderHeight] = useState(0);

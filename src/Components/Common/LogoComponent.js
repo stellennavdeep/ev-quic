@@ -18,8 +18,11 @@ const LogoComponent = ({ image }) => {
                 </>
                 : <>
                     {/* <p className='text1'>StelsdfdfdslenEV</p> */}
-                    <img style={{ 'height': '68px' }}
-                        src="https://res.cloudinary.com/ucharge/image/upload/v1733215393/stellenIcon_ck3sm5.png" />
+                    {/* <img style={{ 'height': '68px' }}
+                        src="https://res.cloudinary.com/ucharge/image/upload/v1733215393/stellenIcon_ck3sm5.png" /> */}
+                    <img style={{ 'height': '46px', marginTop: '15px' }}
+                        src="https://res.cloudinary.com/ucharge/image/upload/v1737526997/LOGO_05_loaltu.png" />
+
                     {/* <p className='text2'>Electric Vehicle Chargers</p> */}
                 </>
             }

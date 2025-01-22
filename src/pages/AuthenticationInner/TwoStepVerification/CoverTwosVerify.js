@@ -7,7 +7,7 @@ import AuthSlider from '../authCarousel';
 
 
 const CoverTwosVerify = () => {
-    document.title = "Two Step Verification | StellenEV";
+    document.title = "Two Step Verification | EV QUIC";
 
     const getInputElement = (index) => {
         return document.getElementById('digit' + index + '-input');

@@ -12,7 +12,7 @@ import "quill/dist/quill.snow.css";
 const FormEditor = () => {
   const { quillRef } = useQuill();
 
-  document.title = "Editors | StellenEV";
+  document.title = "Editors | EV QUIC";
   return (
     <React.Fragment>
       <UiContent />

@@ -39,7 +39,7 @@ import { decryptResponseData } from '../../../../helpers/encryptDecrypt'
 // register lottie and define custom element
 
 const AddStation = (props) => {
-    document.title = window.location.href.includes('edit') ? "Edit Station | StellenEV" : "Add Station | StellenEV";
+    document.title = window.location.href.includes('edit') ? "Edit Station | EV QUIC" : "Add Station | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
     const { state } = useLocation();
@@ -732,7 +732,7 @@ const AddStation = (props) => {
                                                                 <div className="mb-3">
                                                                     <Label htmlFor="choices-single-no-search" className="form-label">Manufacturer</Label>
                                                                     <Input
-                                                                        defaultValue={'StellenEV'}
+                                                                        defaultValue={'EV QUIC'}
                                                                         readOnly={true}
                                                                         className={'read_Only'}
                                                                     />

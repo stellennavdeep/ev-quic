@@ -23,7 +23,7 @@ import { ClickTrigger } from 'lord-icon-element';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Location = (props) => {
-    document.title = "Location | StellenEV";
+    document.title = "Location | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
     const dimensions = useWindowDimension();

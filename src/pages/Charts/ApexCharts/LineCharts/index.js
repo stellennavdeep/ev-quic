@@ -20,7 +20,7 @@ import {
 
 
 const LineCharts = () => {
-    document.title = "Line Charts | StellenEV";
+    document.title = "Line Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

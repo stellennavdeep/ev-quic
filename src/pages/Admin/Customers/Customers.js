@@ -18,7 +18,7 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 import moment from "moment";
 
 const Customers = () => {
-  document.title = "Customers | StellenEV";
+  document.title = "Customers | EV QUIC";
   const history = useHistory();
   const dispatch = useDispatch();
   const { loading, list, error } = useSelector((state) => state?.customer);

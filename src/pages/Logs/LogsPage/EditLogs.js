@@ -38,7 +38,7 @@ import 'react-datepicker/dist/react-datepicker.css';
 
 
 const Logs = () => {
-    document.title = "Logs | StellenEV";
+    document.title = "Logs | EV QUIC";
     const dispatch = useDispatch();
     const history = useHistory();
     const [orderTab, setOrderTab] = useState('unAssign');

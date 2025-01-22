@@ -11,7 +11,7 @@ import ContentLoader from '../../../Components/Common/ContentLoader';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const EVSEPage = () => {
-    document.title = "EVSE Model | StellenEV";
+    document.title = "EVSE Model | EV QUIC";
     const history = useHistory();
     const dimensions = useWindowDimension();
     const [headerHeight, setHeaderHeight] = useState(0);

@@ -9,7 +9,7 @@ import PreviewCardHeader from '../../../Components/Common/PreviewCardHeader';
 
 
 const BasicElements = () => {
-    document.title = "Basic Elements | StellenEV";
+    document.title = "Basic Elements | EV QUIC";
 
     return (
         <React.Fragment>

@@ -55,7 +55,7 @@ const FormPickers = () => {
     setcolor(c1);
   };
 
-  document.title = "Pickers | StellenEV";
+  document.title = "Pickers | EV QUIC";
 
   return (
     <React.Fragment>

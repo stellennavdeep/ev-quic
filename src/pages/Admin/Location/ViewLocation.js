@@ -26,7 +26,7 @@ import ContentLoader from '../../../Components/Common/ContentLoader';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const ViewLocation = () => {
-    document.title = "View location | StellenEV";
+    document.title = "View location | EV QUIC";
     const history = useHistory();
     const { state } = useLocation();
     const dispatch = useDispatch()

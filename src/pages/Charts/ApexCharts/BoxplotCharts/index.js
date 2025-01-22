@@ -9,7 +9,7 @@ import {
 } from "./BoxplotCharts";
 
 const BoxplotCharts = () => {
-    document.title = "Boxplot Charts | StellenEV";
+    document.title = "Boxplot Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

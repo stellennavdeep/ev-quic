@@ -35,7 +35,7 @@ import { decryptResponseData } from '../../../../helpers/encryptDecrypt'
 // register lottie and define custom element
 
 const AddEVSEModel = (props) => {
-    document.title = window.location.href.includes('add') ? "Add EVSE Model | StellenEV" : window.location.href.includes('editevseconnector') ? "Edit EVSE Connector | StellenEV" : "Edit EVSE Model | StellenEV";
+    document.title = window.location.href.includes('add') ? "Add EVSE Model | EV QUIC" : window.location.href.includes('editevseconnector') ? "Edit EVSE Connector | EV QUIC" : "Edit EVSE Model | EV QUIC";
     const history = useHistory();
     const { state } = useLocation();
 
