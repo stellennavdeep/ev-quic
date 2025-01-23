@@ -1055,7 +1055,6 @@ const Dashboard = () => {
     tooltip: {
       shared: true,
       formatter: function () {
-        console.log(businessTransactionSA, 'businessTransactionSAbusinessTransactionSAbusinessTransactionSA')
         let energyData = businessTransactionSA.find(
           (data) => data.dayNames === this?.x
         );
@@ -1147,7 +1146,7 @@ const Dashboard = () => {
         type: "column",
         yAxis: 1,
         color: "green",
-        data: noOfTransactions,
+        data: noOfTransactions.map(item => item === undefined ? 0 : item), // Replace undefined with 0
         tooltip: {
           valueSuffix: "",
         },
@@ -1158,7 +1157,7 @@ const Dashboard = () => {
         yAxis: 2,
         color: "deepskyblue",
 
-        data: revenues,
+        data: revenues.map(item => item === undefined ? 0 : item), // Replace undefined with 0
         marker: {
           enabled: false,
         },
@@ -1171,7 +1170,7 @@ const Dashboard = () => {
         name: "Time Duration",
         type: "spline",
         color: "orange",
-        data: timeDurations,
+        data: timeDurations.map(item => item === undefined ? 0 : item), // Replace undefined with 0
         tooltip: {
           valueSuffix: " h",
         },
@@ -3224,11 +3223,10 @@ const Dashboard = () => {
                     No Data Found.
                   </div>
                 ) : (
-                  <p></p>
-                  // <HighchartsReact
-                  //   highcharts={Highcharts}
-                  //   options={highChartOptions}
-                  // />
+                  <HighchartsReact
+                    highcharts={Highcharts}
+                    options={highChartOptions}
+                  />
                 )}
               </div>
             </div>
