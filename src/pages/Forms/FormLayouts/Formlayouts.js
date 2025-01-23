@@ -12,7 +12,7 @@ import { FormGrid, Gutters, VerticalForm, HorizontalForm, HorizontalFormLabelSiz
 import Flatpickr from "react-flatpickr";
 
 const Formlayouts = () => {
-    document.title = "Form Layouts | StellenEV";
+    document.title = "Form Layouts | EV QUIC";
     return (
         <React.Fragment>
             <UiContent />

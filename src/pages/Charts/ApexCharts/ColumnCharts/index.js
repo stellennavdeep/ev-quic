@@ -18,7 +18,7 @@ import {
 } from "./ColumnCharts";
 
 const ColumnCharts = () => {
-    document.title = "Column Charts | StellenEV";
+    document.title = "Column Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

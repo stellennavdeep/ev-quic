@@ -142,7 +142,7 @@ const FormSelect = () => {
         setselectedMulti3(selectedMulti3);
     }
 
-    document.title = "Form Select | StellenEV";
+    document.title = "Form Select | EV QUIC";
 
     return (
         <React.Fragment>

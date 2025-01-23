@@ -47,7 +47,7 @@ const CustomReactColor = (props) => {
         props.colorChange(color.hex);
 
     };
-    const $green = '#230C38';
+    const $green = '#262262';
     const $Grapefruit = '#FF5856';
     const $GrapePurple = '#5B1055';
     const $LilacGeode = '#B48CFC';

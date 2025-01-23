@@ -4,7 +4,7 @@ import BreadCrumb from '../../../../Components/Common/BreadCrumb';
 import { BasicPolar, PolarMonochrome } from './PolarCharts'
 
 const Polarcharts = () => {
-    document.title = "Polar Charts | StellenEV";
+    document.title = "Polar Charts | EV QUIC";
     return (
         <div className="page-content">
             <Container fluid>

@@ -248,8 +248,7 @@
                 table {
                   thead {
                     tr {
-                      th {
-                      }
+                      th {}
                     }
                   }
 
@@ -318,7 +317,8 @@
           flex-wrap: wrap;
           width: 100%;
           position: relative;
-          &::before{
+
+          &::before {
             content: '';
             position: absolute;
             left: 0;
@@ -328,6 +328,7 @@
             background-color: #ced4da;
 
           }
+
           .rRow {
             width: 100%;
             padding: 0 15px;
@@ -532,8 +533,7 @@
                 color: $white;
               }
 
-              &:last-child {
-              }
+              &:last-child {}
             }
           }
         }
@@ -695,13 +695,14 @@
 
               .css-g1d714-ValueContainer,
               .ValueContainer {
+
                 .css-1rhbuit-multiValue,
                 .multiValue {
                   border-radius: 6px;
                   background-color: var(--stellenevcolor);
                   color: $white;
 
-                  > div {
+                  >div {
                     color: $white;
                   }
 
@@ -747,13 +748,14 @@
 
                 .css-g1d714-ValueContainer,
                 .ValueContainer {
+
                   .css-1rhbuit-multiValue,
                   .multiValue {
                     border-radius: 6px;
                     background-color: var(--stellenevcolor);
                     color: $white;
 
-                    > div {
+                    >div {
                       color: $white;
                     }
 
@@ -842,7 +844,7 @@
       .modal-body {
         .assignMain {
           .subMian {
-            > div {
+            >div {
               .form-label {
                 &:last-child {
                   color: $gray-600;
@@ -951,6 +953,7 @@
     }
 
     .modal-body {
+
       // padding: 0px !important;
       .main {
         .table-content {

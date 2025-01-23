@@ -60,10 +60,11 @@
 
       &.menu-link {
         &.afterIcon {
-          &:after{
+          &:after {
             transform: rotate(90deg) !important;
           }
         }
+
         &:after {
           display: block;
           content: "\F0142";
@@ -117,15 +118,18 @@
         margin-right: -2px;
         z-index: 1;
       }
+
       // &.beforeIcon{
       //   color: yellow;
       //   }
-        &.afterIcon::after{
-         color: white; 
-        }
-        &.afterIcon{
-          color: white; 
-         }
+      &.afterIcon::after {
+        color: white;
+      }
+
+      &.afterIcon {
+        color: white;
+      }
+
       &:hover {
         color: #F2CC4E;
 
@@ -260,13 +264,16 @@
       display: block;
       transform: rotate(270deg);
     }
+
     .nav-item:nth-child(6) .nav-link::before {
       display: block;
       color: white;
     }
+
     .nav-item:nth-child(6) .nav-link:hover::after {
       color: #F2CC4E;
     }
+
     .nav-item:nth-child(6) .active::after {
       display: none;
     }
@@ -838,9 +845,9 @@
             &[data-bs-toggle="collapse"]:after {
               display: none;
             }
-          
+
           }
-  
+
         }
 
         .badge {

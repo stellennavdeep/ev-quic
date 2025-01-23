@@ -17,7 +17,7 @@ import {
 import { Link } from 'react-router-dom';
 
 const AreaCharts = () => {
-    document.title = "Area Charts | StellenEV";
+    document.title = "Area Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

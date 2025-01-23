@@ -106,7 +106,7 @@ const FormValidations = () => {
     }
     setValidation(modifiedV);
   };
-  document.title = "Validation | StellenEV";
+  document.title = "Validation | EV QUIC";
 
   return (
     <React.Fragment>

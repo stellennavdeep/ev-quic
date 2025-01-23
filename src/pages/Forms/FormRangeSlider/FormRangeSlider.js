@@ -44,7 +44,7 @@ const FormRangeSlider = () => {
       <div className="page-content">
 
         <title>
-          Range Slider | StellenEV
+          Range Slider | EV QUIC
         </title>
 
         <Container fluid>

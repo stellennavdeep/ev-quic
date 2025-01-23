@@ -401,7 +401,7 @@ const OnBoarding = () => {
                                                     type="color"
                                                     className="form-control form-control-color w-100"
                                                     id="colorPicker"
-                                                    value={primaryColor || '#230C38'}
+                                                    value={primaryColor || '#262262'}
                                                     onChange={(e) => {
                                                         
                                                         setPrimaryColor(e.target.value);
@@ -510,7 +510,7 @@ const OnBoarding = () => {
                                                                     <p className="title mb-2">Theme</p>
                                                                     <div className="round">
                                                                         <span
-                                                                            style={{ backgroundColor: "#230C38" }}
+                                                                            style={{ backgroundColor: "#262262" }}
                                                                         ></span>
                                                                     </div>
                                                                 </div>

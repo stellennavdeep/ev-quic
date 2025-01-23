@@ -9,7 +9,7 @@ import logoLight from "../../../assets/images/logo-light.png";
 
 const BasicTwosVerify = () => {
 
-    document.title = "Two Step Verification | StellenEV";
+    document.title = "Two Step Verification | EV QUIC";
 
     const getInputElement = (index) => {
         return document.getElementById('digit' + index + '-input');

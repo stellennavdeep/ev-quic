@@ -13,7 +13,7 @@ const Footer = () => {
                         </Col> */}
                         <Col>
                             <div className="text-sm-end d-none d-sm-block subText">
-                            {new Date().getFullYear()} © StellenEV <br/>
+                                {new Date().getFullYear()} © EV QUIC <br />
                                 Designed & Developed by <a href='https://www.stelleninfotech.com/' target={"_blank"} rel="noreferrer" >Stellen Infotech</a>
                             </div>
                         </Col>

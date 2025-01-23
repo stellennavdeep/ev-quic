@@ -72,7 +72,7 @@ const Register = () => {
 
     }, [dispatch, success, error, history]);
 
-    document.title = "Basic SignUp | StellenEV";
+    document.title = "Basic SignUp | EV QUIC";
 
     return (
         <React.Fragment>

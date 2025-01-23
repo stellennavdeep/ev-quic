@@ -23,7 +23,7 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Fleet = () => {
 
-    document.title = "Fleet | StellenEV";
+    document.title = "Fleet | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
 
@@ -41,7 +41,7 @@ const Fleet = () => {
             ...row,
             locationName: decryptResponseData(row.locationName),
         })),
-        businessList: state?.businessList?.allBusinessList.filter(row => row.bIsVerify === 1).map(row => ({
+        businessList: state?.businessList?.allBusinessList.map(row => ({
             ...row,
             businessName: decryptResponseData(row.businessName),
         })),
@@ -283,7 +283,7 @@ const Fleet = () => {
                 filterable: true,
                 show: true,
                 Cell: (cell) => {
-                    return <p className="text textOverflow">{cell?.value}</p>;
+                    return <p className="text textOverflow">{decryptResponseData(cell?.value)}</p>;
                 },
             },
             {
@@ -292,7 +292,7 @@ const Fleet = () => {
                 filterable: true,
                 show: true,
                 Cell: (cell) => {
-                    return <p className="text textOverflow">{cell?.value}</p>;
+                    return <p className="text textOverflow">{decryptResponseData(cell?.value)}</p>;
                 },
             },
             {

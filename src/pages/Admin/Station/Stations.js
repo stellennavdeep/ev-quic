@@ -27,7 +27,7 @@ import ReactInputMask from 'react-input-mask';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Stations = () => {
-    document.title = "Station | StellenEV";
+    document.title = "Station | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
     const [selectValue, setSelectValue] = useState();
@@ -99,11 +99,10 @@ const Stations = () => {
 
     const { ListAllStations, businessList, locationList, socketData, allConnectorStationList } = useSelector(state => ({
         ListAllStations: state?.ManageStations?.listAllStation,
-        businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1)
-            .map(row => ({
-                ...row,
-                businessName: decryptResponseData(row.businessName),
-            })),
+        businessList: state?.businessList?.allBusinessList?.map(row => ({
+            ...row,
+            businessName: decryptResponseData(row.businessName),
+        })),
         locationList: state?.locationsList?.allLocationList
             .map(row => ({
                 ...row,
@@ -1385,7 +1384,7 @@ const Stations = () => {
 
                                 }}
                             >
-                                {/* Clear */}
+                                Clear
                             </Button>
                             <Button
                                 color={stationStatusValue == '' && (!emailFilter && !stationTypeValue && !modelNameFilter && !regionFilter && activeInactiveFilter === '' && !phoneFilter && !filterbusinessId && !filterLocationId && !filterstationId && !filterConnectorId) ? 'secondary' : 'yellow'}

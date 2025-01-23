@@ -4,7 +4,7 @@ import BreadCrumb from '../../../../Components/Common/BreadCrumb';
 import { SimpleRadar, MultipleRadar, PolygonRadar } from './RadarCharts';
 
 const RadarCharts = () => {
-    document.title = "Radar Charts | StellenEV";
+    document.title = "Radar Charts | EV QUIC";
     return (
         <div className="page-content">
             <Container fluid>

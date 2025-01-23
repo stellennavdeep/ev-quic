@@ -6,7 +6,7 @@ import AuthSlider from '../authCarousel';
 
 
 const CoverLogout = () => {
-    document.title = "Log Out | StellenEV";
+    document.title = "Log Out | EV QUIC";
     return (
         <React.Fragment>
             <div className="auth-page-wrapper auth-bg-cover py-5 d-flex justify-content-center align-items-center min-vh-100">

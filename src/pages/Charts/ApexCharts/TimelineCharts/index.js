@@ -11,7 +11,7 @@ import {
 } from "./TimelineCharts";
 
 const TimelineCharts = () => {
-    document.title = "TimeLine Charts | StellenEV";
+    document.title = "TimeLine Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

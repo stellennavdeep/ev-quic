@@ -9,7 +9,7 @@ import AuthSlider from '../authCarousel';
 
 
 const CoverLockScreen = () => {
-    document.title = "Lock Screen | StellenEV";
+    document.title = "Lock Screen | EV QUIC";
     return (
         <React.Fragment>
             <div className="auth-page-wrapper auth-bg-cover py-5 d-flex justify-content-center align-items-center min-vh-100">

@@ -9,7 +9,7 @@ import { useFormik } from 'formik';
 import * as Yup from 'yup';
 
 const CoverSignUp = () => {
-    document.title = "Cover SignUp | StellenEV";
+    document.title = "Cover SignUp | EV QUIC";
 
     const [passwordShow, setPasswordShow] = useState(false);
 

@@ -9,7 +9,7 @@ import {
 } from "./ScatterCharts";
 
 const ScatterCharts = () => {
-    document.title = "Scatter Charts | StellenEV";
+    document.title = "Scatter Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

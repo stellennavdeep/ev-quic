@@ -15,7 +15,7 @@ import CustomButton from '../../Components/Common/CustomButton';
 
 const SetPasswordPage = (props) => {
 
-  document.title = "Set Password | StellenEV";
+  document.title = "Set Password | EV QUIC";
   const dispatch = useDispatch();
   const history = useHistory();
   const urlParams = new URLSearchParams(window.location.search);

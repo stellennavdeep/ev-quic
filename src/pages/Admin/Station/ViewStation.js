@@ -69,7 +69,7 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 
 const ViewStation = () => {
-  document.title = "View Station | StellenEV";
+  document.title = "View Station | EV QUIC";
   const dimensions = useWindowDimension();
   const history = useHistory();
   const dispatch = useDispatch();

@@ -22,7 +22,7 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 const customPageSize = 7
 
 const RFID = () => {
-    document.title = "RFID | StellenEV";
+    document.title = "RFID | EV QUIC";
     const dimensions = useWindowDimension();
     const dispatch = useDispatch()
     const { rfidCount, allUnAssignedRFIDList, allAssignedRFIDList } = useSelector(state => state.RFIDList)

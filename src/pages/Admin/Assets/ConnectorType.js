@@ -19,7 +19,7 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 
 const ConnectorType = () => {
-    document.title = " Connector Type | StellenEV";
+    document.title = " Connector Type | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
     const { state } = useLocation();

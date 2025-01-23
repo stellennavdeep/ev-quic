@@ -43,7 +43,7 @@
       // width: 548px;
       max-width: 548px;
       min-width: 380px;
-      
+
       .totalBusinessesTitle {
         font-size: $FONT16;
         font-weight: 400;
@@ -422,13 +422,15 @@
 .crypto-widget {
   max-width: 130px !important;
 }
+
 @media (min-width: 1280px) and (max-width: 1366px) {
-.dashboardLubiTopCard{
-  .topCard{
-    width: 40%;
+  .dashboardLubiTopCard {
+    .topCard {
+      width: 40%;
+    }
   }
 }
-}
+
 //nft dashboard
 
 .bg-marketplace {
@@ -977,7 +979,7 @@
 @media screen and (min-width: 1025px) and (max-width: 1280px) {
   .dashboardLubi {
     .dashboardLubiTopCard {
-    
+
       .dashboardLubiTopCardCol {
         max-width: 50% !important;
         width: 50%;
@@ -1120,8 +1122,9 @@
   .dashboardLubi {
     .dashboardLubiTopCard {
       .dashboardLubiTopCardCol {
-          max-width: 50%;
-          width: 50%;
+        max-width: 50%;
+        width: 50%;
+
         .card {
           .card-body {
             .totalBusinessesRow {

@@ -345,7 +345,7 @@ const Calender = () => {
       dispatch(onAddNewEvent(modifiedData));
     }
   };
-  document.title = "Calendar | StellenEV";
+  document.title = "Calendar | EV QUIC";
   return (
     <React.Fragment>
       <DeleteModal

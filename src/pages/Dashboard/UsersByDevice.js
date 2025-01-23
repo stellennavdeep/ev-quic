@@ -55,7 +55,7 @@ const UsersByDevice = (props) => {
                     </CardHeader>
                     <CardBody>
                         <div dir="ltr">
-                            <UsersByDeviceCharts series={chartData} dataColors='["#230C38", "#C3E8A5", "#E9ECE6"]' />
+                            <UsersByDeviceCharts series={chartData} dataColors='["#262262", "#C3E8A5", "#E9ECE6"]' />
                         </div>
 
                         <div className="table-responsive mt-3">

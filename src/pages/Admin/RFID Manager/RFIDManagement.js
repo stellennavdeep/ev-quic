@@ -31,7 +31,7 @@ import { Checkbox } from "../../../Components/Common/Checkbox";
 import ContentLoader from "../../../Components/Common/ContentLoader";
 
 const RFIDManagement = () => {
-  document.title = "RFID Management | StellenEV";
+  document.title = "RFID Management | EV QUIC";
   const dimensions = useWindowDimension();
   const dispatch = useDispatch();
   let {

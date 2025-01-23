@@ -15,7 +15,7 @@ import {
 } from "./BarCharts";
 
 const BarCharts = () => {
-    document.title = "Bar Charts | StellenEV";
+    document.title = "Bar Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

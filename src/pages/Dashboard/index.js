@@ -74,7 +74,7 @@ HighchartsHeatmap(Highcharts);
 ExportModule(Highcharts);
 
 const Dashboard = () => {
-  document.title = "Dashboard | StellenEV";
+  document.title = "Dashboard | EV QUIC";
   const history = useHistory();
   const dispatch = useDispatch();
   const dimensions = useWindowDimension();
@@ -220,7 +220,7 @@ const Dashboard = () => {
     businessYear: state?.DashboardProject?.dashboardBusinessYear,
     businessTransactionSA: state?.DashboardProject?.businessTransactionSA,
     heatMapDataLM: state?.DashboardProject?.heatMapDataLM,
-    businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1),
+    businessList: state?.businessList?.allBusinessList,
     locationList: state?.locationsList?.allLocationList,
     ListAllStations: state?.ManageStations?.listAllStation,
     listAllConnector: state?.ManageStations?.listAllConnector,

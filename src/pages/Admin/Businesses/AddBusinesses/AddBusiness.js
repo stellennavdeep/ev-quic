@@ -18,14 +18,14 @@ import { parsePhoneNumberFromString } from 'libphonenumber-js';
 import { decryptResponseData } from '../../../../helpers/encryptDecrypt'
 
 const AddBusiness = (props) => {
-    document.title = window.location.href.includes('edit') ? "Edit Businesses | StellenEV" : "Add Businesses | StellenEV";
+    document.title = window.location.href.includes('edit') ? "Edit Businesses | EV QUIC" : "Add Businesses | EV QUIC";
     const dispatch = useDispatch();
     const history = useHistory();
     const { pathname, state } = useLocation();
     const [fileImage, setImage] = useState('');
     // const [oldLogo, setOldLogo] = useState('')
     const [filesize, setFileSize] = useState(true);
-    const [primaryColor, setPrimaryColor] = useState('#230C38');
+    const [primaryColor, setPrimaryColor] = useState('#262262');
     const [secondaryColor, setSecondaryColor] = useState(false);
     const [changeEmailValue, setChangeEmailValue] = useState(false);
     const [typeCheck, setTypeCheck] = useState('')

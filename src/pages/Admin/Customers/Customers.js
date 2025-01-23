@@ -18,7 +18,7 @@ import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 import moment from "moment";
 
 const Customers = () => {
-  document.title = "Customers | StellenEV";
+  document.title = "Customers | EV QUIC";
   const history = useHistory();
   const dispatch = useDispatch();
   const { loading, list, error } = useSelector((state) => state?.customer);
@@ -75,7 +75,7 @@ const Customers = () => {
 
 
   const { businessList, locationList, stationDetail, getStationConnector } = useSelector((state) => ({
-    businessList: state?.businessList?.allBusinessList.filter(row => row.bIsVerify === 1).map(row => ({
+    businessList: state?.businessList?.allBusinessList.map(row => ({
       ...row,
       businessName: decryptResponseData(row.businessName),
     })),

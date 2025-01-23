@@ -11,7 +11,7 @@ import {
 
 
 const CheckBoxAndRadio = () => {
-    document.title = "Checkbox & Radio | StellenEV";
+    document.title = "Checkbox & Radio | EV QUIC";
     return (
         <React.Fragment>
             <UiContent />

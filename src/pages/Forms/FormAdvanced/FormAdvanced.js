@@ -36,7 +36,7 @@ const FormAdvanced = () => {
     id(prev_data_attr - 1);
   }
 
-  document.title = "Form Advanced | StellenEV";
+  document.title = "Form Advanced | EV QUIC";
   return (
     <React.Fragment>
       <div className="page-content">

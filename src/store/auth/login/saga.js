@@ -12,7 +12,6 @@ import socket from '../../../socketConfig';
 const fireBaseBackend = getFirebaseBackend();
 
 function* loginUser({ payload: { user, history } }) {
-  console.log(user, history);
   try {
     yield put(showLoader(true));
     const response = yield call(Login, {

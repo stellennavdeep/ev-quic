@@ -8,7 +8,7 @@ import logoLight from "../../../assets/images/logo-light.png";
 
 
 const BasicSignIn = () => {
-    document.title = "Basic SignIn | StellenEV";
+    document.title = "Basic SignIn | EV QUIC";
     return (
         <React.Fragment>
             <ParticlesAuth>

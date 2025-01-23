@@ -16,7 +16,7 @@ import Loader from '../../../Components/Common/Loader';
 import { decryptResponseData } from '../../../helpers/encryptDecrypt'
 
 const Tariff = () => {
-    document.title = "Tariff | StellenEV";
+    document.title = "Tariff | EV QUIC";
     const history = useHistory();
     const dispatch = useDispatch();
     const dimensions = useWindowDimension();

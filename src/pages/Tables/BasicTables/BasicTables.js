@@ -35,7 +35,7 @@ import avtarImage6 from '../../../assets/images/users/avatar-6.jpg';
 
 
 const BasicTables = () => {
-    document.title = "Basic Tables | StellenEV";
+    document.title = "Basic Tables | EV QUIC";
     return (
         <React.Fragment>
             <UiContent />

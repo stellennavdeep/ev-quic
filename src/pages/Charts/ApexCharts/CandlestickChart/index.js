@@ -11,7 +11,7 @@ import {
 } from "./CandlestickChart";
 
 const CandlestickChart = () => {
-    document.title = "Candlestick Charts | StellenEV";
+    document.title = "Candlestick Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

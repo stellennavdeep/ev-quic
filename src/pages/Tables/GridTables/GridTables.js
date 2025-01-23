@@ -6,7 +6,7 @@ import BreadCrumb from '../../../Components/Common/BreadCrumb';
 import { BaseExample, CardTableExample, PaginationExample, SearchExample, SortingExample, LoadingStateExample, FixedHeaderExample, HiddenColumnsExample } from './GridTablesData';
 
 const GridTables = () => {
-    document.title = "Grid Js | StellenEV";
+    document.title = "Grid Js | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

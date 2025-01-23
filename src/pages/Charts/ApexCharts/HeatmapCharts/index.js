@@ -10,7 +10,7 @@ import {
 } from "./HeatmapCharts";
 
 const HeatmapCharts = () => {
-    document.title = "Heatmap Charts | StellenEV";
+    document.title = "Heatmap Charts | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

@@ -78,7 +78,7 @@ const ListTables = () => {
             pagination: true
         });
     });
-    document.title = "Listjs | StellenEV";
+    document.title = "Listjs | EV QUIC";
     return (
         <React.Fragment>
             <div className="page-content">

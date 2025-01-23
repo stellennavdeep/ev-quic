@@ -22,7 +22,7 @@ import ConnectorType from "../pages/Admin/Assets/ConnectorType";
 
 import Qrcode from "../pages/Admin/Customers/qrcodeScan";
 
-// Used pages for StellenEV
+// Used pages for EV QUIC
 import Login from "../pages/Authentication/Login";
 import ForgetPasswordPage from "../pages/Authentication/ForgetPassword";
 import ResetPasswordPage from "../pages/Authentication/ResetPassword";

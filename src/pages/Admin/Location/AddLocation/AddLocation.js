@@ -30,7 +30,7 @@ import 'react-phone-input-2/lib/style.css'
 import { decryptResponseData } from '../../../../helpers/encryptDecrypt';
 
 const AddLocation = (props) => {
-    document.title = window.location.href.includes('edit') ? "Edit Location | StellenEV" : "Add Location | StellenEV";
+    document.title = window.location.href.includes('edit') ? "Edit Location | EV QUIC" : "Add Location | EV QUIC";
     const dispatch = useDispatch();
     const history = useHistory();
     const { pathname, state } = useLocation();
@@ -164,7 +164,7 @@ const AddLocation = (props) => {
         locationDetails: typeCheck === 'LocEdit' && state?.locationsList?.LocationDetail[0],
         getMatchingEmail: state?.businessList?.getMatchedEmail?.data?.userDetails,
         locationList: state?.locationsList?.allLocationList,
-        businessList: state?.businessList?.allBusinessList?.filter(row => row.bIsVerify === 1).map(row => ({
+        businessList: state?.businessList?.allBusinessList?.map(row => ({
             ...row,
             businessName: decryptResponseData(row.businessName),
         })),
