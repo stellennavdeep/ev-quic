@@ -1055,8 +1055,9 @@ const Dashboard = () => {
     tooltip: {
       shared: true,
       formatter: function () {
+        console.log(businessTransactionSA, 'businessTransactionSAbusinessTransactionSAbusinessTransactionSA')
         let energyData = businessTransactionSA.find(
-          (data) => data.dayNames === this.x
+          (data) => data.dayNames === this?.x
         );
         let tooltipText = "";
         if (energyData) {
@@ -1272,8 +1273,8 @@ const Dashboard = () => {
       enabled: false,
       formatter: function () {
         return (
-          `<b>${this.series.xAxis.categories[this.point.x]}` +
-          `<b>${this.series.yAxis.categories[this.point.y]}</b>`
+          `<b>${this?.series?.xAxis?.categories[this?.point?.x]}` +
+          `<b>${this?.series?.yAxis?.categories[this?.point?.y]}</b>`
         );
       },
     },
@@ -1678,10 +1679,10 @@ const Dashboard = () => {
           return (
             <div className="managerBox">
               <p className="text textOverflow">
-                {business?.row?.original?.businessName}
+                {decryptResponseData(business?.row?.original?.businessName)}
               </p>
               <p className="text textOverflow">
-                {business?.row?.original?.businessId}
+                {decryptResponseData(business?.row?.original?.businessId)}
               </p>
             </div>
           );
@@ -1697,7 +1698,7 @@ const Dashboard = () => {
           return (
             <div className="managerBox">
               <p className="text textOverflow">
-                {cell?.value ? cell?.value : "-"}
+                {cell?.value ? decryptResponseData(cell?.value) : "-"}
               </p>
             </div>
           );
@@ -1739,7 +1740,7 @@ const Dashboard = () => {
                   ? "Connector " +
                   business?.row?.original?.connectorNumber +
                   "(" +
-                  business?.row?.original.connectorType +
+                  decryptResponseData(business?.row?.original.connectorType) +
                   ")"
                   : "-"}
               </p>
@@ -1881,7 +1882,7 @@ const Dashboard = () => {
           return (
             <div className="managerBox">
               <p className="text textOverflow">
-                {location?.row?.original?.locationName}
+                {decryptResponseData(location?.row?.original?.locationName)}
               </p>
               <p className="text textOverflow">
                 {location?.row?.original?.locationStation || "-"}
@@ -1926,7 +1927,7 @@ const Dashboard = () => {
                   ? "Connector " +
                   business?.row?.original?.connectorNumber +
                   "(" +
-                  business?.row?.original.connectorType +
+                  decryptResponseData(business?.row?.original.connectorType) +
                   ")"
                   : "-"}
               </p>
@@ -2067,7 +2068,7 @@ const Dashboard = () => {
           return (
             <div className="managerBox">
               <p className="text textOverflow">
-                {location?.row?.original?.locationName}
+                {decryptResponseData(location?.row?.original?.locationName)}
               </p>
               <p className="text textOverflow">
                 {location?.row?.original?.locationStation || "-"}
@@ -2112,7 +2113,7 @@ const Dashboard = () => {
                   ? "Connector " +
                   business?.row?.original?.connectorNumber +
                   "(" +
-                  business?.row?.original.connectorType +
+                  decryptResponseData(business?.row?.original.connectorType) +
                   ")"
                   : "-"}
               </p>
@@ -3223,10 +3224,11 @@ const Dashboard = () => {
                     No Data Found.
                   </div>
                 ) : (
-                  <HighchartsReact
-                    highcharts={Highcharts}
-                    options={highChartOptions}
-                  />
+                  <p></p>
+                  // <HighchartsReact
+                  //   highcharts={Highcharts}
+                  //   options={highChartOptions}
+                  // />
                 )}
               </div>
             </div>
