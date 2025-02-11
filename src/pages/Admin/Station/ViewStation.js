@@ -495,7 +495,7 @@ const ViewStation = () => {
         //     ] !== undefined
         // );
 
-        let result = socketData?.some(item => item.chargerId === stationDetails.stationName);
+        let result = socketData?.some(item => item.chargerId === stationDetails.stationName && item.updateResp === 'Accepted');
         // setOrderTab(getConnectors[0].connectorId)
         setstationOnline(result ? "Online" : "Offline");
         setMachineNotconfig(result ? true : false)
