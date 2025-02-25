@@ -9,7 +9,7 @@
 import { io } from 'socket.io-client';
 //ws://54.221.123.243:4000
 
-const socket = io('https://socket.ucstagging.com', { transports: ['websocket'] });
+const socket = io('https://socket.tgsi.us', { transports: ['websocket'] });
 // const socket = io('http://localhost:4000', { transports: ['websocket'] });
 
 export default socket;
