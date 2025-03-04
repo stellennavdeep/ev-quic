@@ -95,8 +95,9 @@ const EditProfile = () => {
     }, [errorToast, successToast]);
     useEffect(() => {
         let fullContact = `${profileData?.countryCode || ''}${profileData?.contactNumber || ''}`;
-
         setFullContactNumber(fullContact)
+        setPhoneCode(profileData.countryCode)
+        setPhoneContact(profileData.contactNumber)
         if (fullContact) {
             setIsValid(true)
 
