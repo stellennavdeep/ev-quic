@@ -60,7 +60,7 @@ const Verify = (props) => {
 
     const moveToNext = (index) => {
         if (getInputElement(index).value.length === 1) {
-            if (index !== 4) {
+            if (index !== 6) {
                 getInputElement(index + 1).focus();
             } else {
                 getInputElement(index).blur();
@@ -71,7 +71,7 @@ const Verify = (props) => {
     }
 
     const moveToBack = (index, event) => {
-        if (event.key === 'Backspace') {
+        if (index != 1 && event.key === 'Backspace') {
             getInputElement(index - 1).focus()
 
         }
@@ -148,6 +148,8 @@ const Verify = (props) => {
             digitTwo: '',
             digitThree: '',
             digitFour: '',
+            digitFive: '',
+            digitSix: '',
         },
         validationSchema: Yup.object({
             digitOne: Yup.string()
@@ -162,12 +164,18 @@ const Verify = (props) => {
             digitFour: Yup.string()
                 .required('')
                 .matches(Constant.REGEX.NUMBER, 'Invalid OTP'),
+            digitFive: Yup.string()
+                .required('')
+                .matches(Constant.REGEX.NUMBER, 'Invalid OTP'),
+            digitSix: Yup.string()
+                .required('')
+                .matches(Constant.REGEX.NUMBER, 'Invalid OTP'),
         }),
 
         onSubmit: (values) => {
 
             const params = {
-                otp: values?.digitOne + values?.digitTwo + values?.digitThree + values?.digitFour
+                otp: values?.digitOne + values?.digitTwo + values?.digitThree + values?.digitFour + values?.digitFive + values?.digitSix
             };
             // dispatch(verifyOtp(params, props.history, token));
             dispatch(verifyOtp(params, props.history, userID));
@@ -225,13 +233,13 @@ const Verify = (props) => {
                                             <div className="p-2 mt-4">
                                                 <div className="text-muted text-center mb-4 mx-lg-3">
                                                     <h4 className='text-success'>Verify Your Email</h4>
-                                                    <p>Please enter the 4 digits code sent to your registered email <span>{email}</span></p>
+                                                    <p>Please enter the 6 digits code sent to your registered email <span>{email}</span></p>
                                                 </div>
 
                                                 <Form onSubmit={validation.handleSubmit}>
                                                     <Row>
-                                                        <Col className="col-3 otpCol-3">
-                                                            <div className="mb-3">
+                                                        <Col className="col-2 otpCol-2">
+                                                            <div className="mb-2">
                                                                 <label htmlFor="digit1-input" className="visually-hidden">Digit 1</label>
                                                                 <Input
                                                                     type="tel"
@@ -267,19 +275,21 @@ const Verify = (props) => {
                                                                 {(validation.errors.digitOne &&
                                                                     validation.errors.digitTwo &&
                                                                     validation.errors.digitThree &&
-                                                                    validation.errors.digitFour)
+                                                                    validation.errors.digitFour &&
+                                                                    validation.errors.digitFive &&
+                                                                    validation.errors.digitSix)
                                                                     ? (
                                                                         <FormFeedback type="invalid">{(validation.errors.digitOne &&
-                                                                            validation.errors.digitTwo && validation.errors.digitThree &&
-                                                                            validation.errors.digitFour)}
+                                                                            validation.errors.digitTwo && validation.errors.digitThree && validation.errors.digitFour &&
+                                                                            validation.errors.digitFive && validation.errors.digitSix)}
                                                                         </FormFeedback>
                                                                     )
                                                                     : null}
                                                             </div>
                                                         </Col>
 
-                                                        <Col className="col-3 otpCol-3">
-                                                            <div className="mb-3">
+                                                        <Col className="col-2 otpCol-2">
+                                                            <div className="mb-2">
                                                                 <label htmlFor="digit2-input" className="visually-hidden">Digit 2</label>
                                                                 <Input
                                                                     type="tel"
@@ -314,8 +324,8 @@ const Verify = (props) => {
                                                             </div>
                                                         </Col>
 
-                                                        <Col className="col-3 otpCol-3">
-                                                            <div className="mb-3">
+                                                        <Col className="col-2 otpCol-2">
+                                                            <div className="mb-2">
                                                                 <label htmlFor="digit3-input" className="visually-hidden">Digit 3</label>
                                                                 <Input
                                                                     type="tel"
@@ -350,8 +360,8 @@ const Verify = (props) => {
                                                             </div>
                                                         </Col>
 
-                                                        <Col className="col-3 otpCol-3">
-                                                            <div className="mb-3">
+                                                        <Col className="col-2 otpCol-2">
+                                                            <div className="mb-2">
                                                                 <label htmlFor="digit4-input" className="visually-hidden">Digit 4</label>
                                                                 <Input
                                                                     type="tel"
@@ -361,18 +371,6 @@ const Verify = (props) => {
                                                                     maxLength='1'
                                                                     name="digitFour"
                                                                     value={validation.values.digitFour}
-                                                                    // onChange={(e) => {
-
-                                                                    //     if (!(e.target.value.charCodeAt() > 47) && (e.target.value.charCodeAt() < 58) || (e.target.value.charCodeAt() === 66)) {
-
-                                                                    //         e.preventDefault();
-                                                                    //     } else {
-
-                                                                    //         validation.handleChange('digitFour') (e.target.value)}
-                                                                    //         moveToNext(4);
-                                                                    //         moveToBack(4, e);
-                                                                    //     }
-                                                                    // }
                                                                     onChange={validation.handleChange}
                                                                     invalid={validation.errors.digitFour ? true : false}
                                                                     id="digit4-input"
@@ -384,6 +382,60 @@ const Verify = (props) => {
                                                                     onKeyUp={(e) => {
                                                                         moveToNext(4);
                                                                         moveToBack(4, e);
+                                                                    }}
+                                                                />
+                                                            </div>
+                                                        </Col>
+
+
+                                                        <Col className="col-2 otpCol-2">
+                                                            <div className="mb-2">
+                                                                <label htmlFor="digit5-input" className="visually-hidden">Digit 5</label>
+                                                                <Input
+                                                                    type="tel"
+                                                                    placeholder='-'
+                                                                    keyboardType='numeric'
+                                                                    className="form-control bg-light border-light text-center"
+                                                                    maxLength='1'
+                                                                    name="digitFive"
+                                                                    value={validation.values.digitFive}
+                                                                    onChange={validation.handleChange}
+                                                                    invalid={validation.errors.digitFive ? true : false}
+                                                                    id="digit5-input"
+                                                                    onKeyDown={(e) => {
+                                                                        if (!((e.key.charCodeAt() > 47 && e.key.charCodeAt() < 58) || e.key.charCodeAt() === 66)) {
+                                                                            e.preventDefault();
+                                                                        }
+                                                                    }}
+                                                                    onKeyUp={(e) => {
+                                                                        moveToNext(5);
+                                                                        moveToBack(5, e);
+                                                                    }}
+                                                                />
+                                                            </div>
+                                                        </Col>
+                                                        <Col className="col-2 otpCol-2">
+                                                            <div className="mb-2">
+                                                                <label htmlFor="digit6-input" className="visually-hidden">Digit 6</label>
+                                                                <Input
+                                                                    type="tel"
+                                                                    placeholder='-'
+                                                                    keyboardType='numeric'
+                                                                    className="form-control bg-light border-light text-center"
+                                                                    maxLength='1'
+                                                                    name="digitSix"
+                                                                    value={validation.values.digitSix}
+                                                                    onChange={validation.handleChange}
+                                                                    invalid={validation.errors.digitSix ? true : false}
+                                                                    id="digit6-input"
+                                                                    onKeyDown={(e) => {
+                                                                        if (!((e.key.charCodeAt() > 47 && e.key.charCodeAt() < 58) || e.key.charCodeAt() === 66)) {
+                                                                            e.preventDefault();
+                                                                        }
+                                                                    }}
+                                                                    onKeyUp={(e) => {
+                                                                        moveToNext(6);
+                                                                        moveToBack(6, e);
                                                                     }}
                                                                 />
                                                             </div>
