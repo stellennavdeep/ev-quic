@@ -24,7 +24,7 @@ const TokenVerified = (props) => {
         user: state.ForgetPassword,
     }));
 
-
+    console.log(user, 'user')
 
     useEffect(() => {
         const urlParams = new URLSearchParams(window.location.search);
@@ -49,16 +49,22 @@ const TokenVerified = (props) => {
                     <Container>
                         <Row className="justify-content-center">
                             <Col md={8} lg={6} xl={5} className='authWrapper'>
-                                <Card className="mt-4">
-
+                                <Card className="mt-4" style={{ border: "none" }}>
+                                    <div>
+                                        <Col lg={12} className='loginLogoHeader'>
+                                            <div className="text-center text-white-50">
+                                                <AuthLogo />
+                                            </div>
+                                        </Col>
+                                    </div>
                                     <CardBody className="p-4">
-                                        <Row>
-                                            <Col lg={12}>
+                                        {/* <Row>
+                                            <Col lg={12} className='loginLogoHeader'>
                                                 <div className="text-center mt-sm-2 mb-4 text-white-50">
                                                     <AuthLogo />
                                                 </div>
                                             </Col>
-                                        </Row>
+                                        </Row> */}
                                         {!user.customerVerified && !user.verifyEmailError && <div className="text-center mt-2">
                                             <h5 className="text-success">Please wait...</h5>
                                             <p className="text-muted">Verifying your account</p>
