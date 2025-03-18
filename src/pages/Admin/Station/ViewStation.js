@@ -4184,7 +4184,11 @@ const ViewStation = () => {
           <div className="qrMain">
             <QRCode
               id="qr-gen"
-              value={qrtempValue}
+              // value={qrtempValue}
+              value={
+                process.env.REACT_APP_HOST_URL + '/qrcodeScan/' + stationDetails?.stationId + '/' +
+                qrtempValue
+              }
               size={270}
               level={"H"}
               includeMargin={true}
