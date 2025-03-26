@@ -175,7 +175,7 @@ const AddTariff = (props) => {
                 {loading ? <ContentLoader /> :
                   <Formik
                     initialValues={{
-                      tariffName: (tariffDetails && tariffDetails?.tariffName) || "",
+                      tariffName: (tariffDetails && decryptResponseData(tariffDetails?.tariffName)) || "",
                       pricPriceperkW: (tariffDetails && tariffDetails?.KWPrice) || "",
                       minutePrice: (tariffDetails && tariffDetails?.minutePrice) || "",
                       Reservationcharge: (tariffDetails && tariffDetails?.rCharges) || "",
