@@ -27,8 +27,14 @@ const RFID = () => {
     const dispatch = useDispatch()
     const { rfidCount, allUnAssignedRFIDList, allAssignedRFIDList } = useSelector(state => state.RFIDList)
     const { loader } = useSelector(state => state.Toast)
-    const business = useSelector(state => state.businessList)
-
+    // const business = useSelector(state => state.businessList)
+    const business = useSelector(state => ({
+        ...state.businessList,
+        allBusinessList: state.businessList?.allBusinessList?.map(item => ({
+            ...item,
+            businessName: decryptResponseData(item.businessName),
+        })) || []
+    }));
     const [deleteModalU, setDeleteModalU] = useState(false);
     const [deleteModalA, setDeleteModalA] = useState(false);
     const [basicModal, setBasicModal] = useState(false);
@@ -119,7 +125,6 @@ const RFID = () => {
     }, [orderTab]);
 
     useEffect(() => {
-        console.log("selectedRowsU", selectedRowsU);
         if (selectedRowsU.length > 0) {
             setIsDeleteU(true);
             setIsImport(false);
@@ -132,7 +137,6 @@ const RFID = () => {
     }, [selectedRowsU])
 
     useEffect(() => {
-        console.log("selectedRowsA", selectedRowsA);
         if (selectedRowsA.length > 0) {
             setIsDeleteA(true);
             setIsUassign(true);
@@ -146,17 +150,14 @@ const RFID = () => {
 
     //handle selected row from TableContainer
     const handleSelectedRowsU = (selectedFlatRows) => {
-        console.log("RFID", selectedFlatRows);
         setSelectedRowsU(selectedFlatRows.map((row) => +row.original.id));
     };
     const handleSelectedRowsA = (selectedFlatRows) => {
-        console.log("RFID", selectedFlatRows);
         setSelectedRowsA(selectedFlatRows.map((row) => +row.original.id));
     };
 
     // handle delete
     const handleDeleteContactU = () => {
-        console.log("delete", selectedRowsU);
         dispatch(deleteRFID(selectedRowsU))
         setDeleteModalU(false);
         setSelectedRowsU([])
@@ -339,7 +340,6 @@ const RFID = () => {
                                                             className=""
                                                             disabled={meta.error && meta.touched}
                                                             onClick={() => {
-                                                                console.log("values to edit", values)
                                                                 dispatch(editRFID(values.rfidNumber, cell.row?.original?.id))
                                                                 setIsEdit(false)
                                                             }}
@@ -473,7 +473,6 @@ const RFID = () => {
                                                                 className=""
                                                                 disabled={meta.error && meta.touched}
                                                                 onClick={() => {
-                                                                    console.log("values to edit", values)
                                                                     dispatch(editRFID(values.rfidNumber, cell.row?.original?.id))
                                                                     setIsEditA(false);
                                                                 }}
@@ -719,11 +718,9 @@ const RFID = () => {
                                                     options={flatArray}
                                                     selectedValues={selectedValues}
                                                     onRemove={(e) => {
-                                                        console.log("remove", e)
                                                         setSelectedValues(e)
                                                     }}
                                                     onSelect={(e) => {
-                                                        console.log("data", e)
                                                         setSelectedValues(e)
                                                     }}
                                                 />
@@ -745,7 +742,7 @@ const RFID = () => {
                                             placeholder='Select business'
                                             label="businessName"
                                             id="id"
-                                            selectedVal={selectBusiness?.businessName}
+                                            selectedVal={(selectBusiness?.businessName)}
                                             handleChange={(val) => setSelectBusiness(val)}
                                         />
                                     </div>
