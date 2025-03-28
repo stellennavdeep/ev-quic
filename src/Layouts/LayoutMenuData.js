@@ -247,18 +247,18 @@ const Navdata = () => {
                 setIscurrentState('customers');
             }
         },
-        {
-            id: "fleet",
-            label: "Fleet",
-            icon: <i className="icon-fleet" />,
-            link: "/fleet",
-            // link: "/dashboard",
-            isVisble: true,
-            click: function (e) {
-                e.preventDefault();
-                setIscurrentState('fleet');
-            }
-        },
+        // {
+        //     id: "fleet",
+        //     label: "Fleet",
+        //     icon: <i className="icon-fleet" />,
+        //     link: "/fleet",
+        //     // link: "/dashboard",
+        //     isVisble: true,
+        //     click: function (e) {
+        //         e.preventDefault();
+        //         setIscurrentState('fleet');
+        //     }
+        // },
         {
             id: "rfid",
             label: "RFID",
@@ -455,18 +455,18 @@ const Navdata = () => {
                 setIscurrentState('customers');
             }
         },
-        {
-            id: "fleet",
-            label: "Fleet",
-            icon: <i className="icon-fleet" />,
-            link: "/fleet",
-            // link: "/dashboard",
-            isVisble: true,
-            click: function (e) {
-                e.preventDefault();
-                setIscurrentState('fleet');
-            }
-        },
+        // {
+        //     id: "fleet",
+        //     label: "Fleet",
+        //     icon: <i className="icon-fleet" />,
+        //     link: "/fleet",
+        //     // link: "/dashboard",
+        //     isVisble: true,
+        //     click: function (e) {
+        //         e.preventDefault();
+        //         setIscurrentState('fleet');
+        //     }
+        // },
         {
             id: "rfid",
             label: "RFID",
