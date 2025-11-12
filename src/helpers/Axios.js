@@ -30,11 +30,33 @@ instance.interceptors.request.use((config) => {
     token = JSON.parse(localStorage.getItem("token")) ? JSON.parse(localStorage.getItem("token"))?.accessToken : null;
   }
 
+  // Set headers
+  config.headers = config.headers || {};
+  config.headers['Content-Type'] = 'application/json';
+  config.headers['Accept'] = 'application/json';
+  
   if (token)
     config.headers["Authorization"] = token;
+    
   if (config.data != undefined) {
-    config.data = { data: encryptedPayload(encodeURI(JSON.stringify(config.data))) }
-
+    const originalData = config.data;
+    const payloadString = encodeURI(JSON.stringify(config.data));
+    
+    const encrypted = encryptedPayload(payloadString);
+    
+    if (encrypted && typeof encrypted === 'string' && encrypted.length > 0) {
+      // Ensure format is exactly {"data":"encrypted_string"}
+      config.data = { data: encrypted };
+      console.log('✅ Payload encrypted successfully, format: {"data":"encrypted_string"}');
+    } else {
+      console.error('❌ ENCRYPTION FAILED!');
+      console.error('Original payload:', originalData);
+      console.error('Encrypted result:', encrypted);
+      console.error('SOLUTION: Set REACT_APP_ENCRYPTION_KEY (32 chars) and REACT_APP_ENCRYPTION_IV (16 chars) in your .env file');
+      console.error('For local development, create a .env file in the project root with these variables');
+      // Reject the request instead of sending invalid data
+      return Promise.reject(new Error('Encryption failed: Missing or invalid encryption keys. Please set REACT_APP_ENCRYPTION_KEY (32 chars) and REACT_APP_ENCRYPTION_IV (16 chars) in your .env file.'));
+    }
   }
   return config;
 });

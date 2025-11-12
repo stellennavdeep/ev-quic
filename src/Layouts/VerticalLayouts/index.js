@@ -35,6 +35,7 @@ const VerticalLayout = (props) => {
                     : pathName.includes(x.pathname);
             });
             if (matchingMenuItem) {
+                matchingMenuItem.classList.add("active");
                 activateParentDropdown(matchingMenuItem);
             }
         };
@@ -44,8 +45,8 @@ const VerticalLayout = (props) => {
     }, [props.location.pathname, props.layoutType]);
 
     function activateParentDropdown(item) {
-
-        // item.classList.add("active");
+        // Add active class to the matching menu item
+        item.classList.add("active");
         let parentCollapseDiv = item.closest(".collapse.menu-dropdown");
 
         if (parentCollapseDiv) {
@@ -86,7 +87,8 @@ const VerticalLayout = (props) => {
                 }
                 item.setAttribute("aria-expanded", false);
             }
-            // item.classList.remove("active");
+            // Remove active class from all items
+            item.classList.remove("active");
             document.body.classList.remove("vertical-sidebar-enable")
         });
     };

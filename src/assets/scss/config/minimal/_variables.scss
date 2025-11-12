@@ -19,7 +19,7 @@ $font-family-sf-pro-bold: "sf_pro_displaybold", sans-serif;
 //
 // Vertical Menu
 //
-$vertical-menu-width: 250px;
+$vertical-menu-width: 220px;
 $vertical-menu-width-md: 180px;
 $vertical-menu-width-sm: 80px;
 
@@ -95,7 +95,7 @@ $twocolumn-menu-item-active-bg-dark: var(--#{$prefix}twocolumn-menu-item-active-
 $twocolumn-menu-item-color-gradient: rgba($white, 0.6);
 
 // Topbar - (Default Light)
-$header-height: 90px;
+$header-height: 60px;
 $header-bg: var(--#{$prefix}header-bg);
 $header-item-color: var(--#{$prefix}header-item-color);
 
@@ -113,7 +113,7 @@ $topbar-user-bg: var(--#{$prefix}topbar-user-bg);
 $topbar-user-bg-dark: var(--#{$prefix}topbar-user-bg-dark);
 
 // Footer
-$footer-height: 60px;
+$footer-height: 45px;
 $footer-bg: var(--#{$prefix}footer-bg);
 $footer-color: var(--#{$prefix}footer-color);
 
@@ -188,6 +188,7 @@ $grays: (
 //FONT_SIZE
 $FONT8: 8px;
 $FONT10: 10px;
+$FONT11: 11px;
 $FONT12: 12px;
 $FONT13: 13px;
 $FONT14: 14px;

@@ -1,10 +1,44 @@
 import * as aesjs from 'aes-js';
 
-const encryptionKey = process.env.REACT_APP_ENCRYPTION_KEY;
-const encryptionIV = process.env.REACT_APP_ENCRYPTION_IV;
+// Get encryption keys from environment variables
+// Priority: 1. localStorage (for temporary browser console setup), 2. process.env, 3. fallback
+let encryptionKey = null;
+let encryptionIV = null;
+
+// Check localStorage first (allows setting keys via browser console)
+if (typeof window !== 'undefined') {
+  try {
+    const storedKey = localStorage.getItem('REACT_APP_ENCRYPTION_KEY');
+    const storedIV = localStorage.getItem('REACT_APP_ENCRYPTION_IV');
+    if (storedKey && storedKey.length === 32) encryptionKey = storedKey;
+    if (storedIV && storedIV.length === 16) encryptionIV = storedIV;
+  } catch (e) {
+    // Ignore localStorage errors
+  }
+}
+
+// Fall back to environment variables
+encryptionKey = encryptionKey || process.env.REACT_APP_ENCRYPTION_KEY;
+encryptionIV = encryptionIV || process.env.REACT_APP_ENCRYPTION_IV;
+
+// Last resort: fallback keys (won't work with server, but allows code to run)
+if (!encryptionKey || encryptionKey.length !== 32) {
+  encryptionKey = '0123456789abcdef0123456789abcdef'; // 32 characters - TEMPORARY
+}
+if (!encryptionIV || encryptionIV.length !== 16) {
+  encryptionIV = '0123456789abcdef'; // 16 characters - TEMPORARY
+}
 
 export function AES_256_CBC_encrypt(message, key, iv) {
     try {
+        if (!message || !key || !iv) {
+            console.error('❌ AES_256_CBC_encrypt: Missing required parameters');
+            console.error('Message:', message ? 'exists' : 'missing');
+            console.error('Key:', key ? 'exists' : 'missing');
+            console.error('IV:', iv ? 'exists' : 'missing');
+            return null;
+        }
+
         // Convert key and message to bytes
         let keyBytes = stringToByteArray(key);
         let messageBytes = stringToByteArray(message);
@@ -24,9 +58,19 @@ export function AES_256_CBC_encrypt(message, key, iv) {
         // Convert encrypted bytes to hexadecimal string
         let encryptedHex = bytesToHexString(encryptedBytes);
 
+        if (!encryptedHex) {
+            console.error('❌ AES_256_CBC_encrypt: Encryption resulted in empty string');
+            return null;
+        }
+
         return encryptedHex;
     } catch (error) {
-        console.log(`error ----->>>>`, error);
+        console.error('❌ AES_256_CBC_encrypt ERROR:', error);
+        console.error('Error details:', {
+            message: error.message,
+            stack: error.stack
+        });
+        return null;
     }
 }
 
@@ -113,7 +157,47 @@ export function decryptResponseData(resp) {
 }
 
 export function encryptedPayload(payload) {
+    // Check if using fallback keys (for development)
+    const hasEnvKeys = process.env.REACT_APP_ENCRYPTION_KEY && process.env.REACT_APP_ENCRYPTION_IV;
+    const hasLocalStorageKeys = typeof window !== 'undefined' && 
+      localStorage.getItem('REACT_APP_ENCRYPTION_KEY') && 
+      localStorage.getItem('REACT_APP_ENCRYPTION_IV');
+    const isUsingFallback = !hasEnvKeys && !hasLocalStorageKeys;
+    
+    if (isUsingFallback) {
+        console.warn('⚠️⚠️⚠️ USING FALLBACK ENCRYPTION KEYS - SERVER WILL REJECT REQUESTS ⚠️⚠️⚠️');
+        console.warn('⚠️ You MUST set the actual keys for sign-in to work!');
+        console.warn('⚠️ OPTION 1 - Set via Browser Console (temporary):');
+        console.warn('   localStorage.setItem("REACT_APP_ENCRYPTION_KEY", "your_32_char_key")');
+        console.warn('   localStorage.setItem("REACT_APP_ENCRYPTION_IV", "your_16_char_iv")');
+        console.warn('   Then refresh the page.');
+        console.warn('⚠️ OPTION 2 - Create .env file (permanent):');
+        console.warn('   1. Run: node create-env.js');
+        console.warn('   2. Or manually create .env file in project root');
+        console.warn('   3. Add: REACT_APP_ENCRYPTION_KEY=your_key (32 chars)');
+        console.warn('   4. Add: REACT_APP_ENCRYPTION_IV=your_iv (16 chars)');
+        console.warn('   5. Restart: npm start');
+    }
+    
+    // Validate key lengths
+    if (!encryptionKey || encryptionKey.length !== 32) {
+        console.error(`❌ Invalid encryption key length: ${encryptionKey ? encryptionKey.length : 0}. Expected 32 characters for AES-256.`);
+        return null;
+    }
+    
+    if (!encryptionIV || encryptionIV.length !== 16) {
+        console.error(`❌ Invalid IV length: ${encryptionIV ? encryptionIV.length : 0}. Expected 16 characters.`);
+        return null;
+    }
+    
     let data = AES_256_CBC_encrypt(payload, encryptionKey, encryptionIV);
+    
+    if (!data) {
+        console.error('❌ Encryption function returned null/undefined');
+        console.error('This will cause the payload to be empty and server will reject with 400 Bad Request');
+        return null;
+    }
+    
     return data;
 }
 

@@ -26,13 +26,14 @@
   justify-content: space-between;
   align-items: center;
   margin: 0 auto;
-  height: $header-height;
+  // height: $header-height;
+  height: 60px;
   padding: 0 $grid-gutter-width 0 calc(#{$grid-gutter-width} / 2)
   /*rtl: 0 0 0 calc(#{$grid-gutter-width} / 2) */
   ;
 
   .profileRight {
-    margin-left: 24px;
+    margin-left: 0px;
 
     .left {
       .main {
@@ -178,7 +179,8 @@
 }
 
 .header-item {
-  height: $header-height;
+  // height: $header-height;
+  height: 60px;
   display: flex;
   align-items: center;
 }

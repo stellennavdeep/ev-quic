@@ -24,3 +24,8 @@ yarn-debug.log*
 yarn-error.log*
 package-lock.json
 .env
+
+# Local setup and documentation files
+create-env.js
+QUICK_FIX.md
+SETUP_LOCAL_ENV.md

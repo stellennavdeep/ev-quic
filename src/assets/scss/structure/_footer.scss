@@ -11,10 +11,14 @@
   left: $vertical-menu-width;
   height: $footer-height;
   background-color: $footer-bg;
-  z-index: 9;
+  z-index: 9;    border-top: 1px solid #e5e5e5;
 
   .subText {
     text-align: end;
+  }
+  .subText a{
+    color: #838383;
+    text-decoration: underline !important;
   }
 
   &.onBoardingf {

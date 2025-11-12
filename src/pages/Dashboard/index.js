@@ -2701,6 +2701,11 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Locations
+                              <div className="totalBusinessesTitleRight">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+  <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+</svg>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">
@@ -2741,6 +2746,12 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Stations
+                              <div className="totalBusinessesTitleRight ev-station">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-ev-station" viewBox="0 0 16 16">
+  <path d="M3.5 2a.5.5 0 0 0-.5.5v5a.5.5 0 0 0 .5.5h5a.5.5 0 0 0 .5-.5v-5a.5.5 0 0 0-.5-.5zm2.131 10.46H4.14v-.893h1.403v-.505H4.14v-.855h1.49v-.54H3.485V13h2.146zm1.316.54h.794l1.106-3.333h-.733l-.74 2.615h-.031l-.747-2.615h-.764z"/>
+  <path d="M3 0a2 2 0 0 0-2 2v13H.5a.5.5 0 0 0 0 1h11a.5.5 0 0 0 0-1H11v-4a1 1 0 0 1 1 1v.5a1.5 1.5 0 0 0 3 0V4a.5.5 0 0 0-.146-.354l-.5-.5a.5.5 0 0 0-.707 0l-.5.5A.5.5 0 0 0 13 4v3c0 .71.38 1.096.636 1.357l.007.008c.253.258.357.377.357.635v3.5a.5.5 0 1 1-1 0V12a2 2 0 0 0-2-2V2a2 2 0 0 0-2-2zm7 2v13H2V2a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1"/>
+</svg>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">
@@ -2781,6 +2792,11 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Connectors
+                              <div className="totalBusinessesTitleRight ev-connector">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-plugin" viewBox="0 0 16 16">
+  <path fillRule="evenodd" d="M1 8a7 7 0 1 1 2.898 5.673c-.167-.121-.216-.406-.002-.62l1.8-1.8a3.5 3.5 0 0 0 4.572-.328l1.414-1.415a.5.5 0 0 0 0-.707l-.707-.707 1.559-1.563a.5.5 0 1 0-.708-.706l-1.559 1.562-1.414-1.414 1.56-1.562a.5.5 0 1 0-.707-.706l-1.56 1.56-.707-.706a.5.5 0 0 0-.707 0L5.318 5.975a3.5 3.5 0 0 0-.328 4.571l-1.8 1.8c-.58.58-.62 1.6.121 2.137A8 8 0 1 0 0 8a.5.5 0 0 0 1 0"/>
+</svg>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">
@@ -2988,10 +3004,78 @@ const Dashboard = () => {
 
 
 
-            <div
+            <Card
               className="lubiDashboardTbleView"
               style={{ background: "white", padding: "15px" }}
             >
+
+<Row
+                className="dashboardLubiTopCard mb-3"
+                style={{
+                  display: "flex",
+                  flexWrap: "wrap",
+                  justifyContent: "space-between",
+                }}
+              >
+                <Col lg={3} md={3} className="dropDownBusiness">
+                  <Button
+                    type="button"
+                    className={
+                      buttonSelectedValue == "Business"
+                        ? "setButtonFilter active"
+                        : "setButtonFilter"
+                    }
+                    onClick={() => {
+                      setButtonSelectedValue("Business");
+                    }}
+                  >
+                    Business
+                  </Button>
+                  <Button
+                    type="button"
+                    className={
+                      buttonSelectedValue == "Location"
+                        ? "setButtonFilter active"
+                        : "setButtonFilter"
+                    }
+                    onClick={() => {
+                      setButtonSelectedValue("Location");
+                    }}
+                  >
+                    Location
+                  </Button>
+
+                  <Button
+                    type="button"
+                    className={
+                      buttonSelectedValue == "Station"
+                        ? "setButtonFilter active"
+                        : "setButtonFilter"
+                    }
+                    onClick={() => {
+                      setButtonSelectedValue("Station");
+                    }}
+                  >
+                    Station
+                  </Button>
+
+                  <Button
+                    type="button"
+                    className={
+                      buttonSelectedValue == "Connector"
+                        ? "setButtonFilter active"
+                        : "setButtonFilter"
+                    }
+                    onClick={() => {
+                      setButtonSelectedValue("Connector");
+                    }}
+                  >
+                    Connector
+                  </Button>
+                </Col>
+
+              </Row>
+
               <Row
                 className="dashboardLubiTopCard"
                 style={{
@@ -3118,72 +3202,7 @@ const Dashboard = () => {
                 </Col>
               </Row>
 
-              <Row
-                className="dashboardLubiTopCard"
-                style={{
-                  display: "flex",
-                  flexWrap: "wrap",
-                  justifyContent: "space-between",
-                }}
-              >
-                <Col lg={3} md={3} className="dropDownBusiness">
-                  <Button
-                    type="button"
-                    className={
-                      buttonSelectedValue == "Business"
-                        ? "setButtonFilter active"
-                        : "setButtonFilter"
-                    }
-                    onClick={() => {
-                      setButtonSelectedValue("Business");
-                    }}
-                  >
-                    Business
-                  </Button>
-                  <Button
-                    type="button"
-                    className={
-                      buttonSelectedValue == "Location"
-                        ? "setButtonFilter active"
-                        : "setButtonFilter"
-                    }
-                    onClick={() => {
-                      setButtonSelectedValue("Location");
-                    }}
-                  >
-                    Location
-                  </Button>
-
-                  <Button
-                    type="button"
-                    className={
-                      buttonSelectedValue == "Station"
-                        ? "setButtonFilter active"
-                        : "setButtonFilter"
-                    }
-                    onClick={() => {
-                      setButtonSelectedValue("Station");
-                    }}
-                  >
-                    Station
-                  </Button>
-
-                  <Button
-                    type="button"
-                    className={
-                      buttonSelectedValue == "Connector"
-                        ? "setButtonFilter active"
-                        : "setButtonFilter"
-                    }
-                    onClick={() => {
-                      setButtonSelectedValue("Connector");
-                    }}
-                  >
-                    Connector
-                  </Button>
-                </Col>
-
-              </Row>
+              
 
               <div className="dashboardLubiTitleSection">
                 <div style={{ marginBottom: "10px", marginTop: "10px" }}>
@@ -3229,7 +3248,7 @@ const Dashboard = () => {
                   />
                 )}
               </div>
-            </div>
+            </Card>
             <div></div>
             {userRole !== undefined && userRole === "LocationManager" ? (
               <div className="lubiDashboardTbleView">
