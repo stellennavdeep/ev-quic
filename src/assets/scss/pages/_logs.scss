@@ -2,11 +2,15 @@
   display: none;
 }
 
+.tableContainer table.customTable button.btn-secondary{ background: #8dc63f; border-color: #8dc63f;}
+.tableContainer table.customTable button.btn-secondary:hover{ background: #78b327; border-color: #78b327;}
+
+.z-index-99 { z-index: 99; }
 .logs {
   width: 100%;
   display: block;
   position: relative;
-  padding: 45px 0;
+  padding: 24px 0;
 
   .filterRowStyle {
     display: flex;

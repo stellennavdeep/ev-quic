@@ -67,7 +67,7 @@
 .simplebar-hide-scrollbar::-webkit-scrollbar {
   display: none;
 }
-
+.simplebar-content { padding-bottom: 30px !important; }
 .simplebar-content:before,
 .simplebar-content:after {
   content: ' ';

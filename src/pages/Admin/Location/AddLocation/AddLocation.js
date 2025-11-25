@@ -1,6 +1,6 @@
 
 // import { GoogleMap, useJsApiLoader, Marker } from '@react-google-maps/api';
-import React, { useState, useEffect, useLayoutEffect } from 'react';
+import React, { useState, useEffect, useLayoutEffect, useRef } from 'react';
 import { Link, useHistory, useLocation } from 'react-router-dom';
 import Constant from '../../../../utils/constant';
 import { Button, Card, CardBody, CardHeader, Col, Container, Form, FormFeedback, Input, Label, Row, Table } from 'reactstrap';
@@ -131,6 +131,8 @@ const AddLocation = (props) => {
     const [phoneCode, setPhoneCode] = useState('')
     const [phoneContact, setPhoneContact] = useState('')
     const [fullContactNumber, setFullContactNumber] = useState()
+    const [selectedImages, setSelectedImages] = useState([])
+    const selectedImagesRef = useRef([])
 
 
 
@@ -160,16 +162,20 @@ const AddLocation = (props) => {
         }
     }, [])
 
-    const { locationDetails, getMatchingEmail, locationList, loading, businessList } = useSelector(state => ({
-        locationDetails: typeCheck === 'LocEdit' && state?.locationsList?.LocationDetail[0],
-        getMatchingEmail: state?.businessList?.getMatchedEmail?.data?.userDetails,
-        locationList: state?.locationsList?.allLocationList,
-        businessList: state?.businessList?.allBusinessList?.map(row => ({
+    const businessListRaw = useSelector(state => state?.businessList?.allBusinessList);
+    const locationDetails = useSelector(state => typeCheck === 'LocEdit' && state?.locationsList?.LocationDetail[0]);
+    const getMatchingEmail = useSelector(state => state?.businessList?.getMatchedEmail?.data?.userDetails);
+    const locationList = useSelector(state => state?.locationsList?.allLocationList);
+    const loading = useSelector(state => state.Toast.loader);
+    
+    // Memoize the business list transformation to prevent infinite loops
+    const businessList = React.useMemo(() => {
+        if (!businessListRaw) return [];
+        return businessListRaw.map(row => ({
             ...row,
             businessName: decryptResponseData(row.businessName),
-        })),
-        loading: state.Toast.loader
-    }));
+        }));
+    }, [businessListRaw]);
 
 
     useEffect(() => {
@@ -187,7 +193,15 @@ const AddLocation = (props) => {
                 }
             })
 
-            setAllBusinessName([...sortName]);
+            // Only update if the sorted list actually changed
+            setAllBusinessName(prev => {
+                const prevStr = JSON.stringify(prev);
+                const newStr = JSON.stringify(sortName);
+                if (prevStr !== newStr) {
+                    return [...sortName];
+                }
+                return prev;
+            });
 
         }
     }, [businessList]);
@@ -209,13 +223,14 @@ const AddLocation = (props) => {
 
 
     const setBusiness = () => {
+        if (!businessList || businessList.length === 0) return [];
         const tempArray = []
         // const sortName = businessList?.map(e => e.businessName).sort();
-
+        
         const businessName = businessList.map((eve, ind) => {
             return {
                 id: `${eve.businessId}`,
-                value: eve.businessName,
+                value: decryptResponseData(eve.businessName),
                 BusinessID: eve.businessId
             }
         })
@@ -297,9 +312,6 @@ const AddLocation = (props) => {
         setLatLng({ lat: position.coords.latitude, lng: position.coords.longitude })
     });
 
-
-
-
     const addLocationForm = useFormik({
         enableReinitialize: true,
 
@@ -311,7 +323,8 @@ const AddLocation = (props) => {
             email: (locationDetails && decryptResponseData(locationDetails?.lEmail)) || '',
             contactNumber: (locationDetails && locationDetails?.lContactNumber) || '',
             businessName: locationDetails?.businessName,
-            days: [...SearviceTimingData]
+            days: [...SearviceTimingData],
+            images: []
         },
         validationSchema: Yup.object(
             {
@@ -360,6 +373,32 @@ const AddLocation = (props) => {
         //     fullDayCheck: Yup.boolean()
         // }))
         onSubmit: (values) => {
+            // Validate businessID for new locations
+            if (typeCheck !== 'LocEdit' && (!businessID || businessID === false)) {
+                dispatch(showToast({
+                    message: 'Please select a business name',
+                    type: 'error'
+                }));
+                return;
+            }
+
+            // Validate phone number
+            if (!phoneCode || !phoneContact) {
+                dispatch(showToast({
+                    message: 'Please enter a valid contact number',
+                    type: 'error'
+                }));
+                return;
+            }
+
+            // Validate location coordinates
+            if (!latitude || !longitude) {
+                dispatch(showToast({
+                    message: 'Please select a valid location on the map',
+                    type: 'error'
+                }));
+                return;
+            }
 
             if (typeCheck === 'LocEdit') {
                 const editParams = {
@@ -406,9 +445,99 @@ const AddLocation = (props) => {
         }
     });
 
+    // Handle multiple image upload
+    const handleImageUpload = (e) => {
+        try {
+            if (!e || !e.target || !e.target.files) {
+                console.warn('No files selected');
+                return;
+            }
+
+            const files = Array.from(e.target.files);
+            
+            if (files.length === 0) {
+                return;
+            }
+            
+            const imageFiles = files.filter(file => {
+                if (!file.type) {
+                    console.warn('File has no type:', file.name);
+                    return false;
+                }
+                return file.type.startsWith('image/');
+            });
+            
+            if (imageFiles.length === 0) {
+                console.warn('No valid image files selected');
+                e.target.value = '';
+                return;
+            }
+            
+            const newImages = imageFiles.map((file, index) => ({
+                file: file,
+                preview: URL.createObjectURL(file),
+                id: `${Date.now()}-${Math.random()}-${index}`
+            }));
+
+            setSelectedImages(prev => {
+                const updated = [...prev, ...newImages];
+                selectedImagesRef.current = updated;
+                return updated;
+            });
+            
+            // Update formik with the new files separately
+            const currentImages = addLocationForm.values.images || [];
+            addLocationForm.setFieldValue('images', [...currentImages, ...imageFiles], false);
+            
+            // Reset input to allow selecting the same file again
+            e.target.value = '';
+        } catch (error) {
+            console.error('Error uploading images:', error);
+            e.target.value = '';
+        }
+    };
+
+    // Handle image deletion
+    const handleImageDelete = (imageId) => {
+        setSelectedImages(prev => {
+            const imageToDelete = prev.find(img => img.id === imageId);
+            if (imageToDelete) {
+                // Revoke object URL to prevent memory leak
+                URL.revokeObjectURL(imageToDelete.preview);
+                
+                // Find the index in the original array
+                const imageIndex = prev.findIndex(img => img.id === imageId);
+                const updated = prev.filter(img => img.id !== imageId);
+                
+                // Update formik values
+                if (imageIndex !== -1) {
+                    const updatedImages = [...addLocationForm.values.images];
+                    updatedImages.splice(imageIndex, 1);
+                    addLocationForm.setFieldValue('images', updatedImages);
+                }
+                
+                selectedImagesRef.current = updated;
+                return updated;
+            }
+            return prev;
+        });
+    };
+
     useEffect(() => {
         addLocationForm.validateForm();
 
+    }, [])
+
+    // Cleanup object URLs on unmount
+    useEffect(() => {
+        return () => {
+            selectedImagesRef.current.forEach(image => {
+                if (image && image.preview) {
+                    URL.revokeObjectURL(image.preview);
+                }
+            });
+        };
+        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [])
 
     useEffect(() => {
@@ -570,7 +699,22 @@ const AddLocation = (props) => {
                     <div className='addLocationPage'>
                         <Form onSubmit={(e) => {
                             e.preventDefault();
-                            addLocationForm.handleSubmit();
+                            e.stopPropagation();
+                            // Validate form before submission
+                            addLocationForm.validateForm().then((errors) => {
+                                if (Object.keys(errors).length === 0) {
+                                    addLocationForm.handleSubmit();
+                                } else {
+                                    // Touch all fields to show validation errors
+                                    Object.keys(errors).forEach(key => {
+                                        addLocationForm.setFieldTouched(key, true);
+                                    });
+                                    dispatch(showToast({
+                                        message: 'Please fill all required fields correctly',
+                                        type: 'error'
+                                    }));
+                                }
+                            });
                             return false;
                         }}
                             action="#"
@@ -748,7 +892,31 @@ const AddLocation = (props) => {
                                                 </CardHeader>
                                                 <CardBody className="p-4 ">
                                                     <Row>
-                                                        <Col lg={12}>
+                                                    <Col lg={6}>
+                                                            <div className="mb-3">
+                                                                <Label htmlFor="Name" className={businessManeger ? "form-label" : "form-label requierdLabel"}>{businessManeger ? 'Name (Opt.)' : 'Name'}</Label>
+                                                                <Input
+
+                                                                    id="Name"
+                                                                    name='managerName'
+                                                                    type="text"
+                                                                    className="form-control"
+                                                                    placeholder="Enter Name"
+                                                                    maxLength={50}
+                                                                    readOnly={typeCheck === 'LocEdit' ? fixed : false}
+                                                                    value={addLocationForm.values.managerName.trimStart() || ''}
+                                                                    onChange={addLocationForm.handleChange}
+                                                                    onKeyUp={addLocationForm.handleBlur}
+                                                                    invalid={
+                                                                        addLocationForm.errors.managerName && addLocationForm.touched.managerName ? true : false
+                                                                    }
+                                                                />
+                                                                {addLocationForm.errors.managerName && addLocationForm.touched.managerName ? (
+                                                                    <FormFeedback type="invalid">{addLocationForm.errors.managerName}</FormFeedback>
+                                                                ) : null}
+                                                            </div>
+                                                        </Col>
+                                                        <Col lg={6}>
                                                             <div className="mb-3">
                                                                 <Label htmlFor="emailInput" className="form-label requierdLabel">Email
                                                                     Address</Label>
@@ -757,8 +925,7 @@ const AddLocation = (props) => {
                                                                         name='email'
                                                                         type="text"
                                                                         className={pathname === '/businesses/editbusiness' ? 'form-control readEmail' : 'form-control'}
-                                                                        // readOnly={typeCheck === 'LocEdit' ? false : matchingSta}
-                                                                        readOnly={typeCheck === 'LocEdit' ? false : (businessName.length < 1)}
+                                                                        readOnly={false}
                                                                         id="emailInput"
                                                                         placeholder="Enter Email Address"
                                                                         onChange={(e) => {
@@ -766,7 +933,7 @@ const AddLocation = (props) => {
                                                                             addLocationForm.handleChange(e);
                                                                             matchingSta && setRead(false);
                                                                             setChangeEmailValue(true);
-                                                                            if (e.target.value.length >= 3) {
+                                                                            if (e.target.value.length >= 3 && businessID && businessID !== false) {
                                                                                 dispatch(getMatchEmail('role=LocationManager', `email=${e.target.value}&businessId=${businessID}`))
                                                                             } else {
                                                                                 setChangeEmailValue(false);
@@ -821,32 +988,8 @@ const AddLocation = (props) => {
                                                                 </div>
                                                             </div>
                                                         </Col>
-                                                        <Col lg={12}>
-                                                            <div className="mb-3">
-                                                                <Label htmlFor="Name" className={businessManeger ? "form-label" : "form-label requierdLabel"}>{businessManeger ? 'Name (Opt.)' : 'Name'}</Label>
-                                                                <Input
-
-                                                                    id="Name"
-                                                                    name='managerName'
-                                                                    type="text"
-                                                                    className="form-control"
-                                                                    placeholder="Enter Name"
-                                                                    maxLength={50}
-                                                                    // readOnly={read}
-                                                                    readOnly={typeCheck === 'LocEdit' ? fixed : (businessName.length < 1 || fixed)}
-                                                                    value={addLocationForm.values.managerName.trimStart() || ''}
-                                                                    onChange={addLocationForm.handleChange}
-                                                                    onKeyUp={addLocationForm.handleBlur}
-                                                                    invalid={
-                                                                        addLocationForm.errors.managerName && addLocationForm.touched.managerName ? true : false
-                                                                    }
-                                                                />
-                                                                {addLocationForm.errors.managerName && addLocationForm.touched.managerName ? (
-                                                                    <FormFeedback type="invalid">{addLocationForm.errors.managerName}</FormFeedback>
-                                                                ) : null}
-                                                            </div>
-                                                        </Col>
-                                                        <Col lg={12}>
+                                                       
+                                                        <Col lg={6}>
                                                             <div className="mb-3 phoneDiv">
                                                                 <Label htmlFor="ContactNumber" className={businessManeger ? "form-label" : "form-label requierdLabel"}>{businessManeger ? 'Contact Number (Opt.)' : 'Contact Number'}</Label>
                                                                 <PhoneInput
@@ -965,6 +1108,51 @@ const AddLocation = (props) => {
                                                                 ) : null}
                                                             </div>
                                                         </Col>
+
+                                                        <Col lg={6}>
+                                                            <div className="mb-3">
+                                                                <Label htmlFor="imageInput" className="form-label requierdLabel">images*</Label>
+                                                                <div>
+                                                                    <Input
+                                                                        type="file"
+                                                                        accept="image/*"
+                                                                        multiple
+                                                                        className="form-control"
+                                                                        id="imageInput"
+                                                                        name="images"
+                                                                        onChange={handleImageUpload}
+                                                                    />
+                                                                    {selectedImages.length > 0 && (
+                                                                        <div className="mt-3 d-flex flex-wrap gap-2">
+                                                                            {selectedImages.map((image) => (
+                                                                                <div key={image.id} className="position-relative" style={{ width: '70px', height: '70px' }}>
+                                                                                    <img
+                                                                                        src={image.preview}
+                                                                                        alt="Preview"
+                                                                                        className="img-thumbnail w-100 h-100"
+                                                                                        style={{ objectFit: 'cover', borderRadius: '4px' }}
+                                                                                    />
+                                                                                    <button
+                                                                                        type="button"
+                                                                                        className="btn btn-danger btn-sm position-absolute"
+                                                                                        style={{ top: '5px', right: '5px', padding: '2px 6px', fontSize: '12px', lineHeight: '1.2', zIndex: 10 }}
+                                                                                        onClick={(e) => {
+                                                                                            e.preventDefault();
+                                                                                            e.stopPropagation();
+                                                                                            handleImageDelete(image.id);
+                                                                                        }}
+                                                                                        aria-label="Delete image"
+                                                                                    >
+                                                                                        ×
+                                                                                    </button>
+                                                                                </div>
+                                                                            ))}
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            </div>
+                                                        </Col>
+                                                        
                                                     </Row>
                                                 </CardBody>
                                             </Card>

@@ -524,8 +524,8 @@ const Customers = () => {
         show: true,
         Cell: (cell) => {
           return (
-            <><p
-              style={{ margin: 0, cursor: 'pointer', color: '#5C8ADC', textDecoration: 'underline', fontSize: '12px' }}
+            <><button className="btn btn-primary"
+              
               onClick={(e) => {
                 console.log(cell.row.original, 'original')
                 e.stopPropagation();
@@ -533,9 +533,9 @@ const Customers = () => {
               }}
             >
               Download
-            </p>
+            </button>
 
-              <p
+              <button
                 style={{ margin: 0, cursor: 'pointer', color: '#5C8ADC', textDecoration: 'underline', fontSize: '12px' }}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -545,7 +545,7 @@ const Customers = () => {
                 }}
               >
                 Send Email
-              </p></>
+              </button></>
 
           );
         },

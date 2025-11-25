@@ -3405,22 +3405,24 @@ const Logs = () => {
                                                         }}
                                                     />
                                                 </div>
-                                                <div className='dateInputStyle'>
-
-
-                                                    <DatePicker
-                                                        selected={startDatePickerLogging}
-                                                        onChange={handleDateChangeLogging}
-                                                        startDate={startDatePickerLogging}
-                                                        maxDate={new Date()}
-                                                        endDate={endDatePickerLogging}
-                                                        selectsRange
-                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
-                                                        placeholderText="Select a date range"
-                                                        inline={false}
-                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
-                                                        popperPlacement="bottom-start" // Position the calendar below the icon
-                                                    />
+                                                <div className='dateInputStyle z-index-99'>
+                                                    <div style={{ position: 'relative', width: '100%' }}>
+                                                        <DatePicker
+                                                            selected={startDatePickerLogging}
+                                                            onChange={handleDateChangeLogging}
+                                                            startDate={startDatePickerLogging}
+                                                            maxDate={new Date()}
+                                                            endDate={endDatePickerLogging}
+                                                            selectsRange
+                                                            onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                            className="form-control date_icon"
+                                                            placeholderText="Select a date range"
+                                                            inline={false}
+                                                            // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                            popperPlacement="bottom-start" // Position the calendar below the icon
+                                                        />
+                                                        {!startDatePickerLogging && <i className="ri-calendar-line" style={{ position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#495057' }}></i>}
+                                                    </div>
 
 
 
@@ -3499,20 +3501,24 @@ const Logs = () => {
                                                         }}
                                                     />
                                                 </div>
-                                                <div className='dateInputStyle'>
-                                                    <DatePicker
-                                                        selected={startDatePicker11}
-                                                        maxDate={new Date()}
-                                                        onChange={handleDateChange11}
-                                                        startDate={startDatePicker11}
-                                                        endDate={endDatePicker11}
-                                                        selectsRange
-                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
-                                                        placeholderText="Select a date range"
-                                                        inline={false}
-                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
-                                                        popperPlacement="bottom-start" // Position the calendar below the icon
-                                                    />
+                                                <div className='dateInputStyle z-index-99'>
+                                                    <div style={{ position: 'relative', width: '100%' }}>
+                                                        <DatePicker
+                                                            selected={startDatePicker11}
+                                                            maxDate={new Date()}
+                                                            onChange={handleDateChange11}
+                                                            startDate={startDatePicker11}
+                                                            endDate={endDatePicker11}
+                                                            selectsRange
+                                                            onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                            className="form-control date_icon"
+                                                            placeholderText="Select a date range"
+                                                            inline={false}
+                                                            // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                            popperPlacement="bottom-start" // Position the calendar below the icon
+                                                        />
+                                                        {!startDatePicker11 && <i className="ri-calendar-line" style={{ position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#495057' }}></i>}
+                                                    </div>
 
                                                     {/* <Flatpickr
                                                         placeholder='Select Date'
@@ -3576,20 +3582,24 @@ const Logs = () => {
                                                         }}
                                                     />
                                                 </div>
-                                                <div className='dateInputStyle'>
-                                                    <DatePicker
-                                                        selected={startDatePickerBoot}
-                                                        maxDate={new Date()}
-                                                        onChange={handleDateChangeBoot}
-                                                        startDate={startDatePickerBoot}
-                                                        endDate={endDatePickerBoot}
-                                                        selectsRange
-                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
-                                                        placeholderText="Select a date range"
-                                                        inline={false}
-                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
-                                                        popperPlacement="bottom-start" // Position the calendar below the icon
-                                                    />
+                                                <div className='dateInputStyle z-index-99'>
+                                                    <div style={{ position: 'relative', width: '100%' }}>
+                                                        <DatePicker
+                                                            selected={startDatePickerBoot}
+                                                            maxDate={new Date()}
+                                                            onChange={handleDateChangeBoot}
+                                                            startDate={startDatePickerBoot}
+                                                            endDate={endDatePickerBoot}
+                                                            selectsRange
+                                                            onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                            className="form-control date_icon"
+                                                            placeholderText="Select a date range"
+                                                            inline={false}
+                                                            // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                            popperPlacement="bottom-start" // Position the calendar below the icon
+                                                        />
+                                                        {!startDatePickerBoot && <i className="ri-calendar-line" style={{ position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#495057' }}></i>}
+                                                    </div>
                                                     {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
@@ -3656,20 +3666,24 @@ const Logs = () => {
                                                         }}
                                                     />
                                                 </div>
-                                                <div className='dateInputStyle'>
-                                                    <DatePicker
-                                                        selected={startDatePickerStatus}
-                                                        maxDate={new Date()}
-                                                        onChange={handleDateChangeStatus}
-                                                        startDate={startDatePickerStatus}
-                                                        endDate={endDatePickerStatus}
-                                                        selectsRange
-                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
-                                                        placeholderText="Select a date range"
-                                                        inline={false}
-                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
-                                                        popperPlacement="bottom-start" // Position the calendar below the icon
-                                                    />
+                                                <div className='dateInputStyle z-index-99'>
+                                                    <div style={{ position: 'relative', width: '100%' }}>
+                                                        <DatePicker
+                                                            selected={startDatePickerStatus}
+                                                            maxDate={new Date()}
+                                                            onChange={handleDateChangeStatus}
+                                                            startDate={startDatePickerStatus}
+                                                            endDate={endDatePickerStatus}
+                                                            selectsRange
+                                                            onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                            className="form-control date_icon"
+                                                            placeholderText="Select a date range"
+                                                            inline={false}
+                                                            // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                            popperPlacement="bottom-start" // Position the calendar below the icon
+                                                        />
+                                                        {!startDatePickerStatus && <i className="ri-calendar-line" style={{ position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#495057' }}></i>}
+                                                    </div>
                                                     {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
@@ -3772,20 +3786,24 @@ const Logs = () => {
                                                         }}
                                                     />
                                                 </div>
-                                                <div className='dateInputStyle'>
-                                                    <DatePicker
-                                                        selected={startDatePickerStart}
-                                                        maxDate={new Date()}
-                                                        onChange={handleDateChangeStart}
-                                                        startDate={startDatePickerStart}
-                                                        endDate={endDatePickerStart}
-                                                        selectsRange
-                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
-                                                        placeholderText="Select a date range"
-                                                        inline={false}
-                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
-                                                        popperPlacement="bottom-start" // Position the calendar below the icon
-                                                    />
+                                                <div className='dateInputStyle z-index-99'>
+                                                    <div style={{ position: 'relative', width: '100%' }}>
+                                                        <DatePicker
+                                                            selected={startDatePickerStart}
+                                                            maxDate={new Date()}
+                                                            onChange={handleDateChangeStart}
+                                                            startDate={startDatePickerStart}
+                                                            endDate={endDatePickerStart}
+                                                            selectsRange
+                                                            onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                            className="form-control date_icon"
+                                                            placeholderText="Select a date range"
+                                                            inline={false}
+                                                            // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                            popperPlacement="bottom-start" // Position the calendar below the icon
+                                                        />
+                                                        {!startDatePickerStart && <i className="ri-calendar-line" style={{ position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#495057' }}></i>}
+                                                    </div>
                                                     {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"
@@ -3887,20 +3905,24 @@ const Logs = () => {
                                                         }}
                                                     />
                                                 </div> */}
-                                                <div className='dateInputStyle'>
-                                                    <DatePicker
-                                                        selected={startDatePickerMeter}
-                                                        maxDate={new Date()}
-                                                        onChange={handleDateChangeMeter}
-                                                        startDate={startDatePickerMeter}
-                                                        endDate={endDatePickerMeter}
-                                                        selectsRange
-                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
-                                                        placeholderText="Select a date range"
-                                                        inline={false}
-                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
-                                                        popperPlacement="bottom-start" // Position the calendar below the icon
-                                                    />
+                                                <div className='dateInputStyle z-index-99'>
+                                                    <div style={{ position: 'relative', width: '100%' }}>
+                                                        <DatePicker
+                                                            selected={startDatePickerMeter}
+                                                            maxDate={new Date()}
+                                                            onChange={handleDateChangeMeter}
+                                                            startDate={startDatePickerMeter}
+                                                            endDate={endDatePickerMeter}
+                                                            selectsRange
+                                                            onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                            className="form-control date_icon"
+                                                            placeholderText="Select a date range"
+                                                            inline={false}
+                                                            // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                            popperPlacement="bottom-start" // Position the calendar below the icon
+                                                        />
+                                                        {!startDatePickerMeter && <i className="ri-calendar-line" style={{ position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#495057' }}></i>}
+                                                    </div>
 
                                                     {/* <Flatpickr
                                                         placeholder='Select Date'
@@ -3994,20 +4016,24 @@ const Logs = () => {
                                                         }}
                                                     />
                                                 </div> */}
-                                                <div className='dateInputStyle'>
-                                                    <DatePicker
-                                                        selected={startDatePickerStop}
-                                                        maxDate={new Date()}
-                                                        onChange={handleDateChangeStop}
-                                                        startDate={startDatePickerStop}
-                                                        endDate={endDatePickerStop}
-                                                        selectsRange
-                                                        onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
-                                                        placeholderText="Select a date range"
-                                                        inline={false}
-                                                        // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
-                                                        popperPlacement="bottom-start" // Position the calendar below the icon
-                                                    />
+                                                <div className='dateInputStyle z-index-99'>
+                                                    <div style={{ position: 'relative', width: '100%' }}>
+                                                        <DatePicker
+                                                            selected={startDatePickerStop}
+                                                            maxDate={new Date()}
+                                                            onChange={handleDateChangeStop}
+                                                            startDate={startDatePickerStop}
+                                                            endDate={endDatePickerStop}
+                                                            selectsRange
+                                                            onClickOutside={() => setIsOpen11(false)} // Close when clicking outside
+                                                            className="form-control date_icon"
+                                                            placeholderText="Select a date range"
+                                                            inline={false}
+                                                            // CustomInput1={<CustomInput1 />} // Use the custom input that hides the text box
+                                                            popperPlacement="bottom-start" // Position the calendar below the icon
+                                                        />
+                                                        {!startDatePickerStop && <i className="ri-calendar-line" style={{ position: 'absolute', right: '15px', top: '50%', transform: 'translateY(-50%)', pointerEvents: 'none', color: '#495057' }}></i>}
+                                                    </div>
                                                     {/* <Flatpickr
                                                         placeholder='Select Date'
                                                         className="form-control"

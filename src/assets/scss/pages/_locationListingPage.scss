@@ -641,6 +641,9 @@
       align-items: center;
       justify-content: center;
       transition: all 0.3s ease 0s;
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
 
       &.btnWhite {
         background-color: $white;

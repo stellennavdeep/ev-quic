@@ -20,7 +20,7 @@
 // EV QUIC theme setup
 // start
 :root {
-	--stellenevcolor: #262262;
+	--stellenevcolor: #8dc63f;
 }
 
 [data-theme="#ff5856"] {
@@ -349,13 +349,13 @@ body {
 
 
 .exportBtnRowStyle .exportBtnStyle {
-	background: #262262;
+	background: #8dc63f;
 	color: #fff;
 	border-radius: 0.25rem;
-	padding: 6px 16px;
-	border: none;
+	padding: 6px 14px;
+	border: none;display: flex; align-items: center; gap: 6px;
 }
-
+.exportBtnRowStyle .exportBtnStyle:hover{background: #7cb42e;}
 .header-div {
 	display: flex;
 	justify-content: space-between;
@@ -370,7 +370,7 @@ body {
 .exportBtnRowStyle .exportBtnStyle .mdi-download {
 	font-size: 16px;
 	line-height: normal;
-	margin-right: 6px !important;
+	margin-right: 0px !important;
 	position: relative;
-	top: 2px;
+	top: 1px;
 }

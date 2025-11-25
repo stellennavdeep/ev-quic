@@ -52,12 +52,13 @@
     .nav-link {
       display: flex;
       align-items: center;
-      padding: $vertical-menu-item-padding-y $vertical-menu-item-padding-x;
+      // padding: $vertical-menu-item-padding-y $vertical-menu-item-padding-x;
+      padding: 8px 0;
       // color: $vertical-menu-item-color;
       color: #fff;
       font-size: $vertical-menu-item-font-size;
       font-family: $vertical-menu-item-font-family;
-      border-radius: 10px;    opacity: 0.7;    transition: all 
+      border-radius: 10px;    opacity: 0.45;    transition: all 
       ease 0.0s;
 
       &:focus {
@@ -87,17 +88,17 @@
       }
 
       &.active {
-        color: #262160 !important;
-        background: #fff !important;
+        color: #fff !important;
+        background: transparent;
         opacity: 1;
         // color: var(--stellenevcolor);
 
         svg {
-          color: #262160;
+          color: #fff;
         }
 
         i {
-          color: #262160;
+          color: #fff;
         }
       }
 
@@ -184,18 +185,18 @@
 
         &[aria-expanded="true"] {
           // color: $vertical-menu-item-active-color;
-          color: #111;
-          background: #f7f7f7;
+          color: #fff;
+          background: transparent;
           opacity: 1;
 
           .icon-dual {
-            color: #111;
+            color: #fff;
             fill: rgba($primary, 0.16);
           }
 
           &:after {
             transform: rotate(90deg);
-            color: #111;
+            color: #fff;
           }
 
           &:before {
@@ -213,6 +214,8 @@
         }
       }
     }
+
+  
 
     .nav-sm {
       padding-left: $vertical-menu-item-icon-width;
@@ -642,7 +645,7 @@
       top: 0;
       // background: $vertical-menu-bg;
 
-      .main {
+      .main {display: none;
         .text1 {
           font-size: $FONT8;
           transition: all 0.1s ease-out;
@@ -706,6 +709,8 @@
         }
 
         .nav-link {
+          display: block; text-align: center;     background: transparent !important;
+
           span {
             display: none;
           }
@@ -1157,7 +1162,7 @@
     }
   }
 }
-ul.navbar-nav {padding-inline: 20px;
+ul.navbar-nav {padding-inline: 15px;
 }
 .menu-title {
   letter-spacing: 0.05em;
@@ -1168,7 +1173,7 @@ ul.navbar-nav {padding-inline: 20px;
   font-weight: $font-weight-semibold;
 
   span {
-    padding: 12px 20px;
+    padding: 12px 0px;
     display: inline-block;
   }
 

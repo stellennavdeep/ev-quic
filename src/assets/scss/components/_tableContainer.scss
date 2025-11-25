@@ -1,5 +1,7 @@
 @isAddButtonimport "../config/minimal/variables";
 
+.tableContainer .tableMain { height: auto !important; max-height: none !important;}
+.page-content .container-fluid>div { height: auto !important; }
 .tableContainer {
   width: 100%;
 
@@ -274,7 +276,7 @@
         tr {
           th {
             color: $TableTh;
-            background-color: $gray-100;
+            background-color: $gray-200;
             z-index: 1;
             font-weight: 400;
 

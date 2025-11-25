@@ -2403,6 +2403,11 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Stations
+                              <div className="totalBusinessesTitleRight ev-station">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-geo-alt-fill" viewBox="0 0 16 16">
+  <path d="M8 16s6-5.686 6-10A6 6 0 0 0 2 6c0 4.314 6 10 6 10m0-7a3 3 0 1 1 0-6 3 3 0 0 1 0 6"/>
+</svg>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">
@@ -2452,6 +2457,11 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Connectors
+                              <div className="totalBusinessesTitleRight ev-connector">
+                              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" className="bi bi-plugin" viewBox="0 0 16 16">
+  <path fillRule="evenodd" d="M1 8a7 7 0 1 1 2.898 5.673c-.167-.121-.216-.406-.002-.62l1.8-1.8a3.5 3.5 0 0 0 4.572-.328l1.414-1.415a.5.5 0 0 0 0-.707l-.707-.707 1.559-1.563a.5.5 0 1 0-.708-.706l-1.559 1.562-1.414-1.414 1.56-1.562a.5.5 0 1 0-.707-.706l-1.56 1.56-.707-.706a.5.5 0 0 0-.707 0L5.318 5.975a3.5 3.5 0 0 0-.328 4.571l-1.8 1.8c-.58.58-.62 1.6.121 2.137A8 8 0 1 0 0 8a.5.5 0 0 0 1 0"/>
+</svg>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">
@@ -2840,6 +2850,9 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Businesses
+                              <div className="totalBusinessesTitleRight">
+                              <i className="bx bx-briefcase"></i>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">
@@ -2880,6 +2893,9 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Locations
+                              <div className="totalBusinessesTitleRight ev-location">
+                              <i className="bx bx-map"></i>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">
@@ -2920,6 +2936,9 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Stations
+                              <div className="totalBusinessesTitleRight ev-station">
+                              <i className="icon-pump"></i>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">
@@ -2960,6 +2979,9 @@ const Dashboard = () => {
                           <CardBody>
                             <div className="totalBusinessesTitle">
                               Total Connectors
+                              <div className="totalBusinessesTitleRight ev-connector">
+                              <i className="bx bx-plug"></i>
+                              </div>
                             </div>
                             <div className="totalBusinessesRow">
                               <div className="totalBusinessesColLeft">

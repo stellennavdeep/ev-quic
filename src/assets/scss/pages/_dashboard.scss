@@ -42,7 +42,7 @@
     .dashboardLubiTopCardCol {
       // width: 548px;
       max-width: 548px;
-      min-width: 360px;
+      min-width: auto;
 
       .totalBusinessesTitle {
         font-size: $FONT14;
@@ -56,9 +56,7 @@
       }
 
       .totalBusinessesRow {
-        display: flex;
-        margin-top: 16px;
-        align-items: center;
+        display: flex; margin-top: 0px; flex-direction: column; gap: 6px;
 
         .totalBusinessesColLeft {
           width: 157px;
@@ -74,7 +72,7 @@
         .totalBusinessesColRight {
           display: flex;
           justify-content: space-between;
-          width: 289px;
+          width: auto;
 
           .totalBusinessesColRightInner {
             display: flex;flex-direction: column;
@@ -93,7 +91,7 @@
               border-radius: 4px;
               width: 100%;
               padding: 4px 16px;
-              min-width: 90px;
+              min-width: 100px;
               display: flex;
               align-items: center;
               justify-content: center;
@@ -117,7 +115,7 @@
   .lubiDashboardTbleViewTopHeaderListLeft {
     .filterBtn {
       color: #ffffff;
-              background: #262262;
+              background: var(--stellenevcolor);
               padding: 6px 12px;
               border: 0;
               display: flex;
@@ -165,9 +163,9 @@
           line-height: 1.2;    font-weight: 600;
 
           &.active {
-            color: #6200ea;
-            border-color: #6200ea;
-            background: #f2f1ff;
+            color: #fff !important;
+            border-color: var(--stellenevcolor) !important;
+            background: var(--stellenevcolor) !important;
           }
         }
       }
@@ -1132,7 +1130,7 @@
   .dashboardLubi {
     .dashboardLubiTopCard {
       .dashboardLubiTopCardCol {
-        max-width: 33.33%;
+        max-width: 25%;
         width: 50%;
 
         .card {
@@ -1262,20 +1260,22 @@
   line-height: 1.2;    font-weight: 600;
 
   &.active {
-    color: #6200ea !important;
-    border-color: #6200ea !important;
-    background: #f2f1ff !important;
+    color: #fff !important;
+    border-color: var(--stellenevcolor) !important;
+    background: var(--stellenevcolor) !important;
   }
 }
 
-.totalBusinessesTitleRight svg { width: 18px; height: 18px; }
-.totalBusinessesTitleRight svg path { fill: #508cce; }
+.totalBusinessesTitleRight i { width: 18px; height: 18px;font-size: 18px;}
+.totalBusinessesTitleRight i { color: #508cce; }
 .totalBusinessesTitleRight { width: 34px; height: 34px; background: #deeeff; display: flex ; align-items: center; justify-content: center; border-radius: 6px; border: 1px solid #c8e0fb; }
 .dashboardLubi .dashboardLubiTopCard .dashboardLubiTopCardCol .totalBusinessesTitle { display: flex ; align-items: flex-start; justify-content: space-between; }
+.totalBusinessesTitleRight.ev-location { background: #ffdad3; border-color: #fbbcb1; }
+.totalBusinessesTitleRight.ev-location i { color: #ff6044; }
 .totalBusinessesTitleRight.ev-station { background: #ebffe9; border-color: #c7e5c4; }
-.totalBusinessesTitleRight.ev-station svg path { fill: #50864b; }
+.totalBusinessesTitleRight.ev-station i { color: #50864b; }
 .totalBusinessesTitleRight.ev-connector { background: #ffefd8; border-color: #ffdba9; }
-.totalBusinessesTitleRight.ev-connector svg path { fill: #ffbd60; }
+.totalBusinessesTitleRight.ev-connector i { color: #ffbd60; }
 
 
 
